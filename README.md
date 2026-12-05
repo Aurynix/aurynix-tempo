@@ -1,0 +1,307 @@
+# ⚡🧠 Aurynix Tempo
+
+> **Fast thinking vs slow thinking — live.**
+> See a System 1 decision model (TypeSafe **Jev**) and a System 2 LLM answer the same input side by side, and compare their speed, cost, output type and reliability.
+
+Live: `https://tempo.aurynix.dev` · Part of the **Aurynix** family (Nexus · Pulse · Apex · Tempo)
+
+---
+
+## 1. What is this?
+
+Daniel Kahneman's *Thinking, Fast and Slow* describes two modes of thinking:
+
+| | System 1 | System 2 |
+|---|---|---|
+| Human example | 2 × 2 = 4 | 17 × 24 = 408 |
+| AI example | **Jev** (TypeSafe AI) | LLMs (Claude, GPT, Llama…) |
+| Output | Typed decisions + calibrated probabilities | Free text |
+| Speed | ~70–500 ms | seconds |
+| Best for | Routing, classification, scoring, guardrails | Writing, reasoning, explaining |
+
+**Aurynix Tempo** lets anyone feel the difference in one click. It also shows the best way to combine the two: **Jev → LLM → Jev**.
+
+---
+
+## 2. Features
+
+| # | Page | Description |
+|---|---|---|
+| 1 | **Split screen** (`/`) | One input, two panels racing live. Latency, cost, tokens, parsed or not. |
+| 2 | **Scenarios** (`/scenarios`) | Presets: support ticket · moderation · lead qualification · agent "which tool next?" |
+| 3 | **Question builder** (`/build`) | Visitors define their own Noul / Choice / Score and test it on both systems |
+| 4 | **Pipeline** (`/pipeline`) | Jev input guard → LLM draft → Jev output guard, animated |
+| 5 | **Batch race** (`/race`) | Classify 100 tickets. Progress bars, total time, total cost. |
+| 6 | **Calibration** (`/calibration`) | "When Jev says 90%, it's right X% of the time", from our own eval |
+| 7 | **Learn** (`/learn`) | System 1 vs 2, RLHF / RLVR / RLCD, thresholds, "Confidence ≠ Proof" |
+
+---
+
+## 3. Architecture
+
+```
+Browser (Next.js UI)
+   │
+   ├── POST /api/system1   ──►  Jev  (POST {S1_BASE_URL}/v1/systemone)
+   ├── POST /api/system2   ──►  LLM  (OpenAI-compatible /chat/completions)
+   ├── POST /api/pipeline  ──►  Jev ─► LLM ─► Jev
+   └── GET  /api/race      ──►  cached batch results (precomputed)
+                │
+                ├── Rate limit (Upstash Redis)
+                ├── Input validation (zod)
+                └── Policy: thresholds live in OUR code, not in the model
+```
+
+**Stack**
+
+| Layer | Choice | Why |
+|---|---|---|
+| Framework | Next.js (App Router) + TypeScript | Same stack as Aurynix Nexus |
+| Styling | Tailwind CSS | Fast, matches the Aurynix dark theme |
+| System 1 | Jev via TypeSafe API, Vercel AI Gateway, or OpenRouter | Hosted, no GPU needed |
+| System 1 (local dev) | Ollama `tev1` / `nimble` | Free, same `/v1/systemone` endpoint |
+| System 2 | Cheap fast LLM (Haiku-class) + optional "frontier" toggle | Makes the cost gap visible |
+| Validation | zod | Validate user-built questions |
+| Rate limit | Upstash Redis + `@upstash/ratelimit` | Protect the budget |
+| Bot check | Cloudflare Turnstile | On expensive pages only |
+| Charts | Recharts | Calibration curve, race results |
+| Hosting | Vercel | Subdomain `tempo.aurynix.dev` |
+
+---
+
+## 4. Folder structure
+
+```
+aurynix-tempo/
+├── app/
+│   ├── page.tsx                 # Split screen (home)
+│   ├── scenarios/page.tsx
+│   ├── build/page.tsx           # Question builder
+│   ├── pipeline/page.tsx
+│   ├── race/page.tsx
+│   ├── calibration/page.tsx
+│   ├── learn/page.tsx
+│   └── api/
+│       ├── system1/route.ts
+│       ├── system2/route.ts
+│       ├── pipeline/route.ts
+│       └── race/route.ts
+├── components/
+│   ├── SplitScreen.tsx
+│   ├── System1Panel.tsx         # renders noul / choice / score bars
+│   ├── System2Panel.tsx         # raw text + parse status
+│   ├── AnswerBar.tsx
+│   ├── LatencyBadge.tsx
+│   ├── PipelineFlow.tsx
+│   └── CalibrationChart.tsx
+├── lib/
+│   ├── system1.ts               # Jev client (fetch /v1/systemone)
+│   ├── system2.ts               # LLM client
+│   ├── policy.ts                # thresholds, decisions
+│   ├── questions.ts             # scenario question sets
+│   ├── pricing.ts               # cost estimates per model
+│   ├── ratelimit.ts
+│   └── schemas.ts               # zod schemas
+├── data/
+│   ├── eval-set.json            # 100+ labeled messages
+│   ├── race-results.json        # precomputed batch race
+│   └── calibration.json         # computed from eval
+├── scripts/
+│   ├── run-eval.ts              # runs eval-set through Jev + LLM
+│   └── build-race.ts            # precomputes the race
+├── .env.example
+└── README.md
+```
+
+---
+
+## 5. Environment variables
+
+```bash
+# System 1 — pick ONE provider
+S1_BASE_URL=https://api.typesafe.ai        # TypeSafe direct (early access)
+S1_API_KEY=ts_...
+S1_MODEL=jev-latest
+# Local dev alternative:
+# S1_BASE_URL=http://localhost:11434   S1_API_KEY=ollama   S1_MODEL=tev1
+
+# System 2 — any OpenAI-compatible endpoint
+LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_API_KEY=sk-...
+LLM_MODEL=<cheap-fast-model-id>
+LLM_MODEL_FRONTIER=<frontier-model-id>
+
+# Policy
+THRESHOLD_HIGH=0.9
+THRESHOLD_LOW=0.1
+MIN_CHOICE_CONFIDENCE=0.7
+
+# Protection
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+TURNSTILE_SECRET_KEY=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+```
+
+> ⚠️ Gateways (Vercel AI Gateway, OpenRouter, Cloudflare) use **different model strings and slightly different schemas** than TypeSafe direct. Keep all Jev calls inside `lib/system1.ts` so switching providers is a one-file change.
+
+---
+
+## 6. Core concepts in code
+
+### 6.1 The three question types
+
+```ts
+// lib/questions.ts
+export const TRIAGE = {
+  needs_refund: { type: "noul",   instructions: "Is the customer asking for money back?" },
+  team:         { type: "choice", instructions: "Which team should handle this?",
+                  criteria: { billing: "charges, invoices, refunds",
+                              technical: "bugs, errors, login",
+                              sales: "pricing, plans, upgrades",
+                              other: "anything else" } },
+  urgency:      { type: "score",  instructions: "How urgent is this?",
+                  criteria: ["not urgent", "low", "medium", "high", "critical"] },
+} as const;
+```
+
+| Type | Answer | Read it as |
+|---|---|---|
+| `noul` | `noul: 0.96` | Probability of **yes** |
+| `choice` | `choice`, `confidence`, `probabilities` | Best option + every option's probability |
+| `score` | `score: 2.75`, `probabilities` | Probability-weighted level (can fall between levels) |
+
+### 6.2 System 1 client
+
+```ts
+// lib/system1.ts
+export async function system1(state: Record<string, unknown>, questions: object) {
+  const t0 = performance.now();
+  const res = await fetch(`${process.env.S1_BASE_URL}/v1/systemone`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.S1_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: process.env.S1_MODEL, state, questions }),
+  });
+  if (!res.ok) throw new Error(`System 1 ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  return { ...data, latencyMs: Math.round(performance.now() - t0) };
+}
+```
+
+### 6.3 Policy: the model answers, our code decides
+
+```ts
+// lib/policy.ts
+const HIGH = Number(process.env.THRESHOLD_HIGH ?? 0.9);
+const LOW  = Number(process.env.THRESHOLD_LOW ?? 0.1);
+
+export function band(p: number) {
+  if (p >= HIGH) return "auto_yes";
+  if (p <= LOW)  return "auto_no";
+  return "human";                     // grey zone → a person decides
+}
+```
+
+### 6.4 The pipeline (Jev → LLM → Jev)
+
+1. **Jev input guard:** `is_injection`, `is_spam_or_abuse`, plus triage. If blocked, stop. **The LLM is never called.**
+2. **LLM draft:** writes the reply, with Jev's labels in the prompt. It is told never to promise refunds.
+3. **Jev output guard:** `promises_refund`, `addresses_issue`, `tone`. Any issue holds the reply for a human.
+
+Rule: **irreversible actions (block account, refund, delete) never run on a probability alone.**
+
+---
+
+## 7. Build plan
+
+### Phase 0: Setup (½ day)
+- [ ] `npx create-next-app@latest aurynix-tempo --ts --tailwind --app`
+- [ ] Push to GitHub `aurynix-tempo` (public)
+- [ ] Install Ollama → `ollama pull tev1` and `ollama pull llama3.2` for free local dev
+- [ ] Copy `.env.example` → `.env.local`
+
+### Phase 1: Learn and evaluate Jev (week 1)
+- [ ] Read the TypeSafe docs and the DataCamp Jev API tutorial
+- [ ] Read two independent evals: *Fast Models, Slow Evidence* and *Reading Right, Acting Wrong* (arXiv)
+- [ ] Get hosted Jev access (TypeSafe waitlist, or Vercel AI Gateway / OpenRouter)
+- [ ] Notebook experiments: same input ×10, shuffled options, reworded questions
+- [ ] Label 100+ messages → `data/eval-set.json`
+- [ ] `scripts/run-eval.ts` → accuracy + calibration → `data/calibration.json`
+
+### Phase 2: MVP split screen (week 2)
+- [ ] `lib/system1.ts`, `lib/system2.ts`, `lib/policy.ts`
+- [ ] `/api/system1` and `/api/system2` with zod validation
+- [ ] `SplitScreen` with both panels fired **in parallel**
+- [ ] Latency badge, cost estimate (`lib/pricing.ts`), parse status
+- [ ] Sample message chips (double charge, login bug, ambiguous, pricing, injection)
+- [ ] **Deploy MVP to `tempo.aurynix.dev`** 🚀
+
+### Phase 3: Full experience (week 3)
+- [ ] Scenarios page (4 presets)
+- [ ] Pipeline page with animated 3-step flow
+- [ ] Question builder (limits: ≤10 choice options, 2–10 score levels, ≤200 chars per instruction)
+- [ ] Batch race. Precompute with `scripts/build-race.ts` and replay from JSON (zero cost per visitor).
+- [ ] Calibration page (Recharts: predicted probability vs actual accuracy, with the diagonal)
+- [ ] Learn page (Arabic + English)
+
+### Phase 4: Hardening (2 days, required before sharing)
+- [ ] Rate limit: 20 runs / hour / IP (Upstash)
+- [ ] Hard budget caps on every API key / gateway
+- [ ] Input ≤ 1,000 chars, LLM `max_tokens` ≤ 500
+- [ ] Cache preset scenario results
+- [ ] Turnstile on `/build` and `/race`
+- [ ] Keys server-side only, never `NEXT_PUBLIC_`
+- [ ] Footer notice: inputs are sent to third-party models, don't paste personal data
+- [ ] Error states: provider down → friendly message, not a crash
+
+### Phase 5: Deploy (1 day)
+- [ ] Import the repo in Vercel and add the env vars
+- [ ] Add domain `tempo.aurynix.dev` (CNAME → Vercel)
+- [ ] Smoke test: every page, mobile, slow 3G
+- [ ] Enable Vercel Analytics
+
+### Phase 6: Launch (week 4)
+- [ ] 30-second screen recording of the split-screen race
+- [ ] LinkedIn post (EN) + YouTube video (AR): *Tempo: التفكير السريع مقابل التفكير البطيء*
+- [ ] Link from `aurynix.dev`, portfolio and freelance profiles
+- [ ] Short write-up of the calibration results
+
+---
+
+## 8. How to evaluate fairly
+
+1. **Same input, same questions** for both systems.
+2. Compare **cost per correct decision**, not cost per token.
+3. Report **calibration** (Jev) and **parse failure rate** (LLM).
+4. Test **robustness**: option order, wording, typos.
+5. Be honest on the site: vendor claims vs our measurements.
+
+> **Confidence ≠ Proof · Probability ≠ Explanation**
+
+---
+
+## 9. Run locally
+
+```bash
+git clone https://github.com/<you>/aurynix-tempo
+cd aurynix-tempo
+npm install
+cp .env.example .env.local      # local: point S1 and LLM at Ollama
+npm run dev                     # http://localhost:3000
+```
+
+---
+
+## 10. Roadmap ideas
+
+- Arabic messages: how do both systems handle Arabic and Palestinian dialect?
+- "Agent mode": System 1 picks the next tool, System 2 executes
+- Compare several System 1 models (Jev, Nimble, Tev1, Clef)
+- Plug into **Aurynix Pulse** for lead qualification
+
+---
+
+## Credits
+
+Built by **Yazan Sedeh** under **Aurynix** · `hello@aurynix.dev`
+Jev is a product of TypeSafe AI. This project is independent and not affiliated with TypeSafe.

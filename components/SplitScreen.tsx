@@ -1,0 +1,100 @@
+"use client";
+
+import { useRef, useState } from "react";
+import type { ApiError, System1Result, System2Result } from "@/lib/schemas";
+import { MAX_INPUT_CHARS } from "@/lib/schemas";
+import { SAMPLE_MESSAGES, TRIAGE } from "@/lib/questions";
+import type { PanelState } from "./Panel";
+import { System1Panel } from "./System1Panel";
+import { System2Panel } from "./System2Panel";
+
+async function call<T>(path: string, message: string, signal: AbortSignal): Promise<T> {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message }),
+    signal,
+  });
+  const data = (await res.json().catch(() => ({ error: "Unexpected response" }))) as T | ApiError;
+  if (!res.ok || (data && typeof data === "object" && "error" in data)) {
+    throw new Error((data as ApiError).error ?? `Request failed (${res.status})`);
+  }
+  return data as T;
+}
+
+export function SplitScreen() {
+  const [message, setMessage] = useState<string>(SAMPLE_MESSAGES[0].text);
+  const [s1, setS1] = useState<PanelState<System1Result>>({ status: "idle" });
+  const [s2, setS2] = useState<PanelState<System2Result>>({ status: "idle" });
+  const abortRef = useRef<AbortController | null>(null);
+
+  const running = s1.status === "running" || s2.status === "running";
+
+  function run() {
+    const text = message.trim();
+    if (!text || text.length > MAX_INPUT_CHARS) return;
+    abortRef.current?.abort();
+    const ac = new AbortController();
+    abortRef.current = ac;
+    const startedAt = performance.now();
+    setS1({ status: "running", startedAt });
+    setS2({ status: "running", startedAt });
+
+    // Fire both in parallel, so visitors watch System 1 finish first.
+    const fail = (e: unknown) => (e instanceof Error && e.name === "AbortError" ? null : String((e as Error).message ?? e));
+    call<System1Result>("/api/system1", text, ac.signal)
+      .then((result) => setS1({ status: "done", result }))
+      .catch((e) => { const m = fail(e); if (m) setS1({ status: "error", error: m }); });
+    call<System2Result>("/api/system2", text, ac.signal)
+      .then((result) => setS2({ status: "done", result }))
+      .catch((e) => { const m = fail(e); if (m) setS2({ status: "error", error: m }); });
+  }
+
+  return (
+    <div className="space-y-5">
+      <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
+        <div className="flex flex-wrap gap-2">
+          {SAMPLE_MESSAGES.map((s) => (
+            <button
+              key={s.label}
+              type="button"
+              onClick={() => setMessage(s.text)}
+              className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300 transition hover:border-cyan-500 hover:text-cyan-200"
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <textarea
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run();
+          }}
+          maxLength={MAX_INPUT_CHARS}
+          rows={3}
+          placeholder="Paste a customer message…"
+          className="w-full resize-y rounded-lg border border-zinc-800 bg-black/40 p-3 text-sm text-zinc-100 outline-none focus:border-cyan-600"
+        />
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-xs text-zinc-500">
+            {message.length}/{MAX_INPUT_CHARS}
+          </span>
+          <button
+            type="button"
+            onClick={run}
+            disabled={!message.trim() || running}
+            className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-black transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {running ? "Racing…" : "Race both ⚡🧠"}
+          </button>
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <System1Panel state={s1} questions={TRIAGE} />
+        <System2Panel state={s2} questions={TRIAGE} />
+      </div>
+    </div>
+  );
+}
