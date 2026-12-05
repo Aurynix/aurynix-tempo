@@ -3,7 +3,7 @@
 > **Fast thinking vs slow thinking — live.**
 > See a System 1 decision model (TypeSafe **Jev**) and a System 2 LLM answer the same input side by side, and compare their speed, cost, output type and reliability.
 
-Live: `https://tempo.aurynix.dev` · Part of the **Aurynix** family (Nexus · Pulse · Apex · Tempo)
+Live: **https://tempo.aurynix.dev** · Part of the **Aurynix** family (Nexus · Pulse · Apex · Tempo)
 
 ---
 
@@ -28,7 +28,7 @@ Daniel Kahneman's *Thinking, Fast and Slow* describes two modes of thinking:
 | # | Page | Description |
 |---|---|---|
 | 1 | **Split screen** (`/`) | One input, two panels racing live. Latency, cost, tokens, parsed or not. |
-| 2 | **Scenarios** (`/scenarios`) | Presets: support ticket · moderation · lead qualification · agent "which tool next?" |
+| 2 | **Scenarios** (`/scenarios/[id]`) | Presets: support ticket · moderation · lead qualification · agent "which tool next?" |
 | 3 | **Question builder** (`/build`) | Visitors define their own Noul / Choice / Score and test it on both systems |
 | 4 | **Pipeline** (`/pipeline`) | Jev input guard → LLM draft → Jev output guard, animated |
 | 5 | **Batch race** (`/race`) | Classify 100 tickets. Progress bars, total time, total cost. |
@@ -60,7 +60,7 @@ Browser (Next.js UI)
 | Styling | Tailwind CSS | Fast, matches the Aurynix dark theme |
 | System 1 | Jev via TypeSafe API, Vercel AI Gateway, or OpenRouter | Hosted, no GPU needed |
 | System 1 (local dev) | Ollama `tev1` / `nimble` | Free, same `/v1/systemone` endpoint |
-| System 2 | Cheap fast LLM (Haiku-class) + optional "frontier" toggle | Makes the cost gap visible |
+| System 2 | Cheap fast LLM (currently Gemini Flash via its OpenAI-compatible API) + optional "frontier" toggle | Makes the cost gap visible |
 | Validation | zod | Validate user-built questions |
 | Rate limit | Upstash Redis + `@upstash/ratelimit` | Protect the budget |
 | Bot check | Cloudflare Turnstile | On expensive pages only |
@@ -75,7 +75,7 @@ Browser (Next.js UI)
 aurynix-tempo/
 ├── app/
 │   ├── page.tsx                 # Split screen (home)
-│   ├── scenarios/page.tsx
+│   ├── scenarios/page.tsx       # + scenarios/[id]/page.tsx (one static page per preset)
 │   ├── build/page.tsx           # Question builder
 │   ├── pipeline/page.tsx
 │   ├── race/page.tsx
@@ -118,23 +118,28 @@ aurynix-tempo/
 ## 5. Environment variables
 
 ```bash
-# System 1 — pick ONE provider
+# System 1 — pick ONE provider.
+# Leave S1_BASE_URL empty to run in SIMULATED mode (keyword heuristics, labelled in the UI).
 S1_BASE_URL=https://api.typesafe.ai        # TypeSafe direct (early access)
 S1_API_KEY=ts_...
 S1_MODEL=jev-latest
+# Vercel AI Gateway (TypeSafe-compatible endpoint, not yet tested here):
+# S1_BASE_URL=https://ai-gateway.vercel.sh/typesafe   S1_API_KEY=<AI Gateway key>   S1_MODEL=typesafe-ai/jev
 # Local dev alternative:
 # S1_BASE_URL=http://localhost:11434   S1_API_KEY=ollama   S1_MODEL=tev1
 
-# System 2 — any OpenAI-compatible endpoint
-LLM_BASE_URL=https://openrouter.ai/api/v1
-LLM_API_KEY=sk-...
-LLM_MODEL=<cheap-fast-model-id>
+# System 2 — any OpenAI-compatible endpoint (Gemini shown)
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+LLM_API_KEY=...                            # Google AI Studio key
+LLM_MODEL=gemini-3.8-flash
 LLM_MODEL_FRONTIER=<frontier-model-id>
+LLM_REASONING_EFFORT=low                   # Gemini 3 always thinks; "low" reduces it
+LLM_MAX_TOKENS=1000                        # thinking tokens count too
 
-# Policy
-THRESHOLD_HIGH=0.9
-THRESHOLD_LOW=0.1
-MIN_CHOICE_CONFIDENCE=0.7
+# Policy (not secret; also read by the browser)
+NEXT_PUBLIC_THRESHOLD_HIGH=0.9
+NEXT_PUBLIC_THRESHOLD_LOW=0.1
+NEXT_PUBLIC_MIN_CHOICE_CONFIDENCE=0.7
 
 # Protection
 UPSTASH_REDIS_REST_URL=
@@ -142,6 +147,8 @@ UPSTASH_REDIS_REST_TOKEN=
 TURNSTILE_SECRET_KEY=
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ```
+
+> See `.env.example` for the full list (including optional prices for the cost estimate).
 
 > ⚠️ Gateways (Vercel AI Gateway, OpenRouter, Cloudflare) use **different model strings and slightly different schemas** than TypeSafe direct. Keep all Jev calls inside `lib/system1.ts` so switching providers is a one-file change.
 
@@ -192,8 +199,8 @@ export async function system1(state: Record<string, unknown>, questions: object)
 
 ```ts
 // lib/policy.ts
-const HIGH = Number(process.env.THRESHOLD_HIGH ?? 0.9);
-const LOW  = Number(process.env.THRESHOLD_LOW ?? 0.1);
+const HIGH = Number(process.env.NEXT_PUBLIC_THRESHOLD_HIGH ?? 0.9);
+const LOW  = Number(process.env.NEXT_PUBLIC_THRESHOLD_LOW ?? 0.1);
 
 export function band(p: number) {
   if (p >= HIGH) return "auto_yes";
@@ -215,10 +222,10 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 ## 7. Build plan
 
 ### Phase 0: Setup (½ day)
-- [ ] `npx create-next-app@latest aurynix-tempo --ts --tailwind --app`
-- [ ] Push to GitHub `aurynix-tempo` (public)
-- [ ] Install Ollama → `ollama pull tev1` and `ollama pull llama3.2` for free local dev
-- [ ] Copy `.env.example` → `.env.local`
+- [x] `npx create-next-app@latest aurynix-tempo --ts --tailwind --app`
+- [x] Push to GitHub `aurynix-tempo` (public)
+- [ ] Install Ollama → `ollama pull tev1` and `ollama pull llama3.2` for free local dev *(skipped for now: System 2 uses a Gemini key, System 1 runs in simulated mode until Jev access)*
+- [x] Copy `.env.example` → `.env.local`
 
 ### Phase 1: Learn and evaluate Jev (week 1)
 - [ ] Read the TypeSafe docs and the DataCamp Jev API tutorial
@@ -229,15 +236,15 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 - [ ] `scripts/run-eval.ts` → accuracy + calibration → `data/calibration.json`
 
 ### Phase 2: MVP split screen (week 2)
-- [ ] `lib/system1.ts`, `lib/system2.ts`, `lib/policy.ts`
-- [ ] `/api/system1` and `/api/system2` with zod validation
-- [ ] `SplitScreen` with both panels fired **in parallel**
-- [ ] Latency badge, cost estimate (`lib/pricing.ts`), parse status
-- [ ] Sample message chips (double charge, login bug, ambiguous, pricing, injection)
-- [ ] **Deploy MVP to `tempo.aurynix.dev`** 🚀
+- [x] `lib/system1.ts`, `lib/system2.ts`, `lib/policy.ts`
+- [x] `/api/system1` and `/api/system2` with zod validation
+- [x] `SplitScreen` with both panels fired **in parallel**
+- [x] Latency badge, cost estimate (`lib/pricing.ts`), parse status *(prices still to be filled in via env)*
+- [x] Sample message chips (double charge, login bug, ambiguous, pricing, injection)
+- [x] **Deploy MVP to `tempo.aurynix.dev`** 🚀
 
 ### Phase 3: Full experience (week 3)
-- [ ] Scenarios page (4 presets)
+- [x] Scenarios page (4 presets)
 - [ ] Pipeline page with animated 3-step flow
 - [ ] Question builder (limits: ≤10 choice options, 2–10 score levels, ≤200 chars per instruction)
 - [ ] Batch race. Precompute with `scripts/build-race.ts` and replay from JSON (zero cost per visitor).
@@ -255,8 +262,8 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 - [ ] Error states: provider down → friendly message, not a crash
 
 ### Phase 5: Deploy (1 day)
-- [ ] Import the repo in Vercel and add the env vars
-- [ ] Add domain `tempo.aurynix.dev` (CNAME → Vercel)
+- [x] Import the repo in Vercel and add the env vars
+- [x] Add domain `tempo.aurynix.dev` (CNAME → Vercel)
 - [ ] Smoke test: every page, mobile, slow 3G
 - [ ] Enable Vercel Analytics
 
@@ -283,10 +290,10 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 ## 9. Run locally
 
 ```bash
-git clone https://github.com/<you>/aurynix-tempo
+git clone https://github.com/Aurynix/aurynix-tempo
 cd aurynix-tempo
 npm install
-cp .env.example .env.local      # local: point S1 and LLM at Ollama
+cp .env.example .env.local      # add your LLM key; leave S1 empty for simulated mode
 npm run dev                     # http://localhost:3000
 ```
 

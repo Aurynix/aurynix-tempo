@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,8 +24,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <header className="border-b border-zinc-900">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <span className="font-semibold">⚡🧠 Aurynix Tempo</span>
-            <span className="text-xs text-zinc-500">Confidence ≠ Proof</span>
+            <Link href="/" className="font-semibold">
+              ⚡🧠 Aurynix Tempo
+            </Link>
+            <nav className="flex items-center gap-4 text-sm text-zinc-400">
+              <Link href="/" className="hover:text-zinc-100">
+                Split screen
+              </Link>
+              <Link href="/scenarios" className="hover:text-zinc-100">
+                Scenarios
+              </Link>
+              <span className="hidden text-xs text-zinc-500 sm:inline">Confidence ≠ Proof</span>
+            </nav>
           </div>
         </header>
         {children}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SCENARIO_IDS } from "./questions";
 
 export const MAX_INPUT_CHARS = 1000;
 
@@ -37,6 +38,7 @@ export type QuestionSet = z.infer<typeof QuestionSet>;
 /** Body accepted by /api/system1 and /api/system2. Questions are chosen server-side. */
 export const RunRequest = z.object({
   message: z.string().trim().min(1, "Message is empty").max(MAX_INPUT_CHARS),
+  scenario: z.enum(SCENARIO_IDS).default("support"),
   frontier: z.boolean().optional(),
 });
 export type RunRequest = z.infer<typeof RunRequest>;

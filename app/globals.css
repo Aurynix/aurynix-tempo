@@ -18,6 +18,9 @@ body {
     radial-gradient(1200px 500px at 15% -10%, rgb(34 211 238 / 0.07), transparent),
     radial-gradient(1200px 500px at 85% -10%, rgb(167 139 250 / 0.07), transparent),
     var(--background);
+  /* Don't tile the gradient every viewport height (left a visible seam) */
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }

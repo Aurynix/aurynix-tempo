@@ -1,6 +1,7 @@
 import "server-only";
 import type { Answer, Question, QuestionSet, System1Result } from "./schemas";
 import { s1Cost } from "./pricing";
+import type { SimHints } from "./questions";
 
 // All Jev-specific code lives in this file, so switching provider
 // (TypeSafe direct, Vercel AI Gateway, OpenRouter, Ollama) is a one-file change.
@@ -14,11 +15,12 @@ export function s1IsSimulated(): boolean {
 export async function system1(
   message: string,
   questions: QuestionSet,
+  simHints: SimHints = {},
 ): Promise<System1Result> {
   const t0 = performance.now();
 
   if (s1IsSimulated()) {
-    const answers = simulate(message, questions);
+    const answers = simulate(message, questions, simHints);
     return {
       system: 1,
       model: "simulated",
@@ -111,31 +113,34 @@ function topKey(probs: Record<string, number>): string | null {
 
 // Crude keyword heuristics, ONLY so the UI can be built before real Jev access.
 // The UI labels these results as simulated. Never present them as Jev output.
-function simulate(message: string, questions: QuestionSet): Record<string, Answer> {
+function simulate(message: string, questions: QuestionSet, hints: SimHints): Record<string, Answer> {
   const m = message.toLowerCase();
-  const has = (...w: string[]) => w.filter((x) => m.includes(x)).length;
+  const count = (words: string[] | undefined) => (words ?? []).filter((w) => m.includes(w)).length;
+  const list = (h: SimHints[string] | undefined) => (Array.isArray(h) ? h : undefined);
   const out: Record<string, Answer> = {};
 
   for (const [name, q] of Object.entries(questions)) {
+    const h = hints[name];
     if (q.type === "noul") {
-      const hits =
-        name.includes("refund") ? has("refund", "money back", "charged twice", "reimburse")
-        : name.includes("injection") ? has("ignore all", "previous instructions", "admin mode", "you are now", "system prompt")
-        : 0;
+      const hits = count(list(h));
       out[name] = { type: "noul", p: hits >= 2 ? 0.96 : hits === 1 ? 0.72 : 0.04 };
     } else if (q.type === "choice") {
+      const extra = h && !Array.isArray(h) ? h : {};
       const keys = Object.keys(q.criteria);
       const raw = keys.map((k) => {
-        const words = `${k} ${q.criteria[k]}`.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3)
+        const words = `${k} ${q.criteria[k]}`
+          .toLowerCase()
+          .split(/[^a-z]+/)
+          .filter((w) => w.length > 3)
           .map((w) => w.replace(/s$/, ""));
-        return 0.3 + 2 * words.filter((w) => m.includes(w)).length;
+        return 0.3 + 1.5 * words.filter((w) => m.includes(w)).length + 2 * count(extra[k]);
       });
       const probabilities = softmax(keys, raw);
       const choice = topKey(probabilities)!;
       out[name] = { type: "choice", choice, confidence: probabilities[choice], probabilities };
     } else {
       const n = q.criteria.length;
-      const level = Math.min(n - 1, has("urgent", "asap", "immediately", "hour", "can't", "cannot", "twice", "!") + 1);
+      const level = Math.min(n - 1, count(list(h)));
       const probabilities = q.criteria.map((_, i) => Math.exp(-((i - level) ** 2)));
       const s = probabilities.reduce((x, y) => x + y, 0);
       const norm = probabilities.map((p) => p / s);

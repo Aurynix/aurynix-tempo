@@ -3,16 +3,16 @@
 import { useRef, useState } from "react";
 import type { ApiError, System1Result, System2Result } from "@/lib/schemas";
 import { MAX_INPUT_CHARS } from "@/lib/schemas";
-import { SAMPLE_MESSAGES, TRIAGE } from "@/lib/questions";
+import { SCENARIOS, type ScenarioId } from "@/lib/questions";
 import type { PanelState } from "./Panel";
 import { System1Panel } from "./System1Panel";
 import { System2Panel } from "./System2Panel";
 
-async function call<T>(path: string, message: string, signal: AbortSignal): Promise<T> {
+async function call<T>(path: string, message: string, scenario: ScenarioId, signal: AbortSignal): Promise<T> {
   const res = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ message, scenario }),
     signal,
   });
   const data = (await res.json().catch(() => ({ error: "Unexpected response" }))) as T | ApiError;
@@ -22,8 +22,9 @@ async function call<T>(path: string, message: string, signal: AbortSignal): Prom
   return data as T;
 }
 
-export function SplitScreen() {
-  const [message, setMessage] = useState<string>(SAMPLE_MESSAGES[0].text);
+export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioId }) {
+  const scenario = SCENARIOS[scenarioId];
+  const [message, setMessage] = useState<string>(scenario.samples[0].text);
   const [s1, setS1] = useState<PanelState<System1Result>>({ status: "idle" });
   const [s2, setS2] = useState<PanelState<System2Result>>({ status: "idle" });
   const abortRef = useRef<AbortController | null>(null);
@@ -42,10 +43,10 @@ export function SplitScreen() {
 
     // Fire both in parallel, so visitors watch System 1 finish first.
     const fail = (e: unknown) => (e instanceof Error && e.name === "AbortError" ? null : String((e as Error).message ?? e));
-    call<System1Result>("/api/system1", text, ac.signal)
+    call<System1Result>("/api/system1", text, scenarioId, ac.signal)
       .then((result) => setS1({ status: "done", result }))
       .catch((e) => { const m = fail(e); if (m) setS1({ status: "error", error: m }); });
-    call<System2Result>("/api/system2", text, ac.signal)
+    call<System2Result>("/api/system2", text, scenarioId, ac.signal)
       .then((result) => setS2({ status: "done", result }))
       .catch((e) => { const m = fail(e); if (m) setS2({ status: "error", error: m }); });
   }
@@ -54,7 +55,7 @@ export function SplitScreen() {
     <div className="space-y-5">
       <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
         <div className="flex flex-wrap gap-2">
-          {SAMPLE_MESSAGES.map((s) => (
+          {scenario.samples.map((s) => (
             <button
               key={s.label}
               type="button"
@@ -73,7 +74,8 @@ export function SplitScreen() {
           }}
           maxLength={MAX_INPUT_CHARS}
           rows={3}
-          placeholder="Paste a customer message…"
+          placeholder={`${scenario.inputLabel}…`}
+          aria-label={scenario.inputLabel}
           className="w-full resize-y rounded-lg border border-zinc-800 bg-black/40 p-3 text-sm text-zinc-100 outline-none focus:border-cyan-600"
         />
         <div className="flex items-center justify-between">
@@ -92,8 +94,8 @@ export function SplitScreen() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <System1Panel state={s1} questions={TRIAGE} />
-        <System2Panel state={s2} questions={TRIAGE} />
+        <System1Panel state={s1} questions={scenario.questions} />
+        <System2Panel state={s2} questions={scenario.questions} />
       </div>
     </div>
   );
