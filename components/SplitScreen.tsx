@@ -53,14 +53,14 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
 
   return (
     <div className="space-y-5">
-      <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
+      <div className="space-y-3 rounded-tile border border-line bg-surface p-5 shadow-card">
         <div className="flex flex-wrap gap-2">
           {scenario.samples.map((s) => (
             <button
               key={s.label}
               type="button"
               onClick={() => setMessage(s.text)}
-              className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300 transition hover:border-cyan-500 hover:text-cyan-200"
+              className="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-muted transition hover:border-accent hover:text-accent-text"
             >
               {s.label}
             </button>
@@ -76,17 +76,17 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
           rows={3}
           placeholder={`${scenario.inputLabel}…`}
           aria-label={scenario.inputLabel}
-          className="w-full resize-y rounded-lg border border-zinc-800 bg-black/40 p-3 text-sm text-zinc-100 outline-none focus:border-cyan-600"
+          className="w-full resize-y rounded-btn border border-line bg-bg p-3 text-sm text-ink outline-none transition placeholder:text-subtle focus:border-accent"
         />
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs text-zinc-500">
+          <span className="font-mono text-xs text-subtle">
             {message.length}/{MAX_INPUT_CHARS}
           </span>
           <button
             type="button"
             onClick={run}
             disabled={!message.trim() || running}
-            className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-black transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-btn bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink shadow-glow transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {running ? "Racing…" : "Race both ⚡🧠"}
           </button>

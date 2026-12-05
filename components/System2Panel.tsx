@@ -5,9 +5,9 @@ import { AnswerBar } from "./AnswerBar";
 import { Panel, formatCost, type PanelState } from "./Panel";
 
 const PARSE = {
-  strict: { label: "parsed ✓", cls: "text-emerald-400" },
-  cleaned: { label: "parsed after cleanup ⚠", cls: "text-amber-300" },
-  failed: { label: "parse failed ✗", cls: "text-red-400" },
+  strict: { label: "parsed ✓", cls: "text-live-text" },
+  cleaned: { label: "parsed after cleanup ⚠", cls: "text-beta" },
+  failed: { label: "parse failed ✗", cls: "text-danger-text" },
 } as const;
 
 export function System2Panel({ state, questions }: { state: PanelState<System2Result>; questions: QuestionSet }) {
@@ -16,7 +16,7 @@ export function System2Panel({ state, questions }: { state: PanelState<System2Re
     <Panel
       title="🧠 System 2 · LLM"
       subtitle="Free text, which we then try to parse"
-      accent="text-violet-300"
+      accent="text-ink"
       state={state}
       stats={
         r && (
@@ -35,7 +35,7 @@ export function System2Panel({ state, questions }: { state: PanelState<System2Re
     >
       {r && (
         <>
-          <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded-lg border border-zinc-800 bg-black/50 p-3 font-mono text-xs text-zinc-300">
+          <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded-btn border border-line bg-bg p-3 font-mono text-xs text-ink-2">
             {r.raw || "(empty response — thinking tokens may have used up max_tokens)"}
           </pre>
           {r.answers &&

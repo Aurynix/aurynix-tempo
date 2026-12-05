@@ -7,10 +7,10 @@ export function ScenarioView({ id }: { id: ScenarioId }) {
   const scenario = SCENARIOS[id];
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-10">
+    <main className="mx-auto w-full max-w-page flex-1 space-y-6 px-5 py-12">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Scenarios</h1>
-        <p className="max-w-2xl text-sm text-zinc-400">
+        <h1 className="text-4xl font-extrabold tracking-display text-ink">Scenarios</h1>
+        <p className="max-w-2xl text-muted">
           The same race in four real jobs. Each one asks both systems the same typed questions.
         </p>
       </div>
@@ -25,25 +25,25 @@ export function ScenarioView({ id }: { id: ScenarioId }) {
               href={`/scenarios/${sid}`}
               scroll={false}
               aria-current={active ? "page" : undefined}
-              className={`rounded-xl border p-3 transition ${
+              className={`rounded-tile border p-4 transition ${
                 active
-                  ? "border-cyan-500/70 bg-cyan-500/10"
-                  : "border-zinc-800 bg-zinc-950/70 hover:border-zinc-600"
+                  ? "border-accent bg-accent-soft shadow-glow"
+                  : "border-line bg-surface hover:border-line-strong"
               }`}
             >
-              <div className="text-sm font-semibold text-zinc-100">
+              <div className="text-sm font-bold text-ink">
                 {sc.emoji} {sc.title}
               </div>
-              <p className="mt-1 text-xs text-zinc-400">{sc.description}</p>
+              <p className="mt-1 text-xs text-muted">{sc.description}</p>
             </Link>
           );
         })}
       </nav>
 
-      <div className="flex flex-wrap gap-2 text-xs text-zinc-500">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
         <span>Questions:</span>
         {Object.entries(scenario.questions).map(([name, q]) => (
-          <span key={name} className="rounded border border-zinc-800 px-1.5 py-0.5 font-mono">
+          <span key={name} className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-muted">
             {q.type} · {name}
           </span>
         ))}

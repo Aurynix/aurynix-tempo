@@ -10,20 +10,20 @@ export function System1Panel({ state, questions }: { state: PanelState<System1Re
     <Panel
       title="⚡ System 1 · Jev"
       subtitle="Typed decisions + calibrated probabilities"
-      accent="text-cyan-300"
+      accent="text-accent-text"
       state={state}
       stats={
         r && (
           <>
             <span>model: {r.model}</span>
             <span>{formatCost(r.costUsd)}</span>
-            <span className="text-emerald-400">output: typed ✓</span>
+            <span className="text-live-text">output: typed ✓</span>
           </>
         )
       }
     >
       {r?.simulated && (
-        <p className="rounded-md border border-amber-800/60 bg-amber-950/30 px-3 py-2 text-xs text-amber-300">
+        <p className="rounded-btn bg-beta-soft px-3 py-2 text-xs text-beta">
           Simulated: keyword heuristics, not Jev. Set <code>S1_BASE_URL</code> to use the real model.
         </p>
       )}

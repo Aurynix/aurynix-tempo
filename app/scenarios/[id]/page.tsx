@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/scenarios/[id]">): Promise<Metadata> {
   const { id } = await params;
   if (!isScenario(id)) return {};
-  return { title: `${SCENARIOS[id].title} · Scenarios · Aurynix Tempo`, description: SCENARIOS[id].description };
+  return { title: `${SCENARIOS[id].title} · Scenarios`, description: SCENARIOS[id].description };
 }
 
 export default async function ScenarioPage({ params }: PageProps<"/scenarios/[id]">) {

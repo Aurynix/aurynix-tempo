@@ -1,26 +1,10 @@
 @import "tailwindcss";
+/* Aurynix brand theme (vendored from Aurynix/aurynix-brand v1.0.0): colors, fonts, radii, dark mode */
+@import "../brand/css/tailwind.css";
 
-:root {
-  --background: #07070a;
-  --foreground: #ededed;
-  color-scheme: dark;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* A soft violet glow at the top of the page, like aurynix.dev. Painted once, not tiled. */
 body {
   background:
-    radial-gradient(1200px 500px at 15% -10%, rgb(34 211 238 / 0.07), transparent),
-    radial-gradient(1200px 500px at 85% -10%, rgb(167 139 250 / 0.07), transparent),
-    var(--background);
-  /* Don't tile the gradient every viewport height (left a visible seam) */
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+    radial-gradient(900px 420px at 50% -120px, var(--accent-glow), transparent 70%) no-repeat,
+    var(--bg);
 }

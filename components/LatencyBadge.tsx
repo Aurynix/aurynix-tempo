@@ -26,11 +26,11 @@ export function LatencyBadge({
   }, [running]);
 
   const ms = running && startedAt !== null ? now - startedAt : latencyMs;
-  if (ms === null) return <span className="font-mono text-sm text-zinc-500">—</span>;
+  if (ms === null) return <span className="font-mono text-sm text-subtle">—</span>;
 
   return (
     <span
-      className={`font-mono text-sm tabular-nums ${running ? "text-amber-300" : "text-emerald-300"}`}
+      className={`font-mono text-sm tabular-nums ${running ? "text-beta" : "text-live-text"}`}
       title={running ? "Elapsed in your browser" : "Measured on the server"}
     >
       {ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(2)} s`}

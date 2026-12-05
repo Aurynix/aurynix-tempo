@@ -32,11 +32,11 @@ export function Panel<T extends { latencyMs: number }>({
 }) {
   const running = state.status === "running";
   return (
-    <section className="flex min-h-[420px] flex-col rounded-xl border border-zinc-800 bg-zinc-950/70">
-      <header className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+    <section className="flex min-h-[420px] flex-col rounded-tile border border-line bg-surface shadow-card">
+      <header className="flex items-center justify-between border-b border-line px-5 py-4">
         <div>
-          <h2 className={`text-sm font-semibold ${accent}`}>{title}</h2>
-          <p className="text-xs text-zinc-500">{subtitle}</p>
+          <h2 className={`text-sm font-bold tracking-brand ${accent}`}>{title}</h2>
+          <p className="text-xs text-subtle">{subtitle}</p>
         </div>
         <LatencyBadge
           running={running}
@@ -45,23 +45,23 @@ export function Panel<T extends { latencyMs: number }>({
         />
       </header>
 
-      <div className="flex-1 space-y-2 p-4">
-        {state.status === "idle" && <p className="text-sm text-zinc-500">Waiting for a message…</p>}
+      <div className="flex-1 space-y-2 p-5">
+        {state.status === "idle" && <p className="text-sm text-subtle">Waiting for input…</p>}
         {running && (
           <div className="space-y-2">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-14 animate-pulse rounded-lg bg-zinc-900" />
+              <div key={i} className="h-14 animate-pulse rounded-btn bg-surface-2" />
             ))}
           </div>
         )}
         {state.status === "error" && (
-          <p className="rounded-lg border border-red-900/60 bg-red-950/40 p-3 text-sm text-red-300">{state.error}</p>
+          <p role="alert" className="rounded-btn bg-danger-soft p-3 text-sm text-danger-text">{state.error}</p>
         )}
         {state.status === "done" && children}
       </div>
 
       {state.status === "done" && stats && (
-        <footer className="flex flex-wrap gap-x-4 gap-y-1 border-t border-zinc-800 px-4 py-2 font-mono text-xs text-zinc-400">
+        <footer className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line px-5 py-3 font-mono text-xs text-subtle">
           {stats}
         </footer>
       )}

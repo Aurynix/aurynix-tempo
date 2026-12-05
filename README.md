@@ -58,6 +58,7 @@ Browser (Next.js UI)
 |---|---|---|
 | Framework | Next.js (App Router) + TypeScript | Same stack as Aurynix Nexus |
 | Styling | Tailwind CSS | Fast, matches the Aurynix dark theme |
+| Brand | [Aurynix brand kit](https://github.com/Aurynix/aurynix-brand) v1.0.0, vendored in `brand/` | Same logo, colors, fonts (Inter + Cairo) and light/dark themes as aurynix.dev |
 | System 1 | Jev via TypeSafe API, Vercel AI Gateway, or OpenRouter | Hosted, no GPU needed |
 | System 1 (local dev) | Ollama `tev1` / `nimble` | Free, same `/v1/systemone` endpoint |
 | System 2 | Cheap fast LLM (currently Gemini Flash via its OpenAI-compatible API) + optional "frontier" toggle | Makes the cost gap visible |
