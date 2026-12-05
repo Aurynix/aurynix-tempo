@@ -91,14 +91,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {children}
 
           <footer className="mt-10 border-t border-line">
-            <div className="mx-auto flex max-w-page flex-col gap-4 px-5 py-8 text-sm sm:flex-row sm:items-end sm:justify-between">
-              <div className="space-y-2">
-                <span dir="ltr" className="inline-block">
-                  <Logo size={24} />
-                </span>
-                <p className="max-w-md text-subtle">{dict.footer.notice}</p>
-                <p className="text-subtle">{dict.footer.motto}</p>
-              </div>
+            <div className="mx-auto flex max-w-page flex-col gap-4 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+              <span dir="ltr" className="inline-block">
+                <Logo size={24} />
+              </span>
               <div className="flex flex-wrap gap-x-4 gap-y-1" dir="ltr">
                 <a href={brand.url} className="font-semibold text-muted hover:text-accent-text">
                   aurynix.dev

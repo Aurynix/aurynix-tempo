@@ -85,11 +85,6 @@ const en = {
     no: "no",
     pYes: "P(yes)",
   },
-  footer: {
-    notice:
-      "Inputs are sent to third-party models. Don't paste personal data. Jev is a product of TypeSafe AI; this project is independent and not affiliated with TypeSafe.",
-    motto: "Confidence ≠ Proof · Probability ≠ Explanation",
-  },
   /** Display names for option keys and score levels (English shows the keys as they are). */
   labels: {} as Record<string, string>,
   scenarios: {
@@ -220,11 +215,6 @@ const ar: Dict = {
     yes: "نعم",
     no: "لا",
     pYes: "احتمال نعم",
-  },
-  footer: {
-    notice:
-      "تُرسل المدخلات إلى نماذج خارجية، فلا تلصق بيانات شخصية. Jev منتج من TypeSafe AI، وهذا المشروع مستقل ولا علاقة له بـ TypeSafe.",
-    motto: "الثقة ≠ الدليل · الاحتمال ≠ التفسير",
   },
   labels: {
     billing: "الفوترة",
