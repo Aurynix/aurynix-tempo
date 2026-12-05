@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { ApiError, System1Result, System2Result } from "@/lib/schemas";
 import { MAX_INPUT_CHARS } from "@/lib/schemas";
 import { SCENARIOS, type ScenarioId } from "@/lib/questions";
+import { useI18n } from "./I18nProvider";
 import type { PanelState } from "./Panel";
 import { System1Panel } from "./System1Panel";
 import { System2Panel } from "./System2Panel";
@@ -23,8 +24,10 @@ async function call<T>(path: string, message: string, scenario: ScenarioId, sign
 }
 
 export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioId }) {
+  const { dict } = useI18n();
   const scenario = SCENARIOS[scenarioId];
-  const [message, setMessage] = useState<string>(scenario.samples[0].text);
+  const copy = dict.scenarios[scenarioId];
+  const [message, setMessage] = useState<string>(copy.samples[0].text);
   const [s1, setS1] = useState<PanelState<System1Result>>({ status: "idle" });
   const [s2, setS2] = useState<PanelState<System2Result>>({ status: "idle" });
   const abortRef = useRef<AbortController | null>(null);
@@ -55,7 +58,7 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
     <div className="space-y-5">
       <div className="space-y-3 rounded-tile border border-line bg-surface p-5 shadow-card">
         <div className="flex flex-wrap gap-2">
-          {scenario.samples.map((s) => (
+          {copy.samples.map((s) => (
             <button
               key={s.label}
               type="button"
@@ -74,12 +77,13 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
           }}
           maxLength={MAX_INPUT_CHARS}
           rows={3}
-          placeholder={`${scenario.inputLabel}…`}
-          aria-label={scenario.inputLabel}
+          placeholder={`${copy.inputLabel}…`}
+          aria-label={copy.inputLabel}
+          dir="auto"
           className="w-full resize-y rounded-btn border border-line bg-bg p-3 text-sm text-ink outline-none transition placeholder:text-subtle focus:border-accent"
         />
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs text-subtle">
+          <span className="font-mono text-xs text-subtle" dir="ltr">
             {message.length}/{MAX_INPUT_CHARS}
           </span>
           <button
@@ -88,7 +92,7 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
             disabled={!message.trim() || running}
             className="rounded-btn bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink shadow-glow transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
-            {running ? "Racing…" : "Race both ⚡🧠"}
+            {running ? dict.split.racing : dict.split.race}
           </button>
         </div>
       </div>

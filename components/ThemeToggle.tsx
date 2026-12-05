@@ -1,8 +1,11 @@
 "use client";
 
+import { useI18n } from "./I18nProvider";
+
 // Same storage key and attribute as aurynix.dev (`localStorage.theme`, <html data-theme>).
 // Icons switch with CSS, so the server and client render identical markup.
 export function ThemeToggle() {
+  const { dict } = useI18n();
   function toggle() {
     const d = document.documentElement;
     const next = d.dataset.theme === "dark" ? "light" : "dark";
@@ -18,8 +21,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle light or dark theme"
-      title="Toggle theme"
+      aria-label={dict.nav.theme}
+      title={dict.nav.theme}
       className="grid size-9 place-items-center rounded-btn border border-line text-muted transition hover:border-line-strong hover:text-ink"
     >
       {/* moon in light mode */}

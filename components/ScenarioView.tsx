@@ -1,28 +1,27 @@
 import Link from "next/link";
 import { SplitScreen } from "@/components/SplitScreen";
+import { getDict, localePath, type Locale } from "@/lib/i18n";
 import { SCENARIOS, SCENARIO_IDS, type ScenarioId } from "@/lib/questions";
 
-/** Body of /scenarios and /scenarios/[id]. */
-export function ScenarioView({ id }: { id: ScenarioId }) {
+/** Body of /scenarios and /scenarios/[id] (and their /ar versions). */
+export function ScenarioView({ id, lang }: { id: ScenarioId; lang: Locale }) {
+  const dict = getDict(lang);
   const scenario = SCENARIOS[id];
 
   return (
     <main className="mx-auto w-full max-w-page flex-1 space-y-6 px-5 py-12">
       <div className="space-y-2">
-        <h1 className="text-4xl font-extrabold tracking-display text-ink">Scenarios</h1>
-        <p className="max-w-2xl text-muted">
-          The same race in four real jobs. Each one asks both systems the same typed questions.
-        </p>
+        <h1 className="text-4xl font-extrabold tracking-display text-ink">{dict.scenariosPage.title}</h1>
+        <p className="max-w-2xl text-muted">{dict.scenariosPage.intro}</p>
       </div>
 
-      <nav className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" aria-label="Scenarios">
+      <nav className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" aria-label={dict.scenariosPage.nav}>
         {SCENARIO_IDS.map((sid) => {
-          const sc = SCENARIOS[sid];
           const active = sid === id;
           return (
             <Link
               key={sid}
-              href={`/scenarios/${sid}`}
+              href={localePath(lang, `/scenarios/${sid}`)}
               scroll={false}
               aria-current={active ? "page" : undefined}
               className={`rounded-tile border p-4 transition ${
@@ -32,18 +31,18 @@ export function ScenarioView({ id }: { id: ScenarioId }) {
               }`}
             >
               <div className="text-sm font-bold text-ink">
-                {sc.emoji} {sc.title}
+                {SCENARIOS[sid].emoji} {dict.scenarios[sid].title}
               </div>
-              <p className="mt-1 text-xs text-muted">{sc.description}</p>
+              <p className="mt-1 text-xs text-muted">{dict.scenarios[sid].description}</p>
             </Link>
           );
         })}
       </nav>
 
       <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
-        <span>Questions:</span>
+        <span>{dict.scenariosPage.questions}</span>
         {Object.entries(scenario.questions).map(([name, q]) => (
-          <span key={name} className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-muted">
+          <span key={name} dir="ltr" className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-muted">
             {q.type} · {name}
           </span>
         ))}

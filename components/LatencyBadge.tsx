@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "./I18nProvider";
 
 /** Live-ticking timer while running, then the measured server latency. */
 export function LatencyBadge({
@@ -12,6 +13,7 @@ export function LatencyBadge({
   startedAt: number | null;
   latencyMs: number | null;
 }) {
+  const { dict } = useI18n();
   const [now, setNow] = useState(() => performance.now());
 
   useEffect(() => {
@@ -31,7 +33,8 @@ export function LatencyBadge({
   return (
     <span
       className={`font-mono text-sm tabular-nums ${running ? "text-beta" : "text-live-text"}`}
-      title={running ? "Elapsed in your browser" : "Measured on the server"}
+      title={running ? dict.panel.elapsed : dict.panel.measured}
+      dir="ltr"
     >
       {ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(2)} s`}
     </span>

@@ -1,5 +1,9 @@
+"use client";
+
 import type { Answer, Question } from "@/lib/schemas";
 import { band, choiceIsConfident } from "@/lib/policy";
+import { label as tLabel } from "@/lib/i18n";
+import { useI18n } from "./I18nProvider";
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
@@ -13,7 +17,7 @@ function Bar({ label, value, highlight }: { label: string; value: number; highli
           style={{ width: pct(Math.max(0, Math.min(1, value))) }}
         />
       </div>
-      <span className="w-10 text-right font-mono tabular-nums text-muted">{pct(value)}</span>
+      <span className="w-10 text-end font-mono tabular-nums text-muted" dir="ltr">{pct(value)}</span>
     </div>
   );
 }
@@ -23,7 +27,6 @@ const BAND_STYLE = {
   auto_no: "bg-surface text-muted ring-1 ring-line",
   human: "bg-beta-soft text-beta",
 } as const;
-const BAND_LABEL = { auto_yes: "auto: yes", auto_no: "auto: no", human: "→ human" } as const;
 
 function Pill({ className, children }: { className: string; children: React.ReactNode }) {
   return <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${className}`}>{children}</span>;
@@ -41,40 +44,43 @@ export function AnswerBar({
   answer: Answer;
   hard?: boolean;
 }) {
+  const { dict } = useI18n();
+  const t = (k: string) => tLabel(dict, k);
+  const BAND_LABEL = { auto_yes: dict.answer.autoYes, auto_no: dict.answer.autoNo, human: dict.answer.human };
   let header: React.ReactNode = null;
   let body: React.ReactNode = null;
 
   if (answer.type === "noul") {
     const b = band(answer.p);
     header = hard ? (
-      <Pill className="bg-surface text-ink-2 ring-1 ring-line">{answer.p >= 0.5 ? "yes" : "no"}</Pill>
+      <Pill className="bg-surface text-ink-2 ring-1 ring-line">{answer.p >= 0.5 ? dict.answer.yes : dict.answer.no}</Pill>
     ) : (
       <Pill className={BAND_STYLE[b]}>{BAND_LABEL[b]}</Pill>
     );
-    if (!hard) body = <Bar label="P(yes)" value={answer.p} highlight />;
+    if (!hard) body = <Bar label={dict.answer.pYes} value={answer.p} highlight />;
   } else if (answer.type === "choice") {
     const confident = choiceIsConfident(answer.confidence);
     header = (
       <Pill className={hard ? "bg-surface text-ink-2 ring-1 ring-line" : confident ? BAND_STYLE.auto_yes : BAND_STYLE.human}>
-        {answer.choice}
-        {!hard && !confident && " · low confidence"}
+        {t(answer.choice)}
+        {!hard && !confident && ` · ${dict.answer.lowConfidence}`}
       </Pill>
     );
     if (!hard)
       body = Object.entries(answer.probabilities)
         .sort((a, b) => b[1] - a[1])
-        .map(([k, v]) => <Bar key={k} label={k} value={v} highlight={k === answer.choice} />);
+        .map(([k, v]) => <Bar key={k} label={t(k)} value={v} highlight={k === answer.choice} />);
   } else if (question.type === "score") {
     const levels = question.criteria;
     const nearest = levels[Math.round(Math.max(0, Math.min(levels.length - 1, answer.score)))];
     header = (
       <Pill className="bg-surface text-ink-2 ring-1 ring-line">
-        {hard ? nearest : `${answer.score.toFixed(2)} · ${nearest}`}
+        {hard ? t(nearest) : `${answer.score.toFixed(2)} · ${t(nearest)}`}
       </Pill>
     );
     if (!hard && answer.probabilities)
       body = answer.probabilities.map((p, i) => (
-        <Bar key={i} label={levels[i] ?? String(i)} value={p} highlight={levels[i] === nearest} />
+        <Bar key={i} label={t(levels[i] ?? String(i))} value={p} highlight={levels[i] === nearest} />
       ));
   }
 
@@ -83,7 +89,7 @@ export function AnswerBar({
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <span className="font-mono text-xs text-subtle">{question.type}</span>{" "}
-          <span className="text-sm font-medium text-ink">{name}</span>
+          <span className="font-mono text-sm font-medium text-ink" dir="ltr">{name}</span>
         </div>
         {header}
       </div>

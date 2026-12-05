@@ -2,29 +2,33 @@
 
 import type { QuestionSet, System1Result } from "@/lib/schemas";
 import { AnswerBar } from "./AnswerBar";
+import { useI18n } from "./I18nProvider";
 import { Panel, formatCost, type PanelState } from "./Panel";
 
 export function System1Panel({ state, questions }: { state: PanelState<System1Result>; questions: QuestionSet }) {
+  const { dict } = useI18n();
   const r = state.status === "done" ? state.result : null;
   return (
     <Panel
-      title="⚡ System 1 · Jev"
-      subtitle="Typed decisions + calibrated probabilities"
+      title={dict.panel.s1Title}
+      subtitle={dict.panel.s1Subtitle}
       accent="text-accent-text"
       state={state}
       stats={
         r && (
           <>
-            <span>model: {r.model}</span>
-            <span>{formatCost(r.costUsd)}</span>
-            <span className="text-live-text">output: typed ✓</span>
+            <span>
+              {dict.panel.model}: <span dir="ltr">{r.model}</span>
+            </span>
+            <span>{formatCost(r.costUsd, dict.panel.costNA)}</span>
+            <span className="text-live-text">{dict.panel.typed}</span>
           </>
         )
       }
     >
       {r?.simulated && (
         <p className="rounded-btn bg-beta-soft px-3 py-2 text-xs text-beta">
-          Simulated: keyword heuristics, not Jev. Set <code>S1_BASE_URL</code> to use the real model.
+          {dict.panel.simulated}
         </p>
       )}
       {r &&

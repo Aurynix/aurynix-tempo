@@ -2,41 +2,42 @@
 
 import type { QuestionSet, System2Result } from "@/lib/schemas";
 import { AnswerBar } from "./AnswerBar";
+import { useI18n } from "./I18nProvider";
 import { Panel, formatCost, type PanelState } from "./Panel";
 
-const PARSE = {
-  strict: { label: "parsed ✓", cls: "text-live-text" },
-  cleaned: { label: "parsed after cleanup ⚠", cls: "text-beta" },
-  failed: { label: "parse failed ✗", cls: "text-danger-text" },
-} as const;
+const PARSE_CLS = { strict: "text-live-text", cleaned: "text-beta", failed: "text-danger-text" } as const;
 
 export function System2Panel({ state, questions }: { state: PanelState<System2Result>; questions: QuestionSet }) {
+  const { dict } = useI18n();
+  const parseLabel = { strict: dict.panel.parsed, cleaned: dict.panel.cleaned, failed: dict.panel.failed };
   const r = state.status === "done" ? state.result : null;
   return (
     <Panel
-      title="🧠 System 2 · LLM"
-      subtitle="Free text, which we then try to parse"
+      title={dict.panel.s2Title}
+      subtitle={dict.panel.s2Subtitle}
       accent="text-ink"
       state={state}
       stats={
         r && (
           <>
-            <span>model: {r.model}</span>
+            <span>
+              {dict.panel.model}: <span dir="ltr">{r.model}</span>
+            </span>
             {r.usage && (
               <span>
-                tokens: {r.usage.inputTokens} in / {r.usage.outputTokens} out
+                {dict.panel.tokens}: {r.usage.inputTokens} {dict.panel.tokensIn} / {r.usage.outputTokens} {dict.panel.tokensOut}
               </span>
             )}
-            <span>{formatCost(r.costUsd)}</span>
-            <span className={PARSE[r.parse].cls}>{PARSE[r.parse].label}</span>
+            <span>{formatCost(r.costUsd, dict.panel.costNA)}</span>
+            <span className={PARSE_CLS[r.parse]}>{parseLabel[r.parse]}</span>
           </>
         )
       }
     >
       {r && (
         <>
-          <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded-btn border border-line bg-bg p-3 font-mono text-xs text-ink-2">
-            {r.raw || "(empty response — thinking tokens may have used up max_tokens)"}
+          <pre dir="auto" className="max-h-40 overflow-auto whitespace-pre-wrap rounded-btn border border-line bg-bg p-3 font-mono text-xs text-ink-2">
+            {r.raw || dict.panel.empty}
           </pre>
           {r.answers &&
             Object.entries(questions).map(([name, q]) =>

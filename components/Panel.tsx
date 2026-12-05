@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "./I18nProvider";
 import { LatencyBadge } from "./LatencyBadge";
 
 export type PanelState<T> =
@@ -8,8 +9,8 @@ export type PanelState<T> =
   | { status: "done"; result: T }
   | { status: "error"; error: string };
 
-export function formatCost(usd: number | null | undefined): string {
-  if (usd === null || usd === undefined) return "cost: n/a";
+export function formatCost(usd: number | null | undefined, na = "cost: n/a"): string {
+  if (usd === null || usd === undefined) return na;
   if (usd === 0) return "$0";
   return usd < 0.01 ? `$${usd.toFixed(6)}` : `$${usd.toFixed(4)}`;
 }
@@ -30,6 +31,7 @@ export function Panel<T extends { latencyMs: number }>({
   stats?: React.ReactNode;
   children?: React.ReactNode;
 }) {
+  const { dict } = useI18n();
   const running = state.status === "running";
   return (
     <section className="flex min-h-[420px] flex-col rounded-tile border border-line bg-surface shadow-card">
@@ -46,7 +48,7 @@ export function Panel<T extends { latencyMs: number }>({
       </header>
 
       <div className="flex-1 space-y-2 p-5">
-        {state.status === "idle" && <p className="text-sm text-subtle">Waiting for input…</p>}
+        {state.status === "idle" && <p className="text-sm text-subtle">{dict.panel.waiting}</p>}
         {running && (
           <div className="space-y-2">
             {[0, 1, 2].map((i) => (
