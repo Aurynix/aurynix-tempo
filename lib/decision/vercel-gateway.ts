@@ -1,5 +1,6 @@
 import "server-only";
 import type { QuestionSet } from "../schemas";
+import { assertAllowedGatewayModel, isAllowedGatewayModel } from "../providers/allowlist";
 import { normalise, postJson, reportedCost } from "./http";
 import type { DecisionProvider } from "./types";
 
@@ -11,8 +12,10 @@ export const vercelGateway = (): DecisionProvider => {
   return {
     name: "vercel-gateway",
     model,
-    configured: !!AI_GATEWAY_API_KEY,
+    // A model outside the allowlist is never called: listed as not configured, and refused if called anyway.
+    configured: !!AI_GATEWAY_API_KEY && isAllowedGatewayModel(model),
     async decide(state, questions, { timeoutMs }) {
+      assertAllowedGatewayModel(model);
       const body = { model, state, questions: toGateway(questions) };
       const data = await postJson("https://ai-gateway.vercel.sh/v1/evaluate", AI_GATEWAY_API_KEY, body, timeoutMs);
       return { answers: normalise(data, questions), costUsd: reportedCost(data) };

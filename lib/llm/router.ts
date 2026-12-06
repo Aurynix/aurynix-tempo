@@ -5,6 +5,8 @@ import { openrouter } from "./openrouter";
 import { vercelGateway } from "./vercel-gateway";
 import type { LLMProvider, LLMResult, Message } from "./types";
 
+export const MAX_TOKENS = 300;
+
 const ADAPTERS: Record<string, () => LLMProvider> = { "vercel-gateway": vercelGateway, gemini, openrouter };
 
 /** Providers in the order set by LLM_PROVIDERS (unknown names are ignored). */
@@ -19,7 +21,8 @@ export function generate(
   messages: Message[],
   opts: { simulateOutage?: boolean; only?: string } = {},
 ): Promise<Routed<LLMResult> & { price: LLMProvider["price"] }> {
-  const maxTokens = Math.min(Number(process.env.LLM_MAX_TOKENS ?? 1000), 2000);
+  // Hard cap 300: a classification answer is ~40 tokens, a support draft ~120. The env can only lower it.
+  const maxTokens = Math.min(Number(process.env.LLM_MAX_TOKENS) || MAX_TOKENS, MAX_TOKENS);
   // Per attempt: a stuck provider costs at most 15 s before the next one is tried.
   const timeoutMs = Number(process.env.LLM_TIMEOUT_MS ?? 15_000);
   const providers = llmProviders(opts.only);

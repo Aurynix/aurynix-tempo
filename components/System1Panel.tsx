@@ -3,7 +3,7 @@
 import type { QuestionSet, System1Result } from "@/lib/schemas";
 import { AnswerBar } from "./AnswerBar";
 import { useI18n } from "./I18nProvider";
-import { Panel, formatCost, type PanelState } from "./Panel";
+import { Panel, RecordedFor, SourceTag, formatCost, type PanelState } from "./Panel";
 
 export function System1Panel({ state, questions }: { state: PanelState<System1Result>; questions: QuestionSet }) {
   const { dict } = useI18n();
@@ -24,12 +24,14 @@ export function System1Panel({ state, questions }: { state: PanelState<System1Re
               {dict.panel.servedBy}: <span dir="ltr">{r.provider}</span>
               {r.fallback && <span className="ms-1 rounded bg-beta-soft px-1.5 text-beta">{dict.panel.fallback}</span>}
             </span>
-            <span>{formatCost(r.costUsd, dict.panel.costNA, dict.panel.costFree)}</span>
+            {(r.source ?? "live") === "live" && <span>{formatCost(r.costUsd, dict.panel.costNA, dict.panel.costFree)}</span>}
+            <SourceTag source={r.source} />
             <span className="text-live-text">{dict.panel.typed}</span>
           </>
         )
       }
     >
+      <RecordedFor message={r?.recordedFor} />
       {r?.simulated && (
         <p className="rounded-btn bg-beta-soft px-3 py-2 text-xs text-beta">
           {dict.panel.simulated}

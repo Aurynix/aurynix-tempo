@@ -5,7 +5,9 @@ import { system2 } from "@/lib/system2";
 // Three providers × 15 s timeout, plus headroom.
 export const maxDuration = 60;
 
-export const POST = runHandler("s2", ({ message, scenario, simulateOutage }) => {
+const BUILDER_ROLE = "You are a careful classification assistant.";
+
+export const POST = runHandler(2, ({ message, scenario, questions, simulateOutage }) => {
   const s = SCENARIOS[scenario];
-  return system2(message, s.questions, s.role, { simulateOutage });
+  return system2(message, questions ?? s.questions, questions ? BUILDER_ROLE : s.role, { simulateOutage });
 });

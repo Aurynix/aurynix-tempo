@@ -1,5 +1,6 @@
 "use client";
 
+import type { Source } from "@/lib/schemas";
 import { useI18n } from "./I18nProvider";
 import { LatencyBadge } from "./LatencyBadge";
 
@@ -13,6 +14,29 @@ export function formatCost(usd: number | null | undefined, na = "cost: n/a", fre
   if (usd === null || usd === undefined) return na;
   if (usd === 0) return free;
   return usd < 0.01 ? `$${usd.toFixed(6)}` : `$${usd.toFixed(4)}`;
+}
+
+/** Footer label for answers that cost nothing because they weren't a live call. */
+export function SourceTag({ source }: { source?: Source }) {
+  const { dict } = useI18n();
+  if (source !== "cached" && source !== "recorded") return null;
+  return (
+    <span className="rounded bg-surface-2 px-1.5 text-ink-2" title={dict.panel.replayed}>
+      {source === "cached" ? dict.panel.sourceCached : dict.panel.sourceRecorded}
+    </span>
+  );
+}
+
+/** Shown above the answers when they were recorded for another (sample) message. */
+export function RecordedFor({ message }: { message?: string }) {
+  const { dict } = useI18n();
+  if (!message) return null;
+  return (
+    <div className="rounded-btn border border-line bg-surface-2 px-3 py-2 text-xs text-muted">
+      <span className="font-semibold">{dict.panel.recordedFor}</span>{" "}
+      <span dir="auto" className="text-ink-2">“{message}”</span>
+    </div>
+  );
 }
 
 /** Shared frame for both panels: title, live timer, status/error, footer stats. */

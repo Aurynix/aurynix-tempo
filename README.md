@@ -252,13 +252,20 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 - [ ] Learn page (Arabic + English)
 
 ### Phase 4: Hardening (2 days, required before sharing)
-- [x] Rate limit: 20 runs / hour / IP per system (`lib/ratelimit.ts`; Upstash when configured, in-memory per instance otherwise)
-- [ ] Hard budget caps on every API key / gateway (AI Gateway budget: set in the Vercel dashboard)
-- [x] Input ≤ 1,000 chars, LLM `max_tokens` ≤ 2,000 (thinking models need more than 500), 15 s timeout per provider
-- [ ] Cache preset scenario results
-- [x] Turnstile before any model call (`/api/verify` → signed one-hour cookie); on when both keys are set
+Every live call goes through `lib/handler.ts`, cheapest checks first: size and schema → recorded preset or 24 h cache ($0) → demo mode → Turnstile → visitor limit → atomic daily reservation → model call → spend, call log, cache.
+
+- [x] Per visitor: 10 live runs / hour and 30 / day per IP (a race = 2). Over the limit → 429 with retry time (EN/AR) and a recorded example in the panels
+- [x] Site-wide per UTC day: `DAILY_LIVE_RUN_CAP=500` runs and `DAILY_SPEND_CAP_USD=0.10` (real gateway cost). Either one → demo mode until midnight UTC: recorded results with a banner, nothing paid is called
+- [x] Kill switch: `LIVE_MODE=off` → demo mode everywhere
+- [x] Gateway model allowlist in code (`lib/providers/allowlist.ts`): only `typesafe-ai/jev` and `google/gemini-2.5-flash-lite`; `ALLOWED_GATEWAY_MODELS` can narrow it, not widen it; refused before any network call
+- [x] Input ≤ 1,000 chars and bodies ≤ 16 KB (server side), System 2 `max_tokens` ≤ 300, 15 s timeout per provider; builder: ≤ 6 questions, ≤ 10 options, 2–10 score levels, ≤ 200 chars per instruction
+- [x] Preset messages answered from `data/recorded.json` (`npm run record`), never live; other repeats cached 24 h; labelled "recorded · $0" / "cached · $0"
+- [x] `/api/usage`: today's runs and spend, caps, demo mode (no secrets); every answered run logged to Upstash for 30 days (provider, model, cost, live/cached/recorded)
+- [x] Turnstile before the first live run (signed one-hour cookie); on when both keys are set
+- [ ] Upstash connected in production (without it every instance counts on its own)
+- [ ] Turnstile keys in production
+- [ ] AI Gateway budget cap in the Vercel dashboard: the only protection if the key itself leaks
 - [x] Keys server-side only, never `NEXT_PUBLIC_`
-- [ ] Footer notice: removed at the owner's request; consider a short line near the input instead
 - [x] Error states: provider down → fallback chain, then a friendly message with the attempts
 
 ### Phase 5: Deploy (1 day)
