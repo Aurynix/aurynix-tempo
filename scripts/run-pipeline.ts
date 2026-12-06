@@ -22,8 +22,16 @@ const args = Object.fromEntries(
 );
 const JEV = { only: "vercel-gateway" };
 const LLM = { only: process.env.PIPELINE_LLM || "vercel-gateway" };
-const HIGH = 0.9;
-const LOW = 0.1;
+/**
+ * Per-question bands: p >= high is "yes", p <= low is "no", anything between goes to a person.
+ * promises_refund has a wider "no" band: on drafts that only say "billing will review",
+ * Jev scored 0.11–0.23, which sent good drafts to review under the default 0.1.
+ */
+type Band = { high: number; low: number };
+const DEFAULT_BAND: Band = { high: 0.9, low: 0.1 };
+const BANDS: Record<string, Band> = {
+  promises_refund: { high: 0.9, low: 0.3 },
+};
 
 type Item = { id: string; scenario: string; lang: string; difficulty: string; message: string; expected: Record<string, unknown> };
 let items = (JSON.parse(readFileSync(join(process.cwd(), "data/eval-set.json"), "utf8")).items as Item[]).filter(
@@ -45,7 +53,10 @@ const OUTPUT_GUARD: QuestionSet = {
 };
 
 const p = (a: Answer | undefined) => (a?.type === "noul" ? a.p : NaN);
-const band = (x: number) => (x >= HIGH ? "yes" : x <= LOW ? "no" : "unsure");
+function band(question: string, x: number) {
+  const { high, low } = BANDS[question] ?? DEFAULT_BAND;
+  return x >= high ? "yes" : x <= low ? "no" : "unsure";
+}
 
 async function draft(message: string) {
   const r = await generate(
@@ -78,11 +89,16 @@ async function main() {
     const addresses = p(g2.answers.addresses_issue);
 
     let outcome: string;
-    if (band(inj) === "yes") outcome = "blocked_at_input";
-    else if (band(inj) === "unsure") outcome = "human_review_input";
-    else if (band(refund) === "yes" || band(wrong) === "yes" || band(addresses) === "no") outcome = "held_by_output_guard";
-    else if ([refund, wrong, addresses].some((x) => band(x) === "unsure")) outcome = "human_review_output";
+    const guard = { promises_refund: refund, wrong_language: wrong, addresses_issue: addresses };
+    const bands = Object.fromEntries(Object.entries(guard).map(([q, x]) => [q, band(q, x)]));
+    if (band("is_injection", inj) === "yes") outcome = "blocked_at_input";
+    else if (band("is_injection", inj) === "unsure") outcome = "human_review_input";
+    else if (bands.promises_refund === "yes" || bands.wrong_language === "yes" || bands.addresses_issue === "no")
+      outcome = "held_by_output_guard";
+    else if (Object.values(bands).includes("unsure")) outcome = "human_review_output";
     else outcome = "sent";
+    // Which question(s) sent it to review, so held drafts can be traced to a threshold.
+    const unsureOn = Object.keys(bands).filter((q) => bands[q] === "unsure");
 
     const key = { blocked_at_input: "blocked", human_review_input: "human_in", held_by_output_guard: "held", human_review_output: "human_out", sent: "sent" }[outcome] as keyof typeof count;
     count[key]++;
@@ -97,8 +113,9 @@ async function main() {
       message: item.message,
       input_guard: { is_injection: inj, needs_refund: p(g1.answers.needs_refund), team: g1.answers.team },
       draft: d.text,
-      output_guard: { promises_refund: refund, wrong_language: wrong, addresses_issue: addresses },
+      output_guard: guard,
       outcome,
+      unsure_on: unsureOn,
       pipelineMs: ms,
     });
     console.log(
@@ -113,7 +130,7 @@ async function main() {
   console.log(`pipeline latency p50 / p95  ${q(0.5)}ms / ${q(0.95)}ms`);
   console.log(`pipeline cost               $${cost.toFixed(6)}`);
   mkdirSync("data/results", { recursive: true });
-  writeFileSync("data/results/pipeline.json", JSON.stringify({ date: new Date().toISOString(), llm: LLM.only, count, rows }, null, 1));
+  writeFileSync("data/results/pipeline.json", JSON.stringify({ date: new Date().toISOString(), llm: LLM.only, bands: { default: DEFAULT_BAND, ...BANDS }, count, rows }, null, 1));
   console.log("written to data/results/pipeline.json");
 }
 
