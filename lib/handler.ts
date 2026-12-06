@@ -1,5 +1,5 @@
 import "server-only";
-import { RunRequest } from "./schemas";
+import { RunRequest, type Attempt } from "./schemas";
 
 /** Missing/invalid server config: safe to show the message to the visitor. */
 export class ConfigError extends Error {
@@ -28,6 +28,10 @@ export function runHandler<T>(run: (req: RunRequest) => Promise<T>) {
       console.error(err);
       if (err instanceof Error && err.name === "ConfigError") {
         return Response.json({ error: err.message }, { status: 503 });
+      }
+      if (err instanceof Error && err.name === "AllProvidersFailedError") {
+        const attempts = (err as Error & { attempts: Attempt[] }).attempts;
+        return Response.json({ error: "Every model provider is unavailable right now.", attempts }, { status: 502 });
       }
       const timeout = err instanceof Error && err.name === "TimeoutError";
       return Response.json(

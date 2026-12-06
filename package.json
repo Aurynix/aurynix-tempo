@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "eval": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/run-eval.ts"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -24,6 +25,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

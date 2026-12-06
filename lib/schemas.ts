@@ -39,7 +39,8 @@ export type QuestionSet = z.infer<typeof QuestionSet>;
 export const RunRequest = z.object({
   message: z.string().trim().min(1, "Message is empty").max(MAX_INPUT_CHARS),
   scenario: z.enum(SCENARIO_IDS).default("support"),
-  frontier: z.boolean().optional(),
+  /** Demo: pretend the primary provider is down for this request only. */
+  simulateOutage: z.boolean().optional(),
 });
 export type RunRequest = z.infer<typeof RunRequest>;
 
@@ -51,7 +52,37 @@ export type Answer =
 
 export type Usage = { inputTokens: number; outputTokens: number };
 
-export type System1Result = {
+/** One try at one provider, in the order the router went through them. */
+export type Attempt = {
+  provider: string;
+  ok: boolean;
+  latencyMs?: number;
+  error?: string;
+  /** Skipped because it failed recently (circuit open). */
+  skipped?: boolean;
+  /** Taken down by the visitor's "simulate outage" switch. */
+  simulated?: boolean;
+};
+
+/** Which provider served the answer, and whether it was a fallback. */
+type Served = { provider: string; fallback: boolean; attempts: Attempt[] };
+
+export type ProviderHealth = {
+  provider: string;
+  model: string | null;
+  configured: boolean;
+  local: boolean;
+  status: "up" | "down" | "not_configured";
+  lastError: string | null;
+  lastLatencyMs: number | null;
+};
+
+export type HealthReport = {
+  system1: ProviderHealth[];
+  system2: ProviderHealth[];
+};
+
+export type System1Result = Served & {
   system: 1;
   model: string;
   simulated: boolean;
@@ -60,9 +91,11 @@ export type System1Result = {
   costUsd: number | null;
 };
 
-export type System2Result = {
+export type System2Result = Served & {
   system: 2;
   model: string;
+  /** Prompt file id, e.g. "system2-classify.v1". */
+  prompt: string;
   latencyMs: number;
   raw: string;
   parse: "strict" | "cleaned" | "failed";
@@ -71,4 +104,4 @@ export type System2Result = {
   costUsd: number | null;
 };
 
-export type ApiError = { error: string };
+export type ApiError = { error: string; attempts?: Attempt[] };

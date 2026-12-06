@@ -1,26 +1,44 @@
 "use client";
 
-import { useRef, useState } from "react";
-import type { ApiError, System1Result, System2Result } from "@/lib/schemas";
+import { useEffect, useRef, useState } from "react";
+import type { ApiError, Attempt, HealthReport, System1Result, System2Result } from "@/lib/schemas";
 import { MAX_INPUT_CHARS } from "@/lib/schemas";
 import { SCENARIOS, type ScenarioId } from "@/lib/questions";
 import { useI18n } from "./I18nProvider";
 import type { PanelState } from "./Panel";
+import { ProviderStatus } from "./ProviderStatus";
 import { System1Panel } from "./System1Panel";
 import { System2Panel } from "./System2Panel";
 
-async function call<T>(path: string, message: string, scenario: ScenarioId, signal: AbortSignal): Promise<T> {
+type CallError = Error & { attempts?: Attempt[] };
+
+async function call<T>(
+  path: string,
+  body: { message: string; scenario: ScenarioId; simulateOutage: boolean },
+  signal: AbortSignal,
+): Promise<T> {
   const res = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message, scenario }),
+    body: JSON.stringify(body),
     signal,
   });
   const data = (await res.json().catch(() => ({ error: "Unexpected response" }))) as T | ApiError;
   if (!res.ok || (data && typeof data === "object" && "error" in data)) {
-    throw new Error((data as ApiError).error ?? `Request failed (${res.status})`);
+    const err: CallError = new Error((data as ApiError).error ?? `Request failed (${res.status})`);
+    err.attempts = (data as ApiError).attempts;
+    throw err;
   }
   return data as T;
+}
+
+async function fetchHealth(): Promise<HealthReport | null> {
+  try {
+    const res = await fetch("/api/health", { cache: "no-store" });
+    return res.ok ? ((await res.json()) as HealthReport) : null;
+  } catch {
+    return null;
+  }
 }
 
 export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioId }) {
@@ -31,6 +49,17 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
   const [s1, setS1] = useState<PanelState<System1Result>>({ status: "idle" });
   const [s2, setS2] = useState<PanelState<System2Result>>({ status: "idle" });
   const abortRef = useRef<AbortController | null>(null);
+  const [health, setHealth] = useState<HealthReport | null>(null);
+  const [attempts, setAttempts] = useState<{ 1?: Attempt[]; 2?: Attempt[] }>({});
+  const [outage, setOutage] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetchHealth().then((h) => live && setHealth(h));
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const running = s1.status === "running" || s2.status === "running";
 
@@ -43,15 +72,19 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
     const startedAt = performance.now();
     setS1({ status: "running", startedAt });
     setS2({ status: "running", startedAt });
+    setAttempts({});
 
     // Fire both in parallel, so visitors watch System 1 finish first.
+    const body = { message: text, scenario: scenarioId, simulateOutage: outage };
     const fail = (e: unknown) => (e instanceof Error && e.name === "AbortError" ? null : String((e as Error).message ?? e));
-    call<System1Result>("/api/system1", text, scenarioId, ac.signal)
-      .then((result) => setS1({ status: "done", result }))
-      .catch((e) => { const m = fail(e); if (m) setS1({ status: "error", error: m }); });
-    call<System2Result>("/api/system2", text, scenarioId, ac.signal)
-      .then((result) => setS2({ status: "done", result }))
-      .catch((e) => { const m = fail(e); if (m) setS2({ status: "error", error: m }); });
+    const track = (system: 1 | 2, a: Attempt[] | undefined) => setAttempts((prev) => ({ ...prev, [system]: a }));
+    const p1 = call<System1Result>("/api/system1", body, ac.signal)
+      .then((result) => { setS1({ status: "done", result }); track(1, result.attempts); })
+      .catch((e: CallError) => { const m = fail(e); if (m) { setS1({ status: "error", error: m }); track(1, e.attempts); } });
+    const p2 = call<System2Result>("/api/system2", body, ac.signal)
+      .then((result) => { setS2({ status: "done", result }); track(2, result.attempts); })
+      .catch((e: CallError) => { const m = fail(e); if (m) { setS2({ status: "error", error: m }); track(2, e.attempts); } });
+    Promise.all([p1, p2]).then(() => fetchHealth().then((h) => h && setHealth(h)));
   }
 
   return (
@@ -96,6 +129,8 @@ export function SplitScreen({ scenarioId = "support" }: { scenarioId?: ScenarioI
           </button>
         </div>
       </div>
+
+      <ProviderStatus health={health} attempts={attempts} outage={outage} onOutageChange={setOutage} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <System1Panel state={s1} questions={scenario.questions} />

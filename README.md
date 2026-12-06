@@ -87,30 +87,37 @@ aurynix-tempo/
 │   └── api/
 │       ├── system1/route.ts
 │       ├── system2/route.ts
+│       ├── health/route.ts      # provider status per system (no model calls)
 │       ├── pipeline/route.ts
 │       └── race/route.ts
 ├── components/
 │   ├── SplitScreen.tsx
 │   ├── System1Panel.tsx         # renders noul / choice / score bars
 │   ├── System2Panel.tsx         # raw text + parse status
+│   ├── ProviderStatus.tsx       # fallback chain + "simulate outage" switch
 │   ├── AnswerBar.tsx
 │   ├── LatencyBadge.tsx
 │   ├── PipelineFlow.tsx
 │   └── CalibrationChart.tsx
 ├── lib/
-│   ├── system1.ts               # Jev client (fetch /v1/systemone)
-│   ├── system2.ts               # LLM client
+│   ├── system1.ts               # System 1: ask the decision router, flag simulated answers
+│   ├── system2.ts               # System 2: build prompt, ask the LLM router, parse JSON
+│   ├── providers/router.ts      # shared fallback + circuit breaker
+│   ├── llm/                     # LLMProvider interface + gemini, openrouter adapters
+│   ├── decision/                # DecisionProvider interface + vercel-gateway, openrouter, typesafe, simulator
 │   ├── policy.ts                # thresholds, decisions
 │   ├── questions.ts             # scenario question sets
 │   ├── pricing.ts               # cost estimates per model
 │   ├── ratelimit.ts
 │   └── schemas.ts               # zod schemas
+├── prompts/
+│   └── system2-classify.v1.ts   # versioned prompt (add v2 beside it, eval, then switch)
 ├── data/
-│   ├── eval-set.json            # 100+ labeled messages
+│   ├── eval-set.json            # labelled messages (12 now, target 100+)
 │   ├── race-results.json        # precomputed batch race
 │   └── calibration.json         # computed from eval
 ├── scripts/
-│   ├── run-eval.ts              # runs eval-set through Jev + LLM
+│   ├── run-eval.ts              # npm run eval -- --provider=<name>
 │   └── build-race.ts            # precomputes the race
 ├── .env.example
 └── README.md
@@ -121,39 +128,28 @@ aurynix-tempo/
 ## 5. Environment variables
 
 ```bash
-# System 1 — pick ONE provider.
-# Leave S1_BASE_URL empty to run in SIMULATED mode (keyword heuristics, labelled in the UI).
-S1_BASE_URL=https://api.typesafe.ai        # TypeSafe direct (early access)
-S1_API_KEY=ts_...
-S1_MODEL=jev-latest
-# Vercel AI Gateway (TypeSafe-compatible endpoint, not yet tested here):
-# S1_BASE_URL=https://ai-gateway.vercel.sh/typesafe   S1_API_KEY=<AI Gateway key>   S1_MODEL=typesafe-ai/jev
-# Local dev alternative:
-# S1_BASE_URL=http://localhost:11434   S1_API_KEY=ollama   S1_MODEL=tev1
+# Fallback order per system. Providers with missing env vars are skipped.
+LLM_PROVIDERS=gemini,openrouter
+DECISION_PROVIDERS=vercel-gateway,openrouter,typesafe,simulator
 
-# System 2 — any OpenAI-compatible endpoint (Gemini shown)
-LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
-LLM_API_KEY=...                            # Google AI Studio key
-LLM_MODEL=gemini-3.8-flash
-LLM_MODEL_FRONTIER=<frontier-model-id>
-LLM_REASONING_EFFORT=low                   # Gemini 3 always thinks; "low" reduces it
-LLM_MAX_TOKENS=1000                        # thinking tokens count too
+# System 2 providers
+GEMINI_API_KEY=...            # Google AI Studio (old LLM_API_KEY / LLM_MODEL names still work)
+GEMINI_MODEL=gemini-3.8-flash
+OPENROUTER_API_KEY=...        # fallback
+OPENROUTER_MODEL=<openrouter-model-id>
+
+# System 1 providers (the simulator needs nothing and is always last)
+AI_GATEWAY_API_KEY=...        # Jev via Vercel AI Gateway (untested here)
+OPENROUTER_JEV_MODEL=         # Jev via OpenRouter (untested here)
+S1_BASE_URL= S1_API_KEY= S1_MODEL=   # TypeSafe direct
 
 # Policy (not secret; also read by the browser)
 NEXT_PUBLIC_THRESHOLD_HIGH=0.9
 NEXT_PUBLIC_THRESHOLD_LOW=0.1
 NEXT_PUBLIC_MIN_CHOICE_CONFIDENCE=0.7
-
-# Protection
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
-TURNSTILE_SECRET_KEY=
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ```
 
-> See `.env.example` for the full list (including optional prices for the cost estimate).
-
-> ⚠️ Gateways (Vercel AI Gateway, OpenRouter, Cloudflare) use **different model strings and slightly different schemas** than TypeSafe direct. Keep all Jev calls inside `lib/system1.ts` so switching providers is a one-file change.
+> See `.env.example` for the full list (timeouts, circuit breaker, prices, Phase 4 protection).
 
 ---
 
@@ -181,22 +177,21 @@ export const TRIAGE = {
 | `choice` | `choice`, `confidence`, `probabilities` | Best option + every option's probability |
 | `score` | `score: 2.75`, `probabilities` | Probability-weighted level (can fall between levels) |
 
-### 6.2 System 1 client
+### 6.2 Providers: rent the intelligence, own the system
 
-```ts
-// lib/system1.ts
-export async function system1(state: Record<string, unknown>, questions: object) {
-  const t0 = performance.now();
-  const res = await fetch(`${process.env.S1_BASE_URL}/v1/systemone`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.S1_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: process.env.S1_MODEL, state, questions }),
-  });
-  if (!res.ok) throw new Error(`System 1 ${res.status}: ${await res.text()}`);
-  const data = await res.json();
-  return { ...data, latencyMs: Math.round(performance.now() - t0) };
-}
+Pages and API routes never import a provider. They call `system1()` / `system2()`, which go through a router:
+
 ```
+system2() ── prompt + parse ──▶ llm/router ──▶ gemini → openrouter
+system1() ── flag simulated ──▶ decision/router ──▶ vercel-gateway → openrouter → typesafe → simulator
+```
+
+- **One interface per system** (`LLMProvider.generate`, `DecisionProvider.decide`). Each adapter maps its own wire format (for example the gateway's `boolean` vs Jev's `noul`) to the shared `Answer` shape.
+- **Fallback + circuit breaker** (`lib/providers/router.ts`): a failed provider is skipped for 60 s, and every attempt is returned to the UI, which shows *served by … (fallback)*.
+- **Simulator last**: if it answers, the result is flagged `simulated` and labelled. It is never shown as Jev output.
+- **`/api/health`** reports each provider as up / down / not configured, from real traffic. It makes no model calls.
+- **Simulate outage**: a visitor switch that takes the primary provider down *for that request only*, so anyone can watch the fallback.
+- **Prompts are versioned files** in `prompts/`. Before switching provider or prompt: `npm run eval -- --provider=openrouter` and compare with the current one.
 
 ### 6.3 Policy: the model answers, our code decides
 
@@ -285,6 +280,7 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 3. Report **calibration** (Jev) and **parse failure rate** (LLM).
 4. Test **robustness**: option order, wording, typos.
 5. Be honest on the site: vendor claims vs our measurements.
+6. Before switching provider, run `npm run eval -- --provider=<name>` (add `--system=1` for Jev providers, `--delay=<ms>` on free tiers) and compare accuracy, parse failures and latency.
 
 > **Confidence ≠ Proof · Probability ≠ Explanation**
 

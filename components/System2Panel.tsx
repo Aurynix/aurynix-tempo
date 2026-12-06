@@ -23,6 +23,10 @@ export function System2Panel({ state, questions }: { state: PanelState<System2Re
             <span>
               {dict.panel.model}: <span dir="ltr">{r.model}</span>
             </span>
+            <span>
+              {dict.panel.servedBy}: <span dir="ltr">{r.provider}</span>
+              {r.fallback && <span className="ms-1 rounded bg-beta-soft px-1.5 text-beta">{dict.panel.fallback}</span>}
+            </span>
             {r.usage && (
               <span>
                 {dict.panel.tokens}: {r.usage.inputTokens} {dict.panel.tokensIn} / {r.usage.outputTokens} {dict.panel.tokensOut}
