@@ -8,6 +8,7 @@ import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LOCALES, dirOf, getDict, isLocale, localePath } from "@/lib/i18n";
+import { LEARN_UI } from "@/lib/learn";
 import "../globals.css";
 
 // Variable names are the ones the brand font stack reads.
@@ -43,6 +44,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const nav = [
     { href: localePath(lang, "/"), label: dict.nav.split },
     { href: localePath(lang, "/scenarios"), label: dict.nav.scenarios },
+    { href: localePath(lang, "/learn"), label: LEARN_UI[lang].nav },
   ];
 
   return (

@@ -31,6 +31,7 @@ Daniel Kahneman's *Thinking, Fast and Slow* describes two modes of thinking:
 | 2 | **Scenarios** (`/scenarios/[id]`) | Presets: support ticket · moderation · lead qualification · agent "which tool next?" |
 | 3 | **Question builder** (`/build`) | Visitors define their own Noul / Choice / Score and test it on both systems |
 | 4 | **Pipeline** (`/pipeline`) | Jev input guard → LLM draft → Jev output guard, animated |
+| 5 | **Learn** (`/learn`, `/learn/1` … `/learn/10`) | 10-lesson tutorial, EN + AR: concept, demo, exercise, quiz, takeaway; progress in localStorage. Lessons 1–3 live |
 | 5 | **Batch race** (`/race`) | Classify 100 tickets. Progress bars, total time, total cost. |
 | 6 | **Calibration** (`/calibration`) | "When Jev says 90%, it's right X% of the time", from our own eval |
 | 7 | **Learn** (`/learn`) | System 1 vs 2, RLHF / RLVR / RLCD, thresholds, "Confidence ≠ Proof" |
