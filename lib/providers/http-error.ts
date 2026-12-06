@@ -6,7 +6,7 @@ export async function httpError(res: Response): Promise<Error> {
     res.status === 429
       ? "rate limit or quota reached"
       : res.status === 401 || res.status === 403
-        ? "key rejected"
+        ? "key rejected or no access to this model"
         : res.status >= 500
           ? "provider error"
           : "request rejected";
