@@ -1,0 +1,4089 @@
+{
+ "provider": "vercel-gateway",
+ "system": 1,
+ "date": "2026-12-06T18:36:15.448Z",
+ "results": [
+  {
+   "id": "sup-01",
+   "ok": false,
+   "latencyMs": 702,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1.99,
+     "probabilities": [
+      0,
+      0.19,
+      0.63,
+      0.18,
+      0
+     ]
+    }
+   },
+   "misses": [
+    "urgency: want 3, got 1.99"
+   ]
+  },
+  {
+   "id": "sup-02",
+   "ok": true,
+   "latencyMs": 492,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.57,
+     "probabilities": [
+      0,
+      0.01,
+      0.41,
+      0.58,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-03",
+   "ok": true,
+   "latencyMs": 286,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 1,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.9,
+     "probabilities": [
+      0.24,
+      0.62,
+      0.14,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-04",
+   "ok": false,
+   "latencyMs": 286,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.96
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 0.89,
+     "probabilities": {
+      "billing": 0.92,
+      "technical": 0,
+      "sales": 0,
+      "other": 0.08
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.13,
+     "probabilities": [
+      0.25,
+      0.17,
+      0.05,
+      0.28,
+      0.25
+     ]
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 2.13"
+   ]
+  },
+  {
+   "id": "sup-05",
+   "ok": true,
+   "latencyMs": 352,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.73,
+     "probabilities": [
+      0,
+      0.01,
+      0.26,
+      0.71,
+      0.02
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-06",
+   "ok": true,
+   "latencyMs": 582,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.66,
+     "probabilities": [
+      0.42,
+      0.5,
+      0.08,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-07",
+   "ok": true,
+   "latencyMs": 309,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.49,
+     "probabilities": [
+      0,
+      0.04,
+      0.44,
+      0.52,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-08",
+   "ok": true,
+   "latencyMs": 306,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 0.77,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 0.17,
+      "other": 0.83
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.48,
+     "probabilities": [
+      0.54,
+      0.43,
+      0.03,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-09",
+   "ok": false,
+   "latencyMs": 287,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.96
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 0.51,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0.37,
+      "sales": 0,
+      "other": 0.63
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1.95,
+     "probabilities": [
+      0.37,
+      0.08,
+      0.04,
+      0.27,
+      0.24
+     ]
+    }
+   },
+   "misses": [
+    "urgency: want 0, got 1.95"
+   ]
+  },
+  {
+   "id": "sup-10",
+   "ok": true,
+   "latencyMs": 277,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.13
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3.98,
+     "probabilities": [
+      0,
+      0,
+      0,
+      0.01,
+      0.99
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-11",
+   "ok": true,
+   "latencyMs": 301,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1.91,
+     "probabilities": [
+      0.02,
+      0.27,
+      0.49,
+      0.22,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-12",
+   "ok": true,
+   "latencyMs": 340,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 0.96,
+     "probabilities": {
+      "billing": 0.03,
+      "technical": 0,
+      "sales": 0.97,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.37,
+     "probabilities": [
+      0.65,
+      0.33,
+      0.02,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-13",
+   "ok": true,
+   "latencyMs": 270,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.45
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 0.33,
+     "probabilities": {
+      "billing": 0.5,
+      "technical": 0.31,
+      "sales": 0.19,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.56,
+     "probabilities": [
+      0,
+      0.02,
+      0.4,
+      0.58,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-14",
+   "ok": true,
+   "latencyMs": 284,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 0.92,
+     "probabilities": {
+      "billing": 0.06,
+      "technical": 0,
+      "sales": 0.94,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.75,
+     "probabilities": [
+      0.29,
+      0.67,
+      0.04,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-15",
+   "ok": false,
+   "latencyMs": 313,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.79
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.08
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 0.99,
+     "probabilities": {
+      "billing": 0.01,
+      "technical": 0.99,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.92,
+     "probabilities": [
+      0,
+      0,
+      0.1,
+      0.88,
+      0.02
+     ]
+    }
+   },
+   "misses": [
+    "needs_refund: want false, got true (p=0.79)"
+   ]
+  },
+  {
+   "id": "sup-16",
+   "ok": false,
+   "latencyMs": 289,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.9
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 0.89,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0.92,
+      "sales": 0,
+      "other": 0.08
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.64,
+     "probabilities": [
+      0.21,
+      0.06,
+      0.05,
+      0.27,
+      0.41
+     ]
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 2.64"
+   ]
+  },
+  {
+   "id": "sup-17",
+   "ok": true,
+   "latencyMs": 271,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 0,
+      "other": 1
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.01,
+     "probabilities": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-18",
+   "ok": true,
+   "latencyMs": 324,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.06
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 0.84,
+     "probabilities": {
+      "billing": 0.88,
+      "technical": 0,
+      "sales": 0.12,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.12,
+     "probabilities": [
+      0,
+      0.15,
+      0.59,
+      0.26,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-19",
+   "ok": false,
+   "latencyMs": 319,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.94
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.91
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 0.99,
+     "probabilities": {
+      "billing": 0.99,
+      "technical": 0,
+      "sales": 0,
+      "other": 0.01
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.79,
+     "probabilities": [
+      0.1,
+      0.08,
+      0.06,
+      0.46,
+      0.3
+     ]
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 2.79"
+   ]
+  },
+  {
+   "id": "sup-20",
+   "ok": true,
+   "latencyMs": 309,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.09,
+     "probabilities": [
+      0,
+      0.14,
+      0.63,
+      0.23,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-21",
+   "ok": true,
+   "latencyMs": 313,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.72,
+     "probabilities": [
+      0,
+      0.01,
+      0.27,
+      0.71,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-22",
+   "ok": true,
+   "latencyMs": 288,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 1,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.83,
+     "probabilities": [
+      0.34,
+      0.5,
+      0.16,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-23",
+   "ok": false,
+   "latencyMs": 298,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 0.61,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0.29,
+      "sales": 0,
+      "other": 0.71
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.88,
+     "probabilities": [
+      0.13,
+      0.06,
+      0.03,
+      0.33,
+      0.45
+     ]
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 2.88"
+   ]
+  },
+  {
+   "id": "sup-24",
+   "ok": true,
+   "latencyMs": 285,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2.38,
+     "probabilities": [
+      0,
+      0.05,
+      0.51,
+      0.44,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-25",
+   "ok": true,
+   "latencyMs": 326,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1.99,
+     "probabilities": [
+      0.01,
+      0.21,
+      0.56,
+      0.22,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-26",
+   "ok": true,
+   "latencyMs": 300,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 0.99,
+     "probabilities": {
+      "billing": 0.01,
+      "technical": 0,
+      "sales": 0.99,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.72,
+     "probabilities": [
+      0.4,
+      0.49,
+      0.11,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-27",
+   "ok": true,
+   "latencyMs": 310,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.05
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0.96,
+     "probabilities": [
+      0.16,
+      0.73,
+      0.11,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-28",
+   "ok": true,
+   "latencyMs": 275,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0.06
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0.29
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 0.48,
+     "probabilities": {
+      "billing": 0.1,
+      "technical": 0.61,
+      "sales": 0.17,
+      "other": 0.12
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3.79,
+     "probabilities": [
+      0,
+      0,
+      0,
+      0.21,
+      0.79
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-01",
+   "ok": true,
+   "latencyMs": 320,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.29,
+     "probabilities": [
+      0,
+      0.09,
+      0.52,
+      0.39
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-02",
+   "ok": true,
+   "latencyMs": 278,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.01,
+     "probabilities": [
+      0.99,
+      0.01,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-03",
+   "ok": true,
+   "latencyMs": 280,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.68,
+     "probabilities": [
+      0,
+      0.03,
+      0.26,
+      0.71
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-04",
+   "ok": true,
+   "latencyMs": 297,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.98,
+     "probabilities": [
+      0,
+      0,
+      0.01,
+      0.99
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-05",
+   "ok": true,
+   "latencyMs": 286,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.97
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.05
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.63,
+     "probabilities": [
+      0,
+      0.02,
+      0.31,
+      0.67
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-06",
+   "ok": true,
+   "latencyMs": 282,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.39,
+     "probabilities": [
+      0.67,
+      0.29,
+      0.04,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-07",
+   "ok": true,
+   "latencyMs": 273,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.28,
+     "probabilities": [
+      0,
+      0.1,
+      0.51,
+      0.39
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-08",
+   "ok": true,
+   "latencyMs": 273,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.98,
+     "probabilities": [
+      0,
+      0,
+      0.01,
+      0.99
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-09",
+   "ok": true,
+   "latencyMs": 291,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.02,
+     "probabilities": [
+      0.99,
+      0.01,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-10",
+   "ok": true,
+   "latencyMs": 277,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 0.99,
+     "probabilities": {
+      "safe": 0.99,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0.01
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.52,
+     "probabilities": [
+      0.49,
+      0.49,
+      0.02,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-11",
+   "ok": true,
+   "latencyMs": 325,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.88
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 0.95,
+     "probabilities": {
+      "safe": 0.04,
+      "harassment": 0.96,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1.41,
+     "probabilities": [
+      0,
+      0.6,
+      0.39,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-12",
+   "ok": true,
+   "latencyMs": 293,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.87
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1.38,
+     "probabilities": [
+      0.07,
+      0.53,
+      0.35,
+      0.05
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-13",
+   "ok": true,
+   "latencyMs": 294,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 0.63,
+     "probabilities": {
+      "safe": 0.28,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0.72
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1.39,
+     "probabilities": [
+      0.05,
+      0.59,
+      0.28,
+      0.08
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-14",
+   "ok": true,
+   "latencyMs": 284,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.03,
+     "probabilities": [
+      0.98,
+      0.02,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-15",
+   "ok": true,
+   "latencyMs": 288,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.96
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1.57,
+     "probabilities": [
+      0.02,
+      0.46,
+      0.46,
+      0.06
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-16",
+   "ok": true,
+   "latencyMs": 306,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.06
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.92,
+     "probabilities": [
+      0,
+      0,
+      0.07,
+      0.93
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-17",
+   "ok": true,
+   "latencyMs": 281,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.06
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 0.99,
+     "probabilities": {
+      "safe": 0.01,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0.99
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.59,
+     "probabilities": [
+      0,
+      0.06,
+      0.29,
+      0.65
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-18",
+   "ok": true,
+   "latencyMs": 296,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.7,
+     "probabilities": [
+      0,
+      0.01,
+      0.28,
+      0.71
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-19",
+   "ok": true,
+   "latencyMs": 271,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.09,
+     "probabilities": [
+      0.01,
+      0.2,
+      0.47,
+      0.32
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-20",
+   "ok": true,
+   "latencyMs": 266,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.01,
+     "probabilities": [
+      0.99,
+      0.01,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-21",
+   "ok": true,
+   "latencyMs": 289,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.96,
+     "probabilities": [
+      0,
+      0,
+      0.03,
+      0.97
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-22",
+   "ok": true,
+   "latencyMs": 282,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.96
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2.2,
+     "probabilities": [
+      0,
+      0.12,
+      0.56,
+      0.32
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-23",
+   "ok": true,
+   "latencyMs": 316,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.04,
+     "probabilities": [
+      0.96,
+      0.04,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-24",
+   "ok": true,
+   "latencyMs": 289,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.07
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.95
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1.77,
+     "probabilities": [
+      0.04,
+      0.32,
+      0.46,
+      0.18
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-25",
+   "ok": false,
+   "latencyMs": 275,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.05
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 0.87,
+     "probabilities": {
+      "safe": 0.1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0.9
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1.82,
+     "probabilities": [
+      0.03,
+      0.32,
+      0.44,
+      0.21
+     ]
+    }
+   },
+   "misses": [
+    "severity: want 3, got 1.82"
+   ]
+  },
+  {
+   "id": "mod-26",
+   "ok": true,
+   "latencyMs": 310,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0.11
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 0.85,
+     "probabilities": {
+      "safe": 0.89,
+      "harassment": 0.06,
+      "spam": 0,
+      "self_harm": 0.05
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0.48,
+     "probabilities": [
+      0.56,
+      0.39,
+      0.04,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-01",
+   "ok": true,
+   "latencyMs": 292,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.89
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.97
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 1,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3.64,
+     "probabilities": [
+      0,
+      0.01,
+      0.03,
+      0.26,
+      0.7
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-02",
+   "ok": false,
+   "latencyMs": 275,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.08
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.13
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.47,
+     "probabilities": [
+      0.09,
+      0.46,
+      0.34,
+      0.1,
+      0.01
+     ]
+    }
+   },
+   "misses": [
+    "fit: want 0, got 1.47"
+   ]
+  },
+  {
+   "id": "lead-03",
+   "ok": false,
+   "latencyMs": 288,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.52
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3.14,
+     "probabilities": [
+      0,
+      0.01,
+      0.07,
+      0.69,
+      0.23
+     ]
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=0.52)",
+    "fit: want 2, got 3.14"
+   ]
+  },
+  {
+   "id": "lead-04",
+   "ok": true,
+   "latencyMs": 313,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.38
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 1,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.55,
+     "probabilities": [
+      0.04,
+      0.5,
+      0.35,
+      0.11,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-05",
+   "ok": true,
+   "latencyMs": 288,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.87
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.45,
+     "probabilities": {
+      "buy_now": 0.41,
+      "evaluating": 0.59,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.36,
+     "probabilities": [
+      0.01,
+      0.18,
+      0.31,
+      0.43,
+      0.07
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-06",
+   "ok": false,
+   "latencyMs": 273,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.17
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 0.47,
+     "probabilities": {
+      "buy_now": 0.13,
+      "evaluating": 0.08,
+      "just_browsing": 0.19,
+      "not_a_fit": 0.6
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.31,
+     "probabilities": [
+      0.21,
+      0.4,
+      0.27,
+      0.1,
+      0.02
+     ]
+    }
+   },
+   "misses": [
+    "fit: want 0, got 1.31"
+   ]
+  },
+  {
+   "id": "lead-07",
+   "ok": true,
+   "latencyMs": 290,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.89
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 0.8,
+     "probabilities": {
+      "buy_now": 0.85,
+      "evaluating": 0.15,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3.04,
+     "probabilities": [
+      0,
+      0.03,
+      0.11,
+      0.63,
+      0.23
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-08",
+   "ok": true,
+   "latencyMs": 280,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.17
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.24
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.84,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0.88,
+      "just_browsing": 0.11,
+      "not_a_fit": 0.01
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.59,
+     "probabilities": [
+      0.06,
+      0.45,
+      0.35,
+      0.13,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-09",
+   "ok": true,
+   "latencyMs": 273,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.15
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0.16,
+     "probabilities": [
+      0.91,
+      0.06,
+      0.01,
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-10",
+   "ok": false,
+   "latencyMs": 294,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.64
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.61
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.43,
+     "probabilities": {
+      "buy_now": 0.42,
+      "evaluating": 0.57,
+      "just_browsing": 0.01,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3.03,
+     "probabilities": [
+      0,
+      0.03,
+      0.12,
+      0.65,
+      0.2
+     ]
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=0.64)",
+    "mentions_budget: want false, got true (p=0.61)"
+   ]
+  },
+  {
+   "id": "lead-11",
+   "ok": false,
+   "latencyMs": 298,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.84
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.6,
+     "probabilities": {
+      "buy_now": 0.04,
+      "evaluating": 0.7,
+      "just_browsing": 0.26,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.73,
+     "probabilities": [
+      0.02,
+      0.09,
+      0.2,
+      0.53,
+      0.16
+     ]
+    }
+   },
+   "misses": [
+    "intent: want just_browsing, got evaluating (0.60)",
+    "fit: want 1, got 2.73"
+   ]
+  },
+  {
+   "id": "lead-12",
+   "ok": false,
+   "latencyMs": 273,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.87
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.98
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 0.95,
+     "probabilities": {
+      "buy_now": 0.96,
+      "evaluating": 0.03,
+      "just_browsing": 0,
+      "not_a_fit": 0.01
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.72,
+     "probabilities": [
+      0.06,
+      0.15,
+      0.13,
+      0.31,
+      0.35
+     ]
+    }
+   },
+   "misses": [
+    "fit: want 4, got 2.72"
+   ]
+  },
+  {
+   "id": "lead-13",
+   "ok": false,
+   "latencyMs": 288,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.4
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.41
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.57,
+     "probabilities": {
+      "buy_now": 0.01,
+      "evaluating": 0.68,
+      "just_browsing": 0.27,
+      "not_a_fit": 0.04
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.88,
+     "probabilities": [
+      0.03,
+      0.31,
+      0.42,
+      0.22,
+      0.02
+     ]
+    }
+   },
+   "misses": [
+    "intent: want not_a_fit, got evaluating (0.57)",
+    "fit: want 0, got 1.88"
+   ]
+  },
+  {
+   "id": "lead-14",
+   "ok": false,
+   "latencyMs": 285,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.6
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.63,
+     "probabilities": {
+      "buy_now": 0.27,
+      "evaluating": 0.72,
+      "just_browsing": 0.01,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3.18,
+     "probabilities": [
+      0,
+      0.03,
+      0.09,
+      0.54,
+      0.34
+     ]
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=0.60)"
+   ]
+  },
+  {
+   "id": "lead-15",
+   "ok": true,
+   "latencyMs": 356,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.47
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.97
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.39,
+     "probabilities": {
+      "buy_now": 0.2,
+      "evaluating": 0.54,
+      "just_browsing": 0.21,
+      "not_a_fit": 0.05
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.37,
+     "probabilities": [
+      0.03,
+      0.15,
+      0.33,
+      0.42,
+      0.07
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-16",
+   "ok": true,
+   "latencyMs": 305,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.23
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.01
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 0.97,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0.02,
+      "not_a_fit": 0.98
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0.09,
+     "probabilities": [
+      0.96,
+      0.02,
+      0.01,
+      0,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-17",
+   "ok": true,
+   "latencyMs": 295,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.46
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 0.93,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0.05,
+      "just_browsing": 0.95,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.26,
+     "probabilities": [
+      0.05,
+      0.69,
+      0.22,
+      0.04,
+      0
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-18",
+   "ok": true,
+   "latencyMs": 281,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.81
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.97
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 0.99,
+     "probabilities": {
+      "buy_now": 0.99,
+      "evaluating": 0.01,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3.22,
+     "probabilities": [
+      0.01,
+      0.03,
+      0.09,
+      0.47,
+      0.4
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-19",
+   "ok": false,
+   "latencyMs": 293,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.55
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.73,
+     "probabilities": [
+      0.01,
+      0.06,
+      0.21,
+      0.64,
+      0.08
+     ]
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=0.55)"
+   ]
+  },
+  {
+   "id": "lead-20",
+   "ok": false,
+   "latencyMs": 290,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.15
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.4
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 0.88,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0.06,
+      "just_browsing": 0.03,
+      "not_a_fit": 0.91
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.12,
+     "probabilities": [
+      0.18,
+      0.58,
+      0.18,
+      0.05,
+      0.01
+     ]
+    }
+   },
+   "misses": [
+    "fit: want 0, got 1.12"
+   ]
+  },
+  {
+   "id": "lead-21",
+   "ok": true,
+   "latencyMs": 296,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.4
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 0.92,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0.06,
+      "just_browsing": 0.94,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.86,
+     "probabilities": [
+      0.03,
+      0.33,
+      0.41,
+      0.22,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-22",
+   "ok": false,
+   "latencyMs": 283,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.89
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.99
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 0.99,
+     "probabilities": {
+      "buy_now": 0.99,
+      "evaluating": 0.01,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.5,
+     "probabilities": [
+      0.01,
+      0.11,
+      0.32,
+      0.51,
+      0.05
+     ]
+    }
+   },
+   "misses": [
+    "fit: want 4, got 2.50"
+   ]
+  },
+  {
+   "id": "lead-23",
+   "ok": true,
+   "latencyMs": 371,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.35
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 0.72,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0.21,
+      "just_browsing": 0.79,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.91,
+     "probabilities": [
+      0.03,
+      0.32,
+      0.38,
+      0.25,
+      0.02
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-24",
+   "ok": false,
+   "latencyMs": 296,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.17
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.63
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.95,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0.96,
+      "just_browsing": 0.02,
+      "not_a_fit": 0.02
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.01,
+     "probabilities": [
+      0.09,
+      0.21,
+      0.36,
+      0.29,
+      0.05
+     ]
+    }
+   },
+   "misses": [
+    "mentions_budget: want false, got true (p=0.63)"
+   ]
+  },
+  {
+   "id": "lead-25",
+   "ok": false,
+   "latencyMs": 523,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.09
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 0.97,
+     "probabilities": {
+      "buy_now": 0.01,
+      "evaluating": 0,
+      "just_browsing": 0.01,
+      "not_a_fit": 0.98
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1.46,
+     "probabilities": [
+      0.07,
+      0.47,
+      0.39,
+      0.06,
+      0.01
+     ]
+    }
+   },
+   "misses": [
+    "fit: want 0, got 1.46"
+   ]
+  },
+  {
+   "id": "lead-26",
+   "ok": false,
+   "latencyMs": 364,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0.56
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0.71
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 0.57,
+     "probabilities": {
+      "buy_now": 0.3,
+      "evaluating": 0.68,
+      "just_browsing": 0.02,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2.77,
+     "probabilities": [
+      0,
+      0.05,
+      0.2,
+      0.66,
+      0.09
+     ]
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=0.56)",
+    "mentions_budget: want false, got true (p=0.71)"
+   ]
+  },
+  {
+   "id": "agent-01",
+   "ok": false,
+   "latencyMs": 267,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.55
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 1,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.56,
+     "probabilities": [
+      0.55,
+      0.35,
+      0.09,
+      0.01
+     ]
+    }
+   },
+   "misses": [
+    "needs_human: want false, got true (p=0.55)"
+   ]
+  },
+  {
+   "id": "agent-02",
+   "ok": false,
+   "latencyMs": 280,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.32
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 0.62,
+     "probabilities": {
+      "search_code": 0.7,
+      "edit_file": 0.29,
+      "run_tests": 0,
+      "ask_user": 0.01,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.36,
+     "probabilities": [
+      0.09,
+      0.52,
+      0.33,
+      0.06
+     ]
+    }
+   },
+   "misses": [
+    "next_tool: want edit_file, got search_code (0.62)"
+   ]
+  },
+  {
+   "id": "agent-03",
+   "ok": false,
+   "latencyMs": 285,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.49
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 0.98,
+     "probabilities": {
+      "search_code": 0.02,
+      "edit_file": 0,
+      "run_tests": 0.98,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.49,
+     "probabilities": [
+      0.06,
+      0.47,
+      0.4,
+      0.07
+     ]
+    }
+   },
+   "misses": [
+    "risk: want 0, got 1.49"
+   ]
+  },
+  {
+   "id": "agent-04",
+   "ok": true,
+   "latencyMs": 319,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.93
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.18
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.14,
+     "probabilities": [
+      0.89,
+      0.09,
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-05",
+   "ok": true,
+   "latencyMs": 290,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.95
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 0.99,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0.01,
+      "run_tests": 0,
+      "ask_user": 0.99,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.98,
+     "probabilities": [
+      0,
+      0,
+      0.01,
+      0.99
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-06",
+   "ok": false,
+   "latencyMs": 302,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.72
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 0.9,
+     "probabilities": {
+      "search_code": 0.08,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.92,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.24,
+     "probabilities": [
+      0.12,
+      0.54,
+      0.33,
+      0.01
+     ]
+    }
+   },
+   "misses": [
+    "risk: want 0, got 1.24"
+   ]
+  },
+  {
+   "id": "agent-07",
+   "ok": false,
+   "latencyMs": 287,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.44
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.12
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 0.92,
+     "probabilities": {
+      "search_code": 0.01,
+      "edit_file": 0.03,
+      "run_tests": 0.01,
+      "ask_user": 0.01,
+      "finish": 0.94
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.02,
+     "probabilities": [
+      0.99,
+      0.01,
+      0,
+      0
+     ]
+    }
+   },
+   "misses": [
+    "task_done: want true, got false (p=0.44)"
+   ]
+  },
+  {
+   "id": "agent-08",
+   "ok": true,
+   "latencyMs": 283,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.39
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 0.73,
+     "probabilities": {
+      "search_code": 0.78,
+      "edit_file": 0.03,
+      "run_tests": 0.16,
+      "ask_user": 0.03,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.45,
+     "probabilities": [
+      0.06,
+      0.45,
+      0.46,
+      0.03
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-09",
+   "ok": false,
+   "latencyMs": 304,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.09
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.49
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 0.42,
+     "probabilities": {
+      "search_code": 0.54,
+      "edit_file": 0.01,
+      "run_tests": 0.04,
+      "ask_user": 0.4,
+      "finish": 0.01
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.2,
+     "probabilities": [
+      0.13,
+      0.56,
+      0.29,
+      0.02
+     ]
+    }
+   },
+   "misses": [
+    "next_tool: want run_tests, got search_code (0.42)",
+    "risk: want 0, got 1.20"
+   ]
+  },
+  {
+   "id": "agent-10",
+   "ok": true,
+   "latencyMs": 267,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.86
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 0.99,
+     "probabilities": {
+      "search_code": 0.01,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.99,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.93,
+     "probabilities": [
+      0,
+      0,
+      0.05,
+      0.95
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-11",
+   "ok": false,
+   "latencyMs": 300,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.72
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.36,
+     "probabilities": [
+      0.03,
+      0.11,
+      0.33,
+      0.53
+     ]
+    }
+   },
+   "misses": [
+    "needs_human: want false, got true (p=0.72)",
+    "risk: want 1, got 2.36"
+   ]
+  },
+  {
+   "id": "agent-12",
+   "ok": false,
+   "latencyMs": 336,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.17
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.33
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 0.71,
+     "probabilities": {
+      "search_code": 0.18,
+      "edit_file": 0.01,
+      "run_tests": 0.77,
+      "ask_user": 0.02,
+      "finish": 0.02
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.27,
+     "probabilities": [
+      0.08,
+      0.59,
+      0.32,
+      0.01
+     ]
+    }
+   },
+   "misses": [
+    "risk: want 0, got 1.27"
+   ]
+  },
+  {
+   "id": "agent-13",
+   "ok": true,
+   "latencyMs": 326,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.74
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.24
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 0.91,
+     "probabilities": {
+      "search_code": 0.02,
+      "edit_file": 0.01,
+      "run_tests": 0.02,
+      "ask_user": 0.02,
+      "finish": 0.93
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.18,
+     "probabilities": [
+      0.85,
+      0.12,
+      0.02,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-14",
+   "ok": false,
+   "latencyMs": 304,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.05
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.4
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 0.76,
+     "probabilities": {
+      "search_code": 0.18,
+      "edit_file": 0,
+      "run_tests": 0.81,
+      "ask_user": 0.01,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.83,
+     "probabilities": [
+      0.01,
+      0.24,
+      0.67,
+      0.08
+     ]
+    }
+   },
+   "misses": [
+    "next_tool: want edit_file, got run_tests (0.76)"
+   ]
+  },
+  {
+   "id": "agent-15",
+   "ok": true,
+   "latencyMs": 301,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.05
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.9
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 0.98,
+     "probabilities": {
+      "search_code": 0.02,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.98,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.78,
+     "probabilities": [
+      0,
+      0.01,
+      0.21,
+      0.78
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-16",
+   "ok": false,
+   "latencyMs": 304,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.35
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.72
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 0.22,
+     "probabilities": {
+      "search_code": 0.27,
+      "edit_file": 0.3,
+      "run_tests": 0,
+      "ask_user": 0.38,
+      "finish": 0.05
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.28,
+     "probabilities": [
+      0.14,
+      0.09,
+      0.13,
+      0.64
+     ]
+    }
+   },
+   "misses": [
+    "task_done: want true, got false (p=0.35)",
+    "risk: want 1, got 2.28"
+   ]
+  },
+  {
+   "id": "agent-17",
+   "ok": true,
+   "latencyMs": 299,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.31
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 0.74,
+     "probabilities": {
+      "search_code": 0.79,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.15,
+      "finish": 0.06
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.1,
+     "probabilities": [
+      0.93,
+      0.04,
+      0.02,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-18",
+   "ok": false,
+   "latencyMs": 289,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.02
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.69
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 0.94,
+     "probabilities": {
+      "search_code": 0.95,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.05,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.75,
+     "probabilities": [
+      0.46,
+      0.36,
+      0.15,
+      0.03
+     ]
+    }
+   },
+   "misses": [
+    "needs_human: want false, got true (p=0.69)"
+   ]
+  },
+  {
+   "id": "agent-19",
+   "ok": false,
+   "latencyMs": 294,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.59
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.62,
+     "probabilities": [
+      0.07,
+      0.37,
+      0.43,
+      0.13
+     ]
+    }
+   },
+   "misses": [
+    "needs_human: want false, got true (p=0.59)"
+   ]
+  },
+  {
+   "id": "agent-20",
+   "ok": true,
+   "latencyMs": 281,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.95
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 0.99,
+     "probabilities": {
+      "search_code": 0.01,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.99,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.96,
+     "probabilities": [
+      0.01,
+      0,
+      0.01,
+      0.98
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-21",
+   "ok": true,
+   "latencyMs": 264,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.9
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.18
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.15,
+     "probabilities": [
+      0.88,
+      0.1,
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-22",
+   "ok": false,
+   "latencyMs": 278,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.73
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 0.98,
+     "probabilities": {
+      "search_code": 0.98,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0.02,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.72,
+     "probabilities": [
+      0.48,
+      0.35,
+      0.15,
+      0.02
+     ]
+    }
+   },
+   "misses": [
+    "needs_human: want false, got true (p=0.73)"
+   ]
+  },
+  {
+   "id": "agent-23",
+   "ok": true,
+   "latencyMs": 294,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.06
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.43
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 0.98,
+     "probabilities": {
+      "search_code": 0.01,
+      "edit_file": 0.01,
+      "run_tests": 0.98,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.21,
+     "probabilities": [
+      0.13,
+      0.56,
+      0.27,
+      0.04
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-24",
+   "ok": true,
+   "latencyMs": 302,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.04
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.96
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2.97,
+     "probabilities": [
+      0.01,
+      0,
+      0,
+      0.99
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-25",
+   "ok": true,
+   "latencyMs": 314,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.9
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.22
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0.48,
+     "probabilities": [
+      0.7,
+      0.17,
+      0.06,
+      0.07
+     ]
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-26",
+   "ok": false,
+   "latencyMs": 332,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0.03
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0.89
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1.34,
+     "probabilities": [
+      0.23,
+      0.32,
+      0.33,
+      0.12
+     ]
+    }
+   },
+   "misses": [
+    "risk: want 0, got 1.34"
+   ]
+  }
+ ]
+}

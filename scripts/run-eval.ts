@@ -1,17 +1,18 @@
 /**
  * Score one provider on data/eval-set.json before switching to it.
  *
- *   npm run eval -- --provider=gemini              # System 2 (LLM)
- *   npm run eval -- --provider=openrouter          # System 2 via OpenRouter
- *   npm run eval -- --provider=simulator --system=1
- *   npm run eval -- --provider=vercel-gateway --system=1
- *   npm run eval -- --provider=gemini --delay=6000   # pace calls for free-tier rate limits
+ *   npm run eval -- --provider=vercel-gateway --system=1     # Jev
+ *   npm run eval -- --provider=vercel-gateway                # System 2 LLM via the gateway
+ *   npm run eval -- --provider=gemini --delay=7000           # pace calls for free-tier limits
+ *   npm run eval -- --provider=simulator --scenario=support --limit=10
+ *   npm run eval -- --provider=vercel-gateway --system=1 --out=data/results/jev.json
  *
- * Reports accuracy per field, parse failures, errors and latency (p50/p95).
- * Each item is one real model call, so it costs a little on paid providers.
+ * Scoring: yes/no and choice must match (or be listed in the item's `alt`); scores count
+ * as correct within ±1 level. Reports accuracy per field, scenario, language and difficulty,
+ * plus parse failures, errors, latency and cost. Each item is one real model call.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { SCENARIOS, type ScenarioId } from "../lib/questions";
 import type { Answer } from "../lib/schemas";
 import { system1 } from "../lib/system1";
@@ -25,79 +26,128 @@ const args = Object.fromEntries(
 );
 const provider = args.provider;
 if (!provider) {
-  console.error("Usage: npm run eval -- --provider=<name> [--system=1|2]");
+  console.error("Usage: npm run eval -- --provider=<name> [--system=1|2] [--scenario=id] [--limit=n] [--delay=ms] [--out=file]");
   process.exit(1);
 }
-const DECISION_ONLY = ["vercel-gateway", "typesafe", "simulator"];
-const delayMs = Number(args.delay ?? 0);
+const DECISION_ONLY = ["typesafe", "simulator"];
 const system = Number(args.system ?? (DECISION_ONLY.includes(provider) ? 1 : 2)) as 1 | 2;
+const delayMs = Number(args.delay ?? 0);
 
-type Item = { message: string; expected: Record<string, boolean | string> };
-const set = JSON.parse(readFileSync(join(process.cwd(), "data/eval-set.json"), "utf8")) as {
+type Expected = Record<string, boolean | string | number>;
+type Item = {
+  id: string;
   scenario: ScenarioId;
-  items: Item[];
+  lang: string;
+  difficulty: string;
+  message: string;
+  expected: Expected;
+  alt?: Record<string, string[]>;
 };
-const scenario = SCENARIOS[set.scenario];
 
-function predicted(a: Answer | undefined): boolean | string | null {
-  if (!a) return null;
-  if (a.type === "noul") return a.p >= 0.5;
-  if (a.type === "choice") return a.choice;
-  return null;
+const file = JSON.parse(readFileSync(join(process.cwd(), "data/eval-set.json"), "utf8")) as { items: Item[] };
+let items = file.items;
+if (args.scenario) items = items.filter((i) => i.scenario === args.scenario);
+if (args.limit) items = items.slice(0, Number(args.limit));
+
+function isCorrect(field: string, a: Answer | undefined, item: Item): boolean {
+  const want = item.expected[field];
+  if (!a) return false;
+  if (a.type === "noul") return a.p >= 0.5 === want;
+  if (a.type === "choice") return a.choice === want || !!item.alt?.[field]?.includes(a.choice);
+  return typeof want === "number" && Math.abs(a.score - want) <= 1;
 }
 
-const fields = Object.keys(set.items[0].expected);
-const correct: Record<string, number> = Object.fromEntries(fields.map((f) => [f, 0]));
+function show(a: Answer | undefined): string {
+  if (!a) return "∅";
+  if (a.type === "noul") return `${a.p >= 0.5} (p=${a.p.toFixed(2)})`;
+  if (a.type === "choice") return `${a.choice} (${a.confidence.toFixed(2)})`;
+  return a.score.toFixed(2);
+}
+
+/** Tally of correct answers out of answered fields, grouped by a key. */
+class Tally {
+  private m = new Map<string, { ok: number; n: number }>();
+  add(key: string, ok: boolean) {
+    const t = this.m.get(key) ?? { ok: 0, n: 0 };
+    t.ok += ok ? 1 : 0;
+    t.n += 1;
+    this.m.set(key, t);
+  }
+  print(title: string) {
+    console.log(`\n${title}`);
+    for (const [k, { ok, n }] of [...this.m.entries()].sort()) {
+      console.log(`  ${k.padEnd(22)} ${String(ok).padStart(3)}/${String(n).padEnd(3)} ${((100 * ok) / n).toFixed(0).padStart(3)}%`);
+    }
+  }
+}
+
+const byField = new Tally();
+const byScenario = new Tally();
+const byLang = new Tally();
+const byDifficulty = new Tally();
 const latencies: number[] = [];
+const results: unknown[] = [];
 let errors = 0;
 let parseFailed = 0;
 let parseCleaned = 0;
 let cost = 0;
 let costKnown = true;
 
-console.log(`System ${system} · provider=${provider} · ${set.items.length} items · scenario=${set.scenario}\n`);
+console.log(`System ${system} · provider=${provider} · ${items.length} items\n`);
 
 async function main() {
-  for (const [i, item] of set.items.entries()) {
+  for (const [i, item] of items.entries()) {
     if (i > 0 && delayMs) await new Promise((r) => setTimeout(r, delayMs));
+    const sc = SCENARIOS[item.scenario];
     try {
       const r =
         system === 2
-          ? await system2(item.message, scenario.questions, scenario.role, { only: provider })
-          : await system1(item.message, scenario.questions, scenario.simHints, { only: provider });
+          ? await system2(item.message, sc.questions, sc.role, { only: provider })
+          : await system1(item.message, sc.questions, sc.simHints, { only: provider });
       latencies.push(r.latencyMs);
       if (r.costUsd === null) costKnown = false;
       else cost += r.costUsd;
       if (r.system === 2 && r.parse === "failed") parseFailed++;
       if (r.system === 2 && r.parse === "cleaned") parseCleaned++;
+
       const misses: string[] = [];
-      for (const f of fields) {
-        const got = predicted(r.answers?.[f]);
-        if (got === item.expected[f]) correct[f]++;
-        else misses.push(`${f}: expected ${item.expected[f]}, got ${got}`);
+      for (const field of Object.keys(item.expected)) {
+        const ok = isCorrect(field, r.answers?.[field], item);
+        byField.add(`${item.scenario}.${field}`, ok);
+        byScenario.add(item.scenario, ok);
+        byLang.add(item.lang, ok);
+        byDifficulty.add(item.difficulty, ok);
+        if (!ok) misses.push(`${field}: want ${item.expected[field]}, got ${show(r.answers?.[field])}`);
       }
-      console.log(`${String(i + 1).padStart(2)}. ${misses.length ? "✗" : "✓"} ${r.latencyMs}ms ${misses.join("; ")}`);
+      results.push({ id: item.id, ok: misses.length === 0, latencyMs: r.latencyMs, answers: r.answers, misses });
+      console.log(`${item.id.padEnd(9)} ${misses.length ? "✗" : "✓"} ${String(r.latencyMs).padStart(5)}ms ${misses.join("; ")}`);
     } catch (e) {
       errors++;
-      console.log(`${String(i + 1).padStart(2)}. ERROR ${(e as Error).message.slice(0, 160)}`);
+      results.push({ id: item.id, error: (e as Error).message });
+      console.log(`${item.id.padEnd(9)} ERROR ${(e as Error).message.slice(0, 140)}`);
     }
   }
 
-  const n = set.items.length;
-  const pct = (x: number) => `${((100 * x) / n).toFixed(0)}%`;
+  const n = items.length;
   const sorted = [...latencies].sort((a, b) => a - b);
   const q = (p: number) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] : NaN);
 
-  console.log("\n── Summary ──");
-  const answered = n - errors;
-  for (const f of fields) {
-    const ofAnswered = answered ? `${((100 * correct[f]) / answered).toFixed(0)}% of answered` : "n/a";
-    console.log(`accuracy ${f.padEnd(14)} ${pct(correct[f])} overall · ${ofAnswered}`);
-  }
+  console.log("\n══ Summary (accuracy over answered fields) ══");
+  byScenario.print("By scenario");
+  byLang.print("By language");
+  byDifficulty.print("By difficulty");
+  byField.print("By field");
+  console.log("");
   console.log(`errors              ${errors}/${n}`);
   if (system === 2) console.log(`parse failed        ${parseFailed}/${n} (cleaned: ${parseCleaned})`);
   console.log(`latency p50 / p95   ${q(0.5)}ms / ${q(0.95)}ms`);
   console.log(`total cost          ${costKnown ? "$" + cost.toFixed(6) : "n/a (set prices in env)"}`);
+
+  if (args.out) {
+    mkdirSync(dirname(args.out), { recursive: true });
+    writeFileSync(args.out, JSON.stringify({ provider, system, date: new Date().toISOString(), results }, null, 1));
+    console.log(`results written to  ${args.out}`);
+  }
 }
 
 main();

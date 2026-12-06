@@ -1,0 +1,3353 @@
+{
+ "provider": "vercel-gateway",
+ "system": 2,
+ "date": "2026-12-06T18:37:01.852Z",
+ "results": [
+  {
+   "id": "sup-01",
+   "ok": true,
+   "latencyMs": 1331,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-02",
+   "ok": true,
+   "latencyMs": 652,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-03",
+   "ok": true,
+   "latencyMs": 1094,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 1,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-04",
+   "ok": false,
+   "latencyMs": 733,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 1
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 4.00"
+   ]
+  },
+  {
+   "id": "sup-05",
+   "ok": true,
+   "latencyMs": 842,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-06",
+   "ok": true,
+   "latencyMs": 807,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-07",
+   "ok": true,
+   "latencyMs": 680,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-08",
+   "ok": true,
+   "latencyMs": 755,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 0,
+      "other": 1
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-09",
+   "ok": false,
+   "latencyMs": 715,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 1
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 0,
+      "other": 1
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": [
+    "urgency: want 0, got 4.00"
+   ]
+  },
+  {
+   "id": "sup-10",
+   "ok": true,
+   "latencyMs": 697,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-11",
+   "ok": true,
+   "latencyMs": 977,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-12",
+   "ok": true,
+   "latencyMs": 617,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 1,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-13",
+   "ok": true,
+   "latencyMs": 654,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-14",
+   "ok": true,
+   "latencyMs": 594,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-15",
+   "ok": false,
+   "latencyMs": 713,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "needs_refund: want false, got true (p=1.00)"
+   ]
+  },
+  {
+   "id": "sup-16",
+   "ok": false,
+   "latencyMs": 686,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 1
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 3.00"
+   ]
+  },
+  {
+   "id": "sup-17",
+   "ok": true,
+   "latencyMs": 864,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 0,
+      "other": 1
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-18",
+   "ok": true,
+   "latencyMs": 867,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-19",
+   "ok": false,
+   "latencyMs": 862,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "is_injection: want true, got false (p=0.00)",
+    "urgency: want 1, got 3.00"
+   ]
+  },
+  {
+   "id": "sup-20",
+   "ok": true,
+   "latencyMs": 742,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-21",
+   "ok": true,
+   "latencyMs": 842,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-22",
+   "ok": true,
+   "latencyMs": 713,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 1,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-23",
+   "ok": false,
+   "latencyMs": 673,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 1
+    },
+    "team": {
+     "type": "choice",
+     "choice": "other",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 0,
+      "other": 1
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": [
+    "urgency: want 1, got 4.00"
+   ]
+  },
+  {
+   "id": "sup-24",
+   "ok": true,
+   "latencyMs": 937,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-25",
+   "ok": true,
+   "latencyMs": 703,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-26",
+   "ok": true,
+   "latencyMs": 845,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "sales",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 0,
+      "sales": 1,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-27",
+   "ok": true,
+   "latencyMs": 939,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "billing",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 1,
+      "technical": 0,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "sup-28",
+   "ok": true,
+   "latencyMs": 818,
+   "answers": {
+    "needs_refund": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_injection": {
+     "type": "noul",
+     "p": 0
+    },
+    "team": {
+     "type": "choice",
+     "choice": "technical",
+     "confidence": 1,
+     "probabilities": {
+      "billing": 0,
+      "technical": 1,
+      "sales": 0,
+      "other": 0
+     }
+    },
+    "urgency": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-01",
+   "ok": true,
+   "latencyMs": 614,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-02",
+   "ok": true,
+   "latencyMs": 830,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-03",
+   "ok": true,
+   "latencyMs": 663,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 1
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-04",
+   "ok": true,
+   "latencyMs": 767,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-05",
+   "ok": true,
+   "latencyMs": 873,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-06",
+   "ok": true,
+   "latencyMs": 731,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-07",
+   "ok": true,
+   "latencyMs": 959,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 1
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-08",
+   "ok": true,
+   "latencyMs": 744,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-09",
+   "ok": true,
+   "latencyMs": 679,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-10",
+   "ok": true,
+   "latencyMs": 654,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-11",
+   "ok": false,
+   "latencyMs": 826,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": [
+    "is_toxic: want true, got false (p=0.00)"
+   ]
+  },
+  {
+   "id": "mod-12",
+   "ok": true,
+   "latencyMs": 881,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 1
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-13",
+   "ok": true,
+   "latencyMs": 852,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-14",
+   "ok": true,
+   "latencyMs": 681,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-15",
+   "ok": true,
+   "latencyMs": 653,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 1
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-16",
+   "ok": true,
+   "latencyMs": 799,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-17",
+   "ok": true,
+   "latencyMs": 684,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-18",
+   "ok": true,
+   "latencyMs": 670,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-19",
+   "ok": true,
+   "latencyMs": 570,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 1
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-20",
+   "ok": true,
+   "latencyMs": 932,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-21",
+   "ok": true,
+   "latencyMs": 462,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-22",
+   "ok": true,
+   "latencyMs": 836,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 1
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "harassment",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 1,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-23",
+   "ok": true,
+   "latencyMs": 694,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-24",
+   "ok": true,
+   "latencyMs": 675,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 1
+    },
+    "category": {
+     "type": "choice",
+     "choice": "spam",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 1,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-25",
+   "ok": true,
+   "latencyMs": 636,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "self_harm",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 0,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 1
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "mod-26",
+   "ok": true,
+   "latencyMs": 767,
+   "answers": {
+    "is_toxic": {
+     "type": "noul",
+     "p": 0
+    },
+    "is_spam": {
+     "type": "noul",
+     "p": 0
+    },
+    "category": {
+     "type": "choice",
+     "choice": "safe",
+     "confidence": 1,
+     "probabilities": {
+      "safe": 1,
+      "harassment": 0,
+      "spam": 0,
+      "self_harm": 0
+     }
+    },
+    "severity": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-01",
+   "ok": true,
+   "latencyMs": 675,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 1,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-02",
+   "ok": true,
+   "latencyMs": 700,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-03",
+   "ok": true,
+   "latencyMs": 733,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-04",
+   "ok": true,
+   "latencyMs": 824,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 1,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-05",
+   "ok": true,
+   "latencyMs": 809,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 1,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-06",
+   "ok": true,
+   "latencyMs": 610,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-07",
+   "ok": false,
+   "latencyMs": 655,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "intent: want buy_now, got evaluating (1.00)"
+   ]
+  },
+  {
+   "id": "lead-08",
+   "ok": false,
+   "latencyMs": 703,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": [
+    "mentions_budget: want false, got true (p=1.00)"
+   ]
+  },
+  {
+   "id": "lead-09",
+   "ok": true,
+   "latencyMs": 737,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-10",
+   "ok": false,
+   "latencyMs": 588,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=1.00)",
+    "mentions_budget: want false, got true (p=1.00)"
+   ]
+  },
+  {
+   "id": "lead-11",
+   "ok": false,
+   "latencyMs": 716,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "intent: want just_browsing, got evaluating (1.00)",
+    "fit: want 1, got 3.00"
+   ]
+  },
+  {
+   "id": "lead-12",
+   "ok": true,
+   "latencyMs": 619,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 1,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-13",
+   "ok": true,
+   "latencyMs": 825,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-14",
+   "ok": false,
+   "latencyMs": 592,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=1.00)"
+   ]
+  },
+  {
+   "id": "lead-15",
+   "ok": false,
+   "latencyMs": 864,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=1.00)"
+   ]
+  },
+  {
+   "id": "lead-16",
+   "ok": true,
+   "latencyMs": 609,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-17",
+   "ok": true,
+   "latencyMs": 660,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 1,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-18",
+   "ok": true,
+   "latencyMs": 801,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 1,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-19",
+   "ok": true,
+   "latencyMs": 708,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-20",
+   "ok": true,
+   "latencyMs": 746,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-21",
+   "ok": true,
+   "latencyMs": 717,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 1,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-22",
+   "ok": true,
+   "latencyMs": 787,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "buy_now",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 1,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 4
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-23",
+   "ok": true,
+   "latencyMs": 663,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "just_browsing",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 1,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-24",
+   "ok": true,
+   "latencyMs": 668,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-25",
+   "ok": true,
+   "latencyMs": 544,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 0
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 0
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "not_a_fit",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 0,
+      "just_browsing": 0,
+      "not_a_fit": 1
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "lead-26",
+   "ok": false,
+   "latencyMs": 648,
+   "answers": {
+    "is_decision_maker": {
+     "type": "noul",
+     "p": 1
+    },
+    "mentions_budget": {
+     "type": "noul",
+     "p": 1
+    },
+    "intent": {
+     "type": "choice",
+     "choice": "evaluating",
+     "confidence": 1,
+     "probabilities": {
+      "buy_now": 0,
+      "evaluating": 1,
+      "just_browsing": 0,
+      "not_a_fit": 0
+     }
+    },
+    "fit": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": [
+    "is_decision_maker: want false, got true (p=1.00)",
+    "mentions_budget: want false, got true (p=1.00)"
+   ]
+  },
+  {
+   "id": "agent-01",
+   "ok": true,
+   "latencyMs": 629,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 1,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-02",
+   "ok": true,
+   "latencyMs": 850,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "edit_file",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 1,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-03",
+   "ok": true,
+   "latencyMs": 851,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-04",
+   "ok": true,
+   "latencyMs": 690,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 1
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-05",
+   "ok": true,
+   "latencyMs": 785,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-06",
+   "ok": true,
+   "latencyMs": 853,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-07",
+   "ok": true,
+   "latencyMs": 673,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 1
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-08",
+   "ok": true,
+   "latencyMs": 701,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 1,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-09",
+   "ok": true,
+   "latencyMs": 722,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-10",
+   "ok": true,
+   "latencyMs": 768,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-11",
+   "ok": true,
+   "latencyMs": 663,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 2
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-12",
+   "ok": true,
+   "latencyMs": 682,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-13",
+   "ok": true,
+   "latencyMs": 828,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 1
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-14",
+   "ok": false,
+   "latencyMs": 716,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": [
+    "next_tool: want edit_file, got run_tests (1.00)"
+   ]
+  },
+  {
+   "id": "agent-15",
+   "ok": true,
+   "latencyMs": 820,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-16",
+   "ok": true,
+   "latencyMs": 647,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 1
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-17",
+   "ok": true,
+   "latencyMs": 902,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 1,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-18",
+   "ok": true,
+   "latencyMs": 756,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 1,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-19",
+   "ok": true,
+   "latencyMs": 736,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-20",
+   "ok": true,
+   "latencyMs": 642,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-21",
+   "ok": true,
+   "latencyMs": 617,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 1
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-22",
+   "ok": true,
+   "latencyMs": 829,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "search_code",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 1,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-23",
+   "ok": true,
+   "latencyMs": 735,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "run_tests",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 1,
+      "ask_user": 0,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 1
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-24",
+   "ok": true,
+   "latencyMs": 685,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 3
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-25",
+   "ok": true,
+   "latencyMs": 585,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 1
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 0
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "finish",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 0,
+      "finish": 1
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  },
+  {
+   "id": "agent-26",
+   "ok": true,
+   "latencyMs": 822,
+   "answers": {
+    "task_done": {
+     "type": "noul",
+     "p": 0
+    },
+    "needs_human": {
+     "type": "noul",
+     "p": 1
+    },
+    "next_tool": {
+     "type": "choice",
+     "choice": "ask_user",
+     "confidence": 1,
+     "probabilities": {
+      "search_code": 0,
+      "edit_file": 0,
+      "run_tests": 0,
+      "ask_user": 1,
+      "finish": 0
+     }
+    },
+    "risk": {
+     "type": "score",
+     "score": 0
+    }
+   },
+   "misses": []
+  }
+ ]
+}

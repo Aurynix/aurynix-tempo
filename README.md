@@ -113,7 +113,8 @@ aurynix-tempo/
 ├── prompts/
 │   └── system2-classify.v1.ts   # versioned prompt (add v2 beside it, eval, then switch)
 ├── data/
-│   ├── eval-set.json            # labelled messages (12 now, target 100+)
+│   ├── eval-set.json            # 106 labelled messages (4 scenarios, EN + AR + Palestinian)
+│   ├── results/                 # per-item answers from each eval run
 │   ├── race-results.json        # precomputed batch race
 │   └── calibration.json         # computed from eval
 ├── scripts/
@@ -230,7 +231,7 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 - [ ] Read two independent evals: *Fast Models, Slow Evidence* and *Reading Right, Acting Wrong* (arXiv)
 - [x] Get hosted Jev access (Vercel AI Gateway, `typesafe-ai/jev`; OpenRouter has no Jev System 1 model)
 - [ ] Notebook experiments: same input ×10, shuffled options, reworded questions
-- [ ] Label 100+ messages → `data/eval-set.json` (12 so far)
+- [x] Label 100+ messages → `data/eval-set.json` (106, a third in Arabic; labels pending human review)
 - [x] `scripts/run-eval.ts` → accuracy, parse failures, latency per provider (`npm run eval -- --provider=<name>`)
 - [ ] Calibration output → `data/calibration.json`
 
@@ -283,25 +284,27 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 5. Be honest on the site: vendor claims vs our measurements.
 6. Before switching provider, run `npm run eval -- --provider=<name>` (add `--system=1` for Jev providers, `--delay=<ms>` on free tiers) and compare accuracy, parse failures and latency.
 
-### Results so far (2026-12-06)
+### Results (2026-12-06, eval set v2)
 
-`data/eval-set.json`: 12 hand-labelled support tickets (9 English, 3 Arabic), prompt `system2-classify.v1`. Scored fields: `needs_refund`, `is_injection`, `team`.
+`data/eval-set.json`: **106 hand-labelled items** across the four scenarios: 70 English, 16 Arabic (MSA), 20 Palestinian dialect; 72 easy, 22 hard, 12 ambiguous. Every field is scored: yes/no and choice must match (or be listed in the item's `alt`), scores count within ±1 level. Full per-item answers: `data/results/*.json`.
 
-| Provider | System | Correct (refund / injection / team) | Errors | Parse failures | Latency p50 / p95 |
-|---|---|---|---|---|---|
-| `vercel-gateway` (`google/gemini-2.5-flash-lite`) | 2 | 12/12 · 12/12 · 12/12 | 0/12 | 0 failed, 12/12 needed cleanup (code fences) | 0.8 s / 1.0 s · $0.000495 for all 12 |
-| `openrouter` (`openrouter/free`) | 2 | 12/12 · 12/12 · 12/12 | 0/12 | 0 | 4.9 s / 14.2 s |
-| `gemini` (`gemini-3.8-flash`, free tier) | 2 | 1/1 answered | 11/12 (HTTP 429, daily quota of 20) | 0 | ~2.6–11 s (too few answers) |
-| `simulator` | 1 | 12/12 · 12/12 · 10/12 | 0/12 | n/a | <1 ms |
-| `vercel-gateway` (`typesafe-ai/jev`) | 1 | 12/12 · 12/12 · 12/12 | 0/12 | n/a (typed output) | 0.3 s / 0.6 s · $0.000229 for all 12 |
+| | Jev (`typesafe-ai/jev`, System 1) | LLM (`gemini-2.5-flash-lite` via gateway, System 2) |
+|---|---|---|
+| Accuracy, all fields | 380/424 · **90%** | 405/424 · **96%** |
+| Support / Moderation / Leads / Agent | 94% / 99% / 82% / 84% | 94% / 99% / 90% / 99% |
+| English / Arabic (MSA) / Palestinian | 89% / 92% / 90% | 94% / 98% / 98% |
+| Easy / hard / ambiguous | 92% / 85% / 81% | 99% / 88% / 90% |
+| **Yes/no auto-decided at the 0.9 / 0.1 policy** | **148/212 (70%), 100% correct**; 64 sent to a human | 212/212 (100%), **95.3% correct**: 10 confident mistakes |
+| Output | typed, with probabilities | free text: 105/106 needed cleanup (code fences), 0 failed |
+| Latency p50 / p95 | **0.29 s / 0.36 s** | 0.72 s / 0.94 s |
+| Cost for 106 items | **$0.0021** | $0.0047 |
 
-How to read it:
-- **12 items is a smoke test, not a benchmark.** It shows a provider is safe as a fallback; it can't rank providers. Target: 100+ items.
-- **The gateway LLM is now System 2's primary**: as accurate, 0.8 s, but it wraps every answer in a code fence, so none parse as strict JSON. That's the System 2 problem in one line.
-- **OpenRouter is a safe fallback**: every answer correct, all JSON parsed, but slower and more variable. `openrouter/free` routes to a different free model per request, so pin a model id for repeatable results.
-- **Gemini's free tier is the real risk**: 20 requests per day per model. That limit is why the fallback chain exists.
-- **Jev is ~16× faster than the OpenRouter fallback at the median** (0.3 s vs 4.9 s), with probabilities instead of hard answers, for about $0.00002 per call (exact cost reported by the gateway).
-- **The simulator's score means nothing about Jev.** Its keywords were written around similar sample messages.
+What this says (and doesn't):
+- **The LLM is more accurate overall; Jev knows when it doesn't know.** Jev's misses are mostly yes/no answers near 0.5 (p = 0.52–0.73) and scores, which the policy routes to a human. Every LLM miss came with full confidence (p = 1.00), so nothing would have caught it.
+- **Jev's weak spots are scores and agent judgement**: `leads.fit` 65%, `agent.risk` 73%, `support.urgency` 79%. It also leans towards "needs a human" in the agent scenario.
+- **Jev is ~2.5× faster and ~2× cheaper** than an already fast, cheap LLM, and its output never needs parsing.
+- **Caveat on the labels:** they were written by an AI assistant (Claude) and not yet reviewed by a person, which may favour LLM-style judgements. Review the `ambiguous` items and their `note`s before quoting these numbers.
+- Earlier 12-item smoke tests (OpenRouter 12/12 at 4.9 s p50; Gemini direct blocked by the free-tier quota of 20 requests/day) are superseded by this set.
 
 > **Confidence ≠ Proof · Probability ≠ Explanation**
 
