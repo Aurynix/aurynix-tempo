@@ -26,3 +26,20 @@ export function recordedExample(system: 1 | 2, scenario: ScenarioId, message: st
   const key = keys.find((k) => isArabic(k) === isArabic(message)) ?? keys[0];
   return key ? { ...entries[key], recordedFor: key.slice(prefix.length) } : null;
 }
+
+/** Median gateway-reported cost and latency per system over all recordings (lesson 9). */
+export function recordedStats() {
+  const median = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)] ?? 0;
+  };
+  const of = (system: 1 | 2) => {
+    const rs = Object.entries(entries)
+      .filter(([k]) => k.startsWith(`${system}|`))
+      .map(([, r]) => r);
+    return { n: rs.length, costUsd: median(rs.map((r) => r.costUsd ?? 0)), latencyMs: median(rs.map((r) => r.latencyMs)) };
+  };
+  const s1 = of(1);
+  const s2 = of(2);
+  return { n: Math.min(s1.n, s2.n), s1: { costUsd: s1.costUsd, latencyMs: s1.latencyMs }, s2: { costUsd: s2.costUsd, latencyMs: s2.latencyMs } };
+}

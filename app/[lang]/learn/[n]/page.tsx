@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import { Lesson1Demo } from "@/components/learn/demos/Lesson1Demo";
 import { Lesson2Demo } from "@/components/learn/demos/Lesson2Demo";
 import { Lesson3Demo } from "@/components/learn/demos/Lesson3Demo";
+import { Lesson9Demo } from "@/components/learn/demos/Lesson9Demo";
+import { Lesson10Demo } from "@/components/learn/demos/Lesson10Demo";
 import { LearnProgress } from "@/components/learn/LearnProgress";
 import { Quiz } from "@/components/learn/Quiz";
-import { recordedExact } from "@/lib/guard/recorded";
+import { recordedExact, recordedStats } from "@/lib/guard/recorded";
 import { getDict, isLocale, localePath, type Locale } from "@/lib/i18n";
 import { LEARN_UI, LESSON_COUNT, LESSON_NUMBERS, getLesson, type LearnUi } from "@/lib/learn";
 import { SCENARIOS } from "@/lib/questions";
@@ -142,5 +144,8 @@ function Demo({ n, lang, ui }: { n: number; lang: Locale; ui: LearnUi }) {
     return <Lesson2Demo ui={ui} message={message} questions={SCENARIOS.support.questions} recorded={recorded} />;
   }
   if (n === 3) return <Lesson3Demo ui={ui} />;
+  // Costs and latencies from the recorded runs: no live call.
+  if (n === 9) return <Lesson9Demo ui={ui} stats={recordedStats()} />;
+  if (n === 10) return <Lesson10Demo ui={ui} />;
   return null;
 }
