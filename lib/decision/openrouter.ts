@@ -11,7 +11,7 @@ export const openrouter = (): DecisionProvider => {
     configured: !!(OPENROUTER_API_KEY && OPENROUTER_JEV_MODEL),
     async decide(state, questions, { timeoutMs }) {
       const body = { model: OPENROUTER_JEV_MODEL, state, questions };
-      return normalise(await postJson("https://openrouter.ai/api/v1/systemone", OPENROUTER_API_KEY, body, timeoutMs), questions);
+      return { answers: normalise(await postJson("https://openrouter.ai/api/v1/systemone", OPENROUTER_API_KEY, body, timeoutMs), questions) };
     },
   };
 };

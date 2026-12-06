@@ -139,7 +139,7 @@ OPENROUTER_API_KEY=...        # fallback
 OPENROUTER_MODEL=<openrouter-model-id>
 
 # System 1 providers (the simulator needs nothing and is always last)
-AI_GATEWAY_API_KEY=...        # Jev via Vercel AI Gateway (untested here)
+AI_GATEWAY_API_KEY=...        # Jev via Vercel AI Gateway (needs paid AI Gateway credit)
 OPENROUTER_JEV_MODEL=         # Jev via OpenRouter (untested here)
 S1_BASE_URL= S1_API_KEY= S1_MODEL=   # TypeSafe direct
 
@@ -228,7 +228,7 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 ### Phase 1: Learn and evaluate Jev (week 1)
 - [ ] Read the TypeSafe docs and the DataCamp Jev API tutorial
 - [ ] Read two independent evals: *Fast Models, Slow Evidence* and *Reading Right, Acting Wrong* (arXiv)
-- [ ] Get hosted Jev access (TypeSafe waitlist, or Vercel AI Gateway / OpenRouter)
+- [x] Get hosted Jev access (Vercel AI Gateway, `typesafe-ai/jev`; OpenRouter has no Jev System 1 model)
 - [ ] Notebook experiments: same input ×10, shuffled options, reworded questions
 - [ ] Label 100+ messages → `data/eval-set.json` (12 so far)
 - [x] `scripts/run-eval.ts` → accuracy, parse failures, latency per provider (`npm run eval -- --provider=<name>`)
@@ -292,12 +292,13 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 | `openrouter` (`openrouter/free`) | 2 | 12/12 · 12/12 · 12/12 | 0/12 | 0 | 4.9 s / 14.2 s |
 | `gemini` (`gemini-3.8-flash`, free tier) | 2 | 1/1 answered | 11/12 (HTTP 429, daily quota of 20) | 0 | ~2.6–11 s (too few answers) |
 | `simulator` | 1 | 12/12 · 12/12 · 10/12 | 0/12 | n/a | <1 ms |
-| Jev (any provider) | 1 | not run yet: no access | | | |
+| `vercel-gateway` (`typesafe-ai/jev`) | 1 | 12/12 · 12/12 · 12/12 | 0/12 | n/a (typed output) | 0.3 s / 0.6 s · $0.000229 for all 12 |
 
 How to read it:
 - **12 items is a smoke test, not a benchmark.** It shows a provider is safe as a fallback; it can't rank providers. Target: 100+ items.
 - **OpenRouter is a safe fallback**: every answer correct, all JSON parsed, but slower and more variable. `openrouter/free` routes to a different free model per request, so pin a model id for repeatable results.
 - **Gemini's free tier is the real risk**: 20 requests per day per model. That limit is why the fallback chain exists.
+- **Jev is ~16× faster than the OpenRouter fallback at the median** (0.3 s vs 4.9 s), with probabilities instead of hard answers, for about $0.00002 per call (exact cost reported by the gateway).
 - **The simulator's score means nothing about Jev.** Its keywords were written around similar sample messages.
 
 > **Confidence ≠ Proof · Probability ≠ Explanation**

@@ -1,9 +1,9 @@
 import "server-only";
 import type { QuestionSet } from "../schemas";
-import { normalise, postJson } from "./http";
+import { normalise, postJson, reportedCost } from "./http";
 import type { DecisionProvider } from "./types";
 
-// Jev through Vercel AI Gateway's native evaluate API. Untested here until we have a key.
+// Jev through Vercel AI Gateway's native evaluate API (tested 2026-12-06).
 // The gateway calls yes/no questions "boolean"; that difference stays inside this file.
 export const vercelGateway = (): DecisionProvider => {
   const { AI_GATEWAY_API_KEY, JEV_GATEWAY_MODEL } = process.env;
@@ -14,7 +14,8 @@ export const vercelGateway = (): DecisionProvider => {
     configured: !!AI_GATEWAY_API_KEY,
     async decide(state, questions, { timeoutMs }) {
       const body = { model, state, questions: toGateway(questions) };
-      return normalise(await postJson("https://ai-gateway.vercel.sh/v1/evaluate", AI_GATEWAY_API_KEY, body, timeoutMs), questions);
+      const data = await postJson("https://ai-gateway.vercel.sh/v1/evaluate", AI_GATEWAY_API_KEY, body, timeoutMs);
+      return { answers: normalise(data, questions), costUsd: reportedCost(data) };
     },
   };
 };

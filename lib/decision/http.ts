@@ -51,8 +51,21 @@ function parseOne(a: unknown, q: Question): Answer | null {
   }
   const score = toNum(a.score);
   if (score === null) return null;
-  const probabilities = Array.isArray(a.probabilities) ? (a.probabilities as number[]) : undefined;
-  return { type: "score", score, probabilities };
+  return { type: "score", score, probabilities: scoreProbs(a.probabilities, q.criteria.length) };
+}
+
+/** Score probabilities arrive as an array or as {"0": p0, "1": p1, ...}; return an array. */
+function scoreProbs(v: unknown, levels: number): number[] | undefined {
+  if (Array.isArray(v)) return v as number[];
+  if (!isObj(v)) return undefined;
+  return Array.from({ length: levels }, (_, i) => toNum(v[String(i)]) ?? 0);
+}
+
+/** Exact per-call cost if the provider reports it (Vercel AI Gateway does). */
+export function reportedCost(data: unknown): number | null {
+  if (!isObj(data) || !isObj(data.providerMetadata) || !isObj(data.providerMetadata.gateway)) return null;
+  const c = Number(data.providerMetadata.gateway.cost);
+  return Number.isFinite(c) ? c : null;
 }
 
 export function topKey(probs: Record<string, number>): string | null {

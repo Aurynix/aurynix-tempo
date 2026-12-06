@@ -11,7 +11,7 @@ export const typesafe = (): DecisionProvider => {
     configured: !!S1_BASE_URL,
     async decide(state, questions, { timeoutMs }) {
       const url = `${S1_BASE_URL!.replace(/\/$/, "")}/v1/systemone`;
-      return normalise(await postJson(url, S1_API_KEY, { model: S1_MODEL, state, questions }, timeoutMs), questions);
+      return { answers: normalise(await postJson(url, S1_API_KEY, { model: S1_MODEL, state, questions }, timeoutMs), questions) };
     },
   };
 };

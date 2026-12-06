@@ -25,7 +25,7 @@ export async function system1(
     attempts: r.attempts,
     simulated,
     latencyMs: Math.round(performance.now() - t0),
-    answers: r.result,
-    costUsd: simulated ? 0 : s1Cost(),
+    answers: r.result.answers,
+    costUsd: r.result.costUsd ?? s1Cost(),
   };
 }

@@ -12,7 +12,7 @@ export const simulator = (): DecisionProvider => ({
   configured: true,
   local: true,
   async decide(state, questions, { simHints }) {
-    return simulate(state.message, questions, simHints ?? {});
+    return { answers: simulate(state.message, questions, simHints ?? {}), costUsd: 0 };
   },
 });
 

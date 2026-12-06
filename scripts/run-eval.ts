@@ -52,6 +52,8 @@ const latencies: number[] = [];
 let errors = 0;
 let parseFailed = 0;
 let parseCleaned = 0;
+let cost = 0;
+let costKnown = true;
 
 console.log(`System ${system} · provider=${provider} · ${set.items.length} items · scenario=${set.scenario}\n`);
 
@@ -64,6 +66,8 @@ async function main() {
           ? await system2(item.message, scenario.questions, scenario.role, { only: provider })
           : await system1(item.message, scenario.questions, scenario.simHints, { only: provider });
       latencies.push(r.latencyMs);
+      if (r.costUsd === null) costKnown = false;
+      else cost += r.costUsd;
       if (r.system === 2 && r.parse === "failed") parseFailed++;
       if (r.system === 2 && r.parse === "cleaned") parseCleaned++;
       const misses: string[] = [];
@@ -93,6 +97,7 @@ async function main() {
   console.log(`errors              ${errors}/${n}`);
   if (system === 2) console.log(`parse failed        ${parseFailed}/${n} (cleaned: ${parseCleaned})`);
   console.log(`latency p50 / p95   ${q(0.5)}ms / ${q(0.95)}ms`);
+  console.log(`total cost          ${costKnown ? "$" + cost.toFixed(6) : "n/a (set prices in env)"}`);
 }
 
 main();
