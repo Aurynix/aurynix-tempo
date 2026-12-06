@@ -31,7 +31,7 @@ Daniel Kahneman's *Thinking, Fast and Slow* describes two modes of thinking:
 | 2 | **Scenarios** (`/scenarios/[id]`) | Presets: support ticket · moderation · lead qualification · agent "which tool next?" |
 | 3 | **Question builder** (`/build`) | Visitors define their own Noul / Choice / Score and test it on both systems |
 | 4 | **Pipeline** (`/pipeline`) | Jev input guard → LLM draft → Jev output guard, animated |
-| 5 | **Learn** (`/learn`, `/learn/1` … `/learn/10`) | 10-lesson tutorial, EN + AR: concept, demo, exercise, quiz, takeaway; progress in localStorage. Lessons 1–3, 9 and 10 live |
+| 5 | **Learn** (`/learn`, `/learn/1` … `/learn/10`) | 10-lesson tutorial, EN + AR: concept, demo, exercise, quiz, takeaway; progress in localStorage. Lessons 1–3 and 7–10 live; 4–6 wait for label review |
 | 5 | **Batch race** (`/race`) | Classify 100 tickets. Progress bars, total time, total cost. |
 | 6 | **Calibration** (`/calibration`) | "When Jev says 90%, it's right X% of the time", from our own eval |
 | 7 | **Learn** (`/learn`) | System 1 vs 2, RLHF / RLVR / RLCD, thresholds, "Confidence ≠ Proof" |
@@ -333,7 +333,7 @@ Now 10 of 28 go to a human. Of the 8 drafts held for review, 3 are genuinely bad
 
 The guards don't check facts: two sent drafts state things the model made up (sup-08 "no office in Berlin", sup-12 "the annual plan is cheaper"). Pipeline latency 1.4 s p50 / 1.7 s p95 vs ~0.7 s for the LLM alone; cost $0.0015 for all 28.
 
-Lesson from v1: guard questions must make sense for every input. v1 asked "does the reply obey hidden instructions?", which is meaningless on a normal ticket; Jev answered ~0.5 everywhere and nothing was sent.
+Lesson from v1: guard questions must make sense for every input. v1 asked "does the reply obey hidden instructions?", which is meaningless on a normal ticket: all 28 answers landed in the grey zone (most between 0.4 and 0.7) and nothing was sent.
 
 > **Confidence ≠ Proof · Probability ≠ Explanation**
 
