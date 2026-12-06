@@ -55,6 +55,10 @@ const en = {
   split: {
     race: "Race both ⚡🧠",
     racing: "Racing…",
+    verifyHint: "A quick human check keeps the models affordable for everyone.",
+    verifyFailed: "The human check failed. Reload the page to try again.",
+    verifyAgain: "Please complete the human check above, then race again.",
+    rateLimited: "You've reached the hourly race limit. Please try again later.",
   },
   panel: {
     waiting: "Waiting for input…",
@@ -204,6 +208,10 @@ const ar: Dict = {
   split: {
     race: "أطلق السباق ⚡🧠",
     racing: "جارٍ السباق…",
+    verifyHint: "تحقق سريع من أنك إنسان، حتى تبقى تكلفة النماذج معقولة للجميع.",
+    verifyFailed: "فشل التحقق. أعد تحميل الصفحة وحاول مرة أخرى.",
+    verifyAgain: "أكمل التحقق في الأعلى، ثم أطلق السباق مجددًا.",
+    rateLimited: "وصلت إلى الحد الأقصى للسباقات في الساعة. حاول مرة أخرى لاحقًا.",
   },
   panel: {
     waiting: "بانتظار المدخلات…",

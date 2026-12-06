@@ -104,4 +104,4 @@ export type System2Result = Served & {
   costUsd: number | null;
 };
 
-export type ApiError = { error: string; attempts?: Attempt[] };
+export type ApiError = { error: string; code?: "turnstile" | "rate_limit"; attempts?: Attempt[] };

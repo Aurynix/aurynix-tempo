@@ -251,14 +251,14 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 - [ ] Learn page (Arabic + English)
 
 ### Phase 4: Hardening (2 days, required before sharing)
-- [ ] Rate limit: 20 runs / hour / IP (Upstash)
-- [ ] Hard budget caps on every API key / gateway
-- [ ] Input ≤ 1,000 chars, LLM `max_tokens` ≤ 500
+- [x] Rate limit: 20 runs / hour / IP per system (`lib/ratelimit.ts`; Upstash when configured, in-memory per instance otherwise)
+- [ ] Hard budget caps on every API key / gateway (AI Gateway budget: set in the Vercel dashboard)
+- [x] Input ≤ 1,000 chars, LLM `max_tokens` ≤ 2,000 (thinking models need more than 500), 15 s timeout per provider
 - [ ] Cache preset scenario results
-- [ ] Turnstile on `/build` and `/race`
-- [ ] Keys server-side only, never `NEXT_PUBLIC_`
-- [ ] Footer notice: inputs are sent to third-party models, don't paste personal data
-- [ ] Error states: provider down → friendly message, not a crash
+- [x] Turnstile before any model call (`/api/verify` → signed one-hour cookie); on when both keys are set
+- [x] Keys server-side only, never `NEXT_PUBLIC_`
+- [ ] Footer notice: removed at the owner's request; consider a short line near the input instead
+- [x] Error states: provider down → fallback chain, then a friendly message with the attempts
 
 ### Phase 5: Deploy (1 day)
 - [x] Import the repo in Vercel and add the env vars

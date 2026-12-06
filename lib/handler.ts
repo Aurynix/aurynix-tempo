@@ -1,5 +1,7 @@
 import "server-only";
 import { RunRequest, type Attempt } from "./schemas";
+import { clientIp, rateLimit } from "./ratelimit";
+import { hasValidCookie, turnstileEnabled } from "./turnstile";
 
 /** Missing/invalid server config: safe to show the message to the visitor. */
 export class ConfigError extends Error {
@@ -7,8 +9,21 @@ export class ConfigError extends Error {
 }
 
 /** Shared POST wrapper: zod-validate the body, run, and turn failures into friendly JSON. */
-export function runHandler<T>(run: (req: RunRequest) => Promise<T>) {
+export function runHandler<T>(system: "s1" | "s2", run: (req: RunRequest) => Promise<T>) {
   return async function POST(request: Request): Promise<Response> {
+    // Bot check first (free), then the rate limit (one Redis call), then the model.
+    if (turnstileEnabled() && !hasValidCookie(request)) {
+      return Response.json({ error: "Please complete the human check first.", code: "turnstile" }, { status: 403 });
+    }
+    const rl = await rateLimit(`${system}:${clientIp(request)}`);
+    if (!rl.ok) {
+      const minutes = Math.ceil(rl.retryAfterS / 60);
+      return Response.json(
+        { error: `Rate limit reached (${process.env.RATE_LIMIT_PER_HOUR ?? 20} runs per hour). Try again in ${minutes} min.`, code: "rate_limit" },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterS) } },
+      );
+    }
+
     let body: unknown;
     try {
       body = await request.json();
