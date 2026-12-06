@@ -32,7 +32,7 @@ export function System2Panel({ state, questions }: { state: PanelState<System2Re
                 {dict.panel.tokens}: {r.usage.inputTokens} {dict.panel.tokensIn} / {r.usage.outputTokens} {dict.panel.tokensOut}
               </span>
             )}
-            <span>{formatCost(r.costUsd, dict.panel.costNA)}</span>
+            <span>{formatCost(r.costUsd, dict.panel.costNA, dict.panel.costFree)}</span>
             <span className={PARSE_CLS[r.parse]}>{parseLabel[r.parse]}</span>
           </>
         )
@@ -40,7 +40,7 @@ export function System2Panel({ state, questions }: { state: PanelState<System2Re
     >
       {r && (
         <>
-          <pre dir="auto" className="max-h-40 overflow-auto whitespace-pre-wrap rounded-btn border border-line bg-bg p-3 font-mono text-xs text-ink-2">
+          <pre dir="auto" className="max-h-40 overflow-auto whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-btn border border-line bg-bg p-3 font-mono text-xs text-ink-2">
             {r.raw || dict.panel.empty}
           </pre>
           {r.answers &&

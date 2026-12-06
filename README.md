@@ -129,7 +129,7 @@ aurynix-tempo/
 
 ```bash
 # Fallback order per system. Providers with missing env vars are skipped.
-LLM_PROVIDERS=gemini,openrouter
+LLM_PROVIDERS=vercel-gateway,gemini,openrouter
 DECISION_PROVIDERS=vercel-gateway,openrouter,typesafe,simulator
 
 # System 2 providers
@@ -182,7 +182,7 @@ export const TRIAGE = {
 Pages and API routes never import a provider. They call `system1()` / `system2()`, which go through a router:
 
 ```
-system2() ── prompt + parse ──▶ llm/router ──▶ gemini → openrouter
+system2() ── prompt + parse ──▶ llm/router ──▶ vercel-gateway → gemini → openrouter
 system1() ── flag simulated ──▶ decision/router ──▶ vercel-gateway → openrouter → typesafe → simulator
 ```
 
@@ -289,6 +289,7 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 
 | Provider | System | Correct (refund / injection / team) | Errors | Parse failures | Latency p50 / p95 |
 |---|---|---|---|---|---|
+| `vercel-gateway` (`google/gemini-2.5-flash-lite`) | 2 | 12/12 · 12/12 · 12/12 | 0/12 | 0 failed, 12/12 needed cleanup (code fences) | 0.8 s / 1.0 s · $0.000495 for all 12 |
 | `openrouter` (`openrouter/free`) | 2 | 12/12 · 12/12 · 12/12 | 0/12 | 0 | 4.9 s / 14.2 s |
 | `gemini` (`gemini-3.8-flash`, free tier) | 2 | 1/1 answered | 11/12 (HTTP 429, daily quota of 20) | 0 | ~2.6–11 s (too few answers) |
 | `simulator` | 1 | 12/12 · 12/12 · 10/12 | 0/12 | n/a | <1 ms |
@@ -296,6 +297,7 @@ Rule: **irreversible actions (block account, refund, delete) never run on a prob
 
 How to read it:
 - **12 items is a smoke test, not a benchmark.** It shows a provider is safe as a fallback; it can't rank providers. Target: 100+ items.
+- **The gateway LLM is now System 2's primary**: as accurate, 0.8 s, but it wraps every answer in a code fence, so none parse as strict JSON. That's the System 2 problem in one line.
 - **OpenRouter is a safe fallback**: every answer correct, all JSON parsed, but slower and more variable. `openrouter/free` routes to a different free model per request, so pin a model id for repeatable results.
 - **Gemini's free tier is the real risk**: 20 requests per day per model. That limit is why the fallback chain exists.
 - **Jev is ~16× faster than the OpenRouter fallback at the median** (0.3 s vs 4.9 s), with probabilities instead of hard answers, for about $0.00002 per call (exact cost reported by the gateway).

@@ -39,7 +39,7 @@ export async function system2(
     parse,
     answers,
     usage,
-    costUsd: llmCost(usage, r.price),
+    costUsd: r.result.costUsd ?? llmCost(usage, r.price),
   };
 }
 

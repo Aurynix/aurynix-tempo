@@ -1,7 +1,7 @@
 import type { QuestionSet } from "./schemas";
 
 /**
- * Keyword hints used ONLY by the simulated System 1 (until real Jev access).
+ * Keyword hints used ONLY by the simulator, System 1's last-resort fallback when Jev is unreachable.
  * noul/score → words that push towards yes / a higher level.
  * choice → extra words per option (on top of the option's own description).
  */

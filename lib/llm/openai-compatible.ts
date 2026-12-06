@@ -44,9 +44,23 @@ export function openAICompatible(cfg: {
         usage: data?.usage
           ? { inputTokens: data.usage.prompt_tokens ?? 0, outputTokens: data.usage.completion_tokens ?? 0 }
           : null,
+        costUsd: reportedCost(data),
       };
     },
   };
+}
+
+/** Vercel AI Gateway puts the cost in provider_metadata.gateway.cost; OpenRouter in usage.cost. */
+function reportedCost(data: unknown): number | null {
+  const d = data as {
+    usage?: { cost?: unknown };
+    provider_metadata?: { gateway?: { cost?: unknown } };
+    choices?: { message?: { provider_metadata?: { gateway?: { cost?: unknown } } } }[];
+  };
+  const raw = d?.choices?.[0]?.message?.provider_metadata?.gateway?.cost ?? d?.provider_metadata?.gateway?.cost ?? d?.usage?.cost;
+  if (raw === undefined || raw === null || raw === "") return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
 }
 
 export function price(inP: string | undefined, outP: string | undefined): LLMProvider["price"] {

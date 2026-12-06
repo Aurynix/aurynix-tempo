@@ -9,9 +9,9 @@ export type PanelState<T> =
   | { status: "done"; result: T }
   | { status: "error"; error: string };
 
-export function formatCost(usd: number | null | undefined, na = "cost: n/a"): string {
+export function formatCost(usd: number | null | undefined, na = "cost: n/a", free = "$0 (free)"): string {
   if (usd === null || usd === undefined) return na;
-  if (usd === 0) return "$0";
+  if (usd === 0) return free;
   return usd < 0.01 ? `$${usd.toFixed(6)}` : `$${usd.toFixed(4)}`;
 }
 

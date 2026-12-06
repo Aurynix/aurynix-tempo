@@ -24,7 +24,7 @@ export function System1Panel({ state, questions }: { state: PanelState<System1Re
               {dict.panel.servedBy}: <span dir="ltr">{r.provider}</span>
               {r.fallback && <span className="ms-1 rounded bg-beta-soft px-1.5 text-beta">{dict.panel.fallback}</span>}
             </span>
-            <span>{formatCost(r.costUsd, dict.panel.costNA)}</span>
+            <span>{formatCost(r.costUsd, dict.panel.costNA, dict.panel.costFree)}</span>
             <span className="text-live-text">{dict.panel.typed}</span>
           </>
         )
