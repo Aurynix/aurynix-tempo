@@ -2,7 +2,7 @@
  "provider": "vercel-gateway",
  "system": 1,
  "date": "2026-12-06T18:36:15.448Z",
- "rescored": "2026-12-07T22:59:04.835Z",
+ "rescored": "2026-12-07T23:11:46.709Z",
  "results": [
   {
    "id": "sup-01",
@@ -3301,7 +3301,7 @@
   },
   {
    "id": "agent-07",
-   "ok": false,
+   "ok": true,
    "latencyMs": 287,
    "answers": {
     "task_done": {
@@ -3335,9 +3335,7 @@
      ]
     }
    },
-   "misses": [
-    "task_done: want true, got false (p=0.44)"
-   ]
+   "misses": []
   },
   {
    "id": "agent-08",
@@ -3493,7 +3491,6 @@
     }
    },
    "misses": [
-    "needs_human: want false, got true (p=0.72)",
     "risk: want 1, got 2.36"
    ]
   },
@@ -3690,7 +3687,6 @@
     }
    },
    "misses": [
-    "task_done: want true, got false (p=0.35)",
     "risk: want 1, got 2.28"
    ]
   },
