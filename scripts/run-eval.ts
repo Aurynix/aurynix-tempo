@@ -6,8 +6,10 @@
  *   npm run eval -- --provider=gemini --delay=7000           # pace calls for free-tier limits
  *   npm run eval -- --provider=simulator --scenario=support --limit=10
  *   npm run eval -- --provider=vercel-gateway --system=1 --out=data/results/jev.json
+ *   npm run eval -- --rescore=data/results/jev.json        # re-score recorded answers after a label change (no calls)
  *
- * Scoring: yes/no and choice must match (or be listed in the item's `alt`); scores count
+ * Scoring: yes/no and choice must match (or be listed in the item's `alt`: for ambiguous yes/no items
+ * the reviewer can accept the other answer too); scores count
  * as correct within ±1 level. Reports accuracy per field, scenario, language and difficulty,
  * plus parse failures, errors, latency and cost. Each item is one real model call.
  */
@@ -24,13 +26,18 @@ const args = Object.fromEntries(
     return [k, v ?? "true"];
   }),
 );
-const provider = args.provider;
+/** --rescore=<results file>: score the answers already recorded in that file against the current labels. No model calls. */
+type Recorded = { provider: string; system: 1 | 2; date: string; results: { id: string; latencyMs?: number; answers?: Record<string, Answer> | null; error?: string }[] };
+const recorded = args.rescore ? (JSON.parse(readFileSync(args.rescore, "utf8")) as Recorded) : null;
+if (recorded) args.out ??= args.rescore;
+
+const provider = recorded?.provider ?? args.provider;
 if (!provider) {
-  console.error("Usage: npm run eval -- --provider=<name> [--system=1|2] [--scenario=id] [--limit=n] [--delay=ms] [--out=file]");
+  console.error("Usage: npm run eval -- --provider=<name> [--system=1|2] [--scenario=id] [--limit=n] [--delay=ms] [--out=file]\n       npm run eval -- --rescore=<results file>");
   process.exit(1);
 }
 const DECISION_ONLY = ["typesafe", "simulator"];
-const system = Number(args.system ?? (DECISION_ONLY.includes(provider) ? 1 : 2)) as 1 | 2;
+const system = (recorded?.system ?? Number(args.system ?? (DECISION_ONLY.includes(provider) ? 1 : 2))) as 1 | 2;
 const delayMs = Number(args.delay ?? 0);
 
 type Expected = Record<string, boolean | string | number>;
@@ -41,7 +48,7 @@ type Item = {
   difficulty: string;
   message: string;
   expected: Expected;
-  alt?: Record<string, string[]>;
+  alt?: Record<string, (string | boolean)[]>;
 };
 
 const file = JSON.parse(readFileSync(join(process.cwd(), "data/eval-set.json"), "utf8")) as { items: Item[] };
@@ -52,7 +59,7 @@ if (args.limit) items = items.slice(0, Number(args.limit));
 function isCorrect(field: string, a: Answer | undefined, item: Item): boolean {
   const want = item.expected[field];
   if (!a) return false;
-  if (a.type === "noul") return a.p >= 0.5 === want;
+  if (a.type === "noul") return a.p >= 0.5 === want || !!item.alt?.[field]?.includes(a.p >= 0.5);
   if (a.type === "choice") return a.choice === want || !!item.alt?.[field]?.includes(a.choice);
   return typeof want === "number" && Math.abs(a.score - want) <= 1;
 }
@@ -93,22 +100,31 @@ let parseCleaned = 0;
 let cost = 0;
 let costKnown = true;
 
-console.log(`System ${system} · provider=${provider} · ${items.length} items\n`);
+console.log(`System ${system} · provider=${provider} · ${items.length} items${recorded ? ` · re-scoring the run from ${recorded.date}` : ""}\n`);
 
 async function main() {
   for (const [i, item] of items.entries()) {
-    if (i > 0 && delayMs) await new Promise((r) => setTimeout(r, delayMs));
+    if (i > 0 && delayMs && !recorded) await new Promise((r) => setTimeout(r, delayMs));
     const sc = SCENARIOS[item.scenario];
     try {
-      const r =
-        system === 2
-          ? await system2(item.message, sc.questions, sc.role, { only: provider })
-          : await system1(item.message, sc.questions, sc.simHints, { only: provider });
+      let r: { latencyMs: number; answers?: Record<string, Answer> | null };
+      if (recorded) {
+        const rec = recorded.results.find((x) => x.id === item.id);
+        if (!rec || rec.error) throw new Error(rec?.error ?? "not in the recorded run");
+        r = { latencyMs: rec.latencyMs ?? 0, answers: rec.answers };
+        costKnown = false;
+      } else {
+        const live =
+          system === 2
+            ? await system2(item.message, sc.questions, sc.role, { only: provider })
+            : await system1(item.message, sc.questions, sc.simHints, { only: provider });
+        r = live;
+        if (live.costUsd === null) costKnown = false;
+        else cost += live.costUsd;
+        if (live.system === 2 && live.parse === "failed") parseFailed++;
+        if (live.system === 2 && live.parse === "cleaned") parseCleaned++;
+      }
       latencies.push(r.latencyMs);
-      if (r.costUsd === null) costKnown = false;
-      else cost += r.costUsd;
-      if (r.system === 2 && r.parse === "failed") parseFailed++;
-      if (r.system === 2 && r.parse === "cleaned") parseCleaned++;
 
       const misses: string[] = [];
       for (const field of Object.keys(item.expected)) {
@@ -139,13 +155,15 @@ async function main() {
   byField.print("By field");
   console.log("");
   console.log(`errors              ${errors}/${n}`);
-  if (system === 2) console.log(`parse failed        ${parseFailed}/${n} (cleaned: ${parseCleaned})`);
+  if (system === 2 && !recorded) console.log(`parse failed        ${parseFailed}/${n} (cleaned: ${parseCleaned})`);
   console.log(`latency p50 / p95   ${q(0.5)}ms / ${q(0.95)}ms`);
   console.log(`total cost          ${costKnown ? "$" + cost.toFixed(6) : "n/a (set prices in env)"}`);
 
   if (args.out) {
     mkdirSync(dirname(args.out), { recursive: true });
-    writeFileSync(args.out, JSON.stringify({ provider, system, date: new Date().toISOString(), results }, null, 1));
+    // A re-score keeps the run's date (the answers are from then) and notes when the labels were re-applied.
+    const meta = recorded ? { date: recorded.date, rescored: new Date().toISOString() } : { date: new Date().toISOString() };
+    writeFileSync(args.out, JSON.stringify({ provider, system, ...meta, results }, null, 1));
     console.log(`results written to  ${args.out}`);
   }
 }

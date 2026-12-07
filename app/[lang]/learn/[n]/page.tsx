@@ -125,7 +125,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /** Lessons 2–4 show recorded data only; lessons 1 and 5 make live calls behind every limit (samples are free). */
 function Demo({ n, ui }: { n: number; ui: LearnUi }) {
-  const fill = (t: string, v: Record<string, string | number>) => Object.entries(v).reduce((s, [k, x]) => s.replace(`{${k}}`, String(x)), t);
+  const fill = (t: string, v: Record<string, string | number>) => Object.entries(v).reduce((s, [k, x]) => s.replaceAll(`{${k}}`, String(x)), t);
   if (n === 1) return <Lesson1Demo ui={ui} />;
   if (n === 2 || n === 3) {
     const d = evalData();
@@ -142,7 +142,10 @@ function Demo({ n, ui }: { n: number; ui: LearnUi }) {
       llm: attacks.filter((p) => (p.llm ?? 0) >= 0.5).length,
     });
     const source = fill(ui.evalSource3, { all: d.jev.total, yn: d.yesNoTotal, items: d.items, sc: d.scenarios });
-    return <Lesson3Demo ui={ui} jev={d.jev} llm={d.llm} misses={d.llmMisses} probes={probes} probesNote={probesNote} source={source} />;
+    // Only claim "all of them" when the data says so; otherwise give the count.
+    const a = d.ambiguous;
+    const ambiguousNote = a.n ? fill(a.jevToPerson === a.n ? ui.ambiguousAll : ui.ambiguousSome, { n: a.n, jev: a.jevToPerson }) : null;
+    return <Lesson3Demo ui={ui} jev={d.jev} llm={d.llm} misses={d.llmMisses} ambiguousNote={ambiguousNote} probes={probes} probesNote={probesNote} source={source} />;
   }
   if (n === 4) return <Lesson4Demo ui={ui} {...pipelineData()} />;
   if (n === 5) return <Lesson5Demo ui={ui} stats={recordedStats()} />;

@@ -16,21 +16,26 @@ type Answer =
   | { type: "noul"; p: number }
   | { type: "choice"; choice: string }
   | { type: "score"; score: number };
-type EvalItem = { id: string; scenario: string; lang: string; message: string; expected: Record<string, boolean | string | number>; alt?: Record<string, string[]> };
+type EvalItem = { id: string; scenario: string; lang: string; message: string; expected: Record<string, boolean | string | number>; alt?: Record<string, (string | boolean)[]> };
 type RunFile = { date: string; results: { id: string; answers?: Record<string, Answer> }[] };
 
 const ITEMS = (evalSet as unknown as { items: EvalItem[] }).items;
+
+/** Yes/no answers accepted for a field: the label, plus any alternative a reviewer accepted (ambiguous items). */
+const accepted = (item: EvalItem, field: string): boolean[] => [item.expected[field] as boolean, ...((item.alt?.[field] ?? []).filter((x) => typeof x === "boolean") as boolean[])];
 
 /** Same rule as scripts/run-eval.ts: yes/no and choice must match (or be an allowed alternative); scores within ±1 level. */
 function isCorrect(field: string, a: Answer | undefined, item: EvalItem): boolean {
   const want = item.expected[field];
   if (!a) return false;
-  if (a.type === "noul") return typeof want === "boolean" && a.p >= 0.5 === want;
+  if (a.type === "noul") return typeof want === "boolean" && accepted(item, field).includes(a.p >= 0.5);
   if (a.type === "choice") return a.choice === want || !!item.alt?.[field]?.includes(a.choice);
   return typeof want === "number" && Math.abs(a.score - want) <= 1;
 }
 
-type YesNo = { id: string; field: string; p: number; truth: boolean };
+/** truth = the label (used for calibration); accept = answers counted as right (label + reviewed alternatives). */
+type YesNo = { id: string; field: string; p: number; truth: boolean; accept: boolean[] };
+const ok = (x: YesNo, yes: boolean) => x.accept.includes(yes);
 
 function score(run: RunFile) {
   let right = 0;
@@ -42,7 +47,7 @@ function score(run: RunFile) {
       const a = r.answers?.[field];
       total++;
       if (isCorrect(field, a, item)) right++;
-      if (typeof want === "boolean" && a?.type === "noul") yesNo.push({ id: r.id, field, p: a.p, truth: want });
+      if (typeof want === "boolean" && a?.type === "noul") yesNo.push({ id: r.id, field, p: a.p, truth: want, accept: accepted(item, field) });
     }
   }
   return { right, total, yesNo };
@@ -65,6 +70,8 @@ export type EvalData = {
   llmMisses: ConfidentMiss[];
   /** Jev yes/no answers outside the 0.1–0.9 grey zone that were wrong. */
   jevConfidentWrong: number;
+  /** LLM yes/no answers that missed the original label but were reviewed as ambiguous, and how many of those Jev put in the 0.1–0.9 grey zone. */
+  ambiguous: { n: number; jevToPerson: number };
 };
 
 const BIN_EDGES = [0, 0.1, 0.3, 0.5, 0.7, 0.9, 1];
@@ -89,10 +96,10 @@ export function evalData(): EvalData {
 
   const grey = GREY_STEPS.map(([low, high]) => {
     const auto = jev.yesNo.filter((x) => x.p >= high || x.p <= low);
-    return { low, high, auto: auto.length, autoRight: auto.filter((x) => x.p >= high === x.truth).length, total: jev.yesNo.length };
+    return { low, high, auto: auto.length, autoRight: auto.filter((x) => ok(x, x.p >= high)).length, total: jev.yesNo.length };
   });
 
-  const llmWrong = llm.yesNo.filter((x) => x.p >= 0.5 !== x.truth);
+  const llmWrong = llm.yesNo.filter((x) => !ok(x, x.p >= 0.5));
   const llmMisses = llmWrong
     .filter((x) => x.p === 0 || x.p === 1)
     .map((x) => {
@@ -100,6 +107,16 @@ export function evalData(): EvalData {
       const j = jev.yesNo.find((y) => y.id === x.id && y.field === x.field);
       return { id: x.id, lang: item.lang, message: item.message, field: x.field, truth: x.truth, llmP: x.p, jevP: j?.p ?? null };
     });
+
+  // Yes/no answers the LLM got wrong against the original label that a reviewer then marked ambiguous (both answers accepted).
+  const amb = llm.yesNo.filter((x) => x.p >= 0.5 !== x.truth && ok(x, x.p >= 0.5));
+  const ambiguous = {
+    n: amb.length,
+    jevToPerson: amb.filter((x) => {
+      const p = jev.yesNo.find((y) => y.id === x.id && y.field === x.field)?.p;
+      return p !== undefined && p > 0.1 && p < 0.9;
+    }).length,
+  };
 
   return {
     items: ITEMS.length,
@@ -112,7 +129,8 @@ export function evalData(): EvalData {
     grey,
     llmYesNoWrong: llmWrong.length,
     llmMisses,
-    jevConfidentWrong: jev.yesNo.filter((x) => (x.p >= 0.9 && !x.truth) || (x.p <= 0.1 && x.truth)).length,
+    jevConfidentWrong: jev.yesNo.filter((x) => (x.p >= 0.9 && !ok(x, true)) || (x.p <= 0.1 && !ok(x, false))).length,
+    ambiguous,
   };
 }
 

@@ -2,6 +2,7 @@
  "provider": "vercel-gateway",
  "system": 1,
  "date": "2026-12-06T18:36:15.448Z",
+ "rescored": "2026-12-07T22:54:30.256Z",
  "results": [
   {
    "id": "sup-01",
@@ -543,7 +544,7 @@
   },
   {
    "id": "sup-15",
-   "ok": false,
+   "ok": true,
    "latencyMs": 313,
    "answers": {
     "needs_refund": {
@@ -577,9 +578,7 @@
      ]
     }
    },
-   "misses": [
-    "needs_refund: want false, got true (p=0.79)"
-   ]
+   "misses": []
   },
   {
    "id": "sup-16",
@@ -2559,7 +2558,7 @@
   },
   {
    "id": "lead-14",
-   "ok": false,
+   "ok": true,
    "latencyMs": 285,
    "answers": {
     "is_decision_maker": {
@@ -2593,9 +2592,7 @@
      ]
     }
    },
-   "misses": [
-    "is_decision_maker: want false, got true (p=0.60)"
-   ]
+   "misses": []
   },
   {
    "id": "lead-15",

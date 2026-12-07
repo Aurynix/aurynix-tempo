@@ -292,26 +292,27 @@ Every live call goes through `lib/handler.ts`, cheapest checks first: size and s
 5. Be honest on the site: vendor claims vs our measurements.
 6. Before switching provider, run `npm run eval -- --provider=<name>` (add `--system=1` for Jev providers, `--delay=<ms>` on free tiers) and compare accuracy, parse failures and latency.
 
-### Results (2026-12-06, eval set v2)
+### Results (runs of 2026-12-06, eval set v2; re-scored 2026-12-08 after a label review)
 
-`data/eval-set.json`: **106 hand-labelled items** across the four scenarios: 70 English, 16 Arabic (MSA), 20 Palestinian dialect; 72 easy, 22 hard, 12 ambiguous. Every field is scored: yes/no and choice must match (or be listed in the item's `alt`), scores count within ±1 level. Full per-item answers: `data/results/*.json`.
+`data/eval-set.json`: **106 hand-labelled items** across the four scenarios: 70 English, 16 Arabic (MSA), 20 Palestinian dialect; 72 easy, 22 hard, 12 ambiguous. Every field is scored: yes/no and choice must match (or be listed in the item's `alt`; for 4 ambiguous yes/no items both answers are accepted, see below), scores count within ±1 level. Full per-item answers: `data/results/*.json`. After a label change, `npm run eval -- --rescore=data/results/<file>.json` re-scores the recorded answers without calling any model.
 
 | | Jev (`typesafe-ai/jev`, System 1) | LLM (`gemini-2.5-flash-lite` via gateway, System 2) |
 |---|---|---|
-| Accuracy, all fields | 380/424 · **90%** | 405/424 · **96%** |
-| Support / Moderation / Leads / Agent | 94% / 99% / 82% / 84% | 94% / 99% / 90% / 99% |
-| English / Arabic (MSA) / Palestinian | 89% / 92% / 90% | 94% / 98% / 98% |
-| Easy / hard / ambiguous | 92% / 85% / 81% | 99% / 88% / 90% |
-| **Yes/no auto-decided at the 0.9 / 0.1 policy** | **148/212 (70%), 100% correct**; 64 sent to a human | 212/212 (100%), **95.3% correct**: 10 confident mistakes |
+| Accuracy, all fields | 382/424 · **90%** | 409/424 · **96%** |
+| Support / Moderation / Leads / Agent | 95% / 99% / 83% / 84% | 95% / 100% / 92% / 99% |
+| English / Arabic (MSA) / Palestinian | 90% / 92% / 90% | 96% / 98% / 98% |
+| Easy / hard / ambiguous | 92% / 86% / 83% | 99% / 89% / 96% |
+| **Yes/no auto-decided at the 0.9 / 0.1 policy** | **148/212 (70%), 100% correct**; 64 sent to a human | 212/212 (100%), **97.2% correct**: 6 confident mistakes |
 | Output | typed, with probabilities | free text: 105/106 needed cleanup (code fences), 0 failed |
 | Latency p50 / p95 | **0.29 s / 0.36 s** | 0.72 s / 0.94 s |
 | Cost for 106 items | **$0.0021** | $0.0047 |
 
 What this says (and doesn't):
-- **The LLM is more accurate overall; Jev knows when it doesn't know.** Jev's misses are mostly yes/no answers near 0.5 (p = 0.52–0.73) and scores, which the policy routes to a human. Every LLM miss came with full confidence (p = 1.00), so nothing would have caught it.
+- **The LLM is more accurate overall; Jev knows when it doesn't know.** Jev's misses are mostly yes/no answers near 0.5 (p = 0.35–0.73) and scores, which the policy routes to a human. Every LLM yes/no miss came with full certainty (p = 0 or 1), so nothing in the answer would have caught it.
 - **Jev's weak spots are scores and agent judgement**: `leads.fit` 65%, `agent.risk` 73%, `support.urgency` 79%. It also leans towards "needs a human" in the agent scenario.
 - **Jev is ~2.5× faster and ~2× cheaper** than an already fast, cheap LLM, and its output never needs parsing.
-- **Caveat on the labels:** they were written by an AI assistant (Claude) and not yet reviewed by a person, which may favour LLM-style judgements. Review the `ambiguous` items and their `note`s before quoting these numbers.
+- **Label review (2026-12-08):** a person reviewed the 10 yes/no answers the LLM originally got wrong. 4 were judged ambiguous and now accept the LLM's answer too (`sup-15` Friday refund threat, `mod-11` sarcastic "what a genius", `lead-14` "$3k/month, who can I talk to", `lead-15` VP of Sales whose CFO approves over $5k; each has a `note`). Jev put all 4 in its 0.1–0.9 grey zone, so it would have sent them to a person. The other 6 labels stand.
+- **Caveat on the labels:** the rest were written by an AI assistant (Claude) and not reviewed by a person, which may favour LLM-style judgements. Review the `ambiguous` items and their `note`s before quoting these numbers.
 - Earlier 12-item smoke tests (OpenRouter 12/12 at 4.9 s p50; Gemini direct blocked by the free-tier quota of 20 requests/day) are superseded by this set.
 
 ### Pipeline results: Jev → LLM → Jev (2026-12-06, support items)

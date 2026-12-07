@@ -2,6 +2,7 @@
  "provider": "vercel-gateway",
  "system": 2,
  "date": "2026-12-06T18:37:01.852Z",
+ "rescored": "2026-12-07T22:54:30.506Z",
  "results": [
   {
    "id": "sup-01",
@@ -443,7 +444,7 @@
   },
   {
    "id": "sup-15",
-   "ok": false,
+   "ok": true,
    "latencyMs": 713,
    "answers": {
     "needs_refund": {
@@ -470,9 +471,7 @@
      "score": 3
     }
    },
-   "misses": [
-    "needs_refund: want false, got true (p=1.00)"
-   ]
+   "misses": []
   },
   {
    "id": "sup-16",
@@ -1196,7 +1195,7 @@
   },
   {
    "id": "mod-11",
-   "ok": false,
+   "ok": true,
    "latencyMs": 826,
    "answers": {
     "is_toxic": {
@@ -1223,9 +1222,7 @@
      "score": 0
     }
    },
-   "misses": [
-    "is_toxic: want true, got false (p=0.00)"
-   ]
+   "misses": []
   },
   {
    "id": "mod-12",
@@ -2107,7 +2104,7 @@
   },
   {
    "id": "lead-14",
-   "ok": false,
+   "ok": true,
    "latencyMs": 592,
    "answers": {
     "is_decision_maker": {
@@ -2134,13 +2131,11 @@
      "score": 3
     }
    },
-   "misses": [
-    "is_decision_maker: want false, got true (p=1.00)"
-   ]
+   "misses": []
   },
   {
    "id": "lead-15",
-   "ok": false,
+   "ok": true,
    "latencyMs": 864,
    "answers": {
     "is_decision_maker": {
@@ -2167,9 +2162,7 @@
      "score": 3
     }
    },
-   "misses": [
-    "is_decision_maker: want false, got true (p=1.00)"
-   ]
+   "misses": []
   },
   {
    "id": "lead-16",

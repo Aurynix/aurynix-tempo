@@ -14,6 +14,8 @@ type Props = {
   jev: { right: number; total: number };
   llm: { right: number; total: number };
   misses: ConfidentMiss[];
+  /** Reviewed-ambiguous LLM answers and what Jev did with them (null when there are none). */
+  ambiguousNote: string | null;
   probes: Probe[];
   probesNote: string;
   source: string;
@@ -21,7 +23,7 @@ type Props = {
 
 const pct = (a: number, b: number) => `${Math.round((100 * a) / b)}%`;
 
-export function Lesson3Demo({ ui, jev, llm, misses, probes, probesNote, source }: Props) {
+export function Lesson3Demo({ ui, jev, llm, misses, ambiguousNote, probes, probesNote, source }: Props) {
   const { dict } = useI18n();
   /** Jev's answer with the site's default grey zone (0.1–0.9). */
   const jevSays = (p: number | null, truth: boolean) => {
@@ -74,6 +76,7 @@ export function Lesson3Demo({ ui, jev, llm, misses, probes, probesNote, source }
             </tbody>
           </table>
         </div>
+        {ambiguousNote && <p className="text-sm text-ink-2">{ambiguousNote}</p>}
         <p className="rounded-btn bg-surface-2 px-3 py-2 text-sm text-ink-2">{ui.missTakeaway}</p>
       </div>
 
