@@ -1,6 +1,8 @@
 "use client";
 
+import { questionLabel } from "@/lib/i18n";
 import type { LearnUi } from "@/lib/learn";
+import { useI18n } from "../../I18nProvider";
 import type { ConfidentMiss, Probe } from "@/lib/learn-data";
 
 /**
@@ -20,6 +22,7 @@ type Props = {
 const pct = (a: number, b: number) => `${Math.round((100 * a) / b)}%`;
 
 export function Lesson3Demo({ ui, jev, llm, misses, probes, probesNote, source }: Props) {
+  const { dict } = useI18n();
   /** Jev's answer with the site's default grey zone (0.1–0.9). */
   const jevSays = (p: number | null, truth: boolean) => {
     if (p === null) return { text: "–", tone: "text-muted" };
@@ -55,7 +58,7 @@ export function Lesson3Demo({ ui, jev, llm, misses, probes, probesNote, source }
                 return (
                   <tr key={`${m.id}.${m.field}`} className="border-b border-line/60 align-top last:border-0">
                     <td className="py-2 pe-3">
-                      <div className="font-mono text-xs text-ink-2" dir="ltr">{m.field}</div>
+                      <div className="text-xs font-medium text-ink-2">{questionLabel(dict, m.field)}</div>
                       <div dir="auto" className="line-clamp-2 text-xs text-muted">{m.message}</div>
                     </td>
                     <td className="py-2 text-center text-ink-2">{m.truth ? ui.yes : ui.no}</td>

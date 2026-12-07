@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import type { LearnUi } from "@/lib/learn";
 import { snippets } from "@/lib/snippets";
 import { MAX_INPUT_CHARS, MAX_QUESTIONS, QuestionSet, type System1Result } from "@/lib/schemas";
+import { useI18n } from "../../I18nProvider";
 import { LiveBanner, useLiveRun } from "../../live/useLiveRun";
 import type { PanelState } from "../../Panel";
 import { System1Panel } from "../../System1Panel";
@@ -163,9 +164,11 @@ export function Lesson5Demo({ ui, stats }: { ui: LearnUi; stats: CostStats }) {
   );
 }
 
-const input = "w-full rounded-btn border border-line bg-bg px-2.5 py-1.5 text-sm text-ink outline-none focus:border-accent";
+// No width here: each field sets its own, so a fixed width is never overridden by w-full.
+const input = "rounded-btn border border-line bg-bg px-2.5 py-1.5 text-sm text-ink outline-none focus:border-accent";
 
 function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; update: (p: Partial<Draft>) => void; remove?: () => void }) {
+  const { dict } = useI18n();
   return (
     <div className="space-y-2 rounded-tile border border-line bg-surface p-3">
       <div className="flex gap-2">
@@ -174,7 +177,7 @@ function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; upda
           onChange={(e) => update({ name: slug(e.target.value) })}
           aria-label={ui.qName}
           dir="ltr"
-          className={`${input} font-mono`}
+          className={`${input} min-w-0 flex-1 font-mono`}
         />
         <select
           value={d.type}
@@ -187,12 +190,15 @@ function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; upda
               levels: type === "score" && d.levels.length < 2 ? ["low", "medium", "high"] : d.levels,
             });
           }}
-          dir="ltr"
-          className={`${input} w-28 shrink-0 font-mono`}
+          title={dict.qtypes[d.type].tip}
+          className={`${input} w-40 shrink-0`}
         >
-          <option value="noul">noul</option>
-          <option value="choice">choice</option>
-          <option value="score">score</option>
+          {/* Friendly name for people, code name in brackets: it's what the snippets below use. */}
+          {(["noul", "choice", "score"] as const).map((k) => (
+            <option key={k} value={k} title={dict.qtypes[k].tip}>
+              {dict.qtypes[k].label} ({k})
+            </option>
+          ))}
         </select>
         {remove && (
           <button type="button" onClick={remove} aria-label={ui.remove} className="shrink-0 rounded-btn px-2 text-subtle hover:text-danger-text">
@@ -206,7 +212,7 @@ function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; upda
         placeholder={ui.qInstructions}
         aria-label={ui.qInstructions}
         dir="auto"
-        className={input}
+        className={`${input} w-full min-w-0`}
       />
 
       {d.type === "choice" && (
@@ -226,7 +232,7 @@ function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; upda
                 onChange={(e) => update({ options: d.options.map((x, j) => (j === i ? { ...x, desc: e.target.value.slice(0, 200) } : x)) })}
                 aria-label={`${ui.options} ${i + 1}`}
                 dir="auto"
-                className={input}
+                className={`${input} w-full min-w-0`}
               />
               {d.options.length > 2 && (
                 <button type="button" onClick={() => update({ options: d.options.filter((_, j) => j !== i) })} aria-label={ui.remove} className="px-1.5 text-subtle hover:text-danger-text">
@@ -254,7 +260,7 @@ function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; upda
                 onChange={(e) => update({ levels: d.levels.map((x, j) => (j === i ? e.target.value.slice(0, 60) : x)) })}
                 aria-label={`${ui.levels} ${i}`}
                 dir="auto"
-                className={input}
+                className={`${input} w-full min-w-0`}
               />
               {d.levels.length > 2 && (
                 <button type="button" onClick={() => update({ levels: d.levels.filter((_, j) => j !== i) })} aria-label={ui.remove} className="px-1.5 text-subtle hover:text-danger-text">

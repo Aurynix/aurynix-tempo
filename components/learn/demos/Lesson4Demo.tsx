@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { questionLabel } from "@/lib/i18n";
 import type { LearnUi } from "@/lib/learn";
+import { useI18n } from "../../I18nProvider";
 import type { Outcome, PipelineTicket } from "@/lib/learn-data";
 
 /**
@@ -124,11 +126,12 @@ function Step({ n, title, active, children }: { n: number; title: string; active
 
 /** A probability bar with the grey zone shaded. */
 function Score({ name, p, low }: { name: string; p: number; low: number }) {
+  const { dict } = useI18n();
   const unsure = p > low && p < 0.9;
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="truncate font-mono text-ink-2" dir="ltr">{name}</span>
+      <div className="flex items-start justify-between gap-2 text-xs">
+        <span className="text-ink-2">{questionLabel(dict, name)}</span>
         <span className={`font-mono font-semibold tabular-nums ${unsure ? "text-beta" : "text-ink"}`} dir="ltr">{p.toFixed(2)}</span>
       </div>
       <div className="relative h-1.5 rounded-full bg-line" dir="ltr">

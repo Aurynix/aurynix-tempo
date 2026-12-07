@@ -114,10 +114,47 @@ const en = {
     lowConfidence: "low confidence",
     yes: "yes",
     no: "no",
-    pYes: "P(yes)",
+    pYes: "Chance of yes",
   },
-  /** Display names for option keys and score levels (English shows the keys as they are). */
-  labels: {} as Record<string, string>,
+  /** Display names for option keys and score levels; keys not listed are shown as they are. */
+  labels: {
+    self_harm: "self-harm",
+    buy_now: "buy now",
+    just_browsing: "just browsing",
+    not_a_fit: "not a fit",
+    search_code: "search the code",
+    edit_file: "edit a file",
+    run_tests: "run the tests",
+    ask_user: "ask the user",
+  } as Record<string, string>,
+  /** Plain-language label for each question; visitors never see the code names (needs_refund…). */
+  questions: {
+    needs_refund: "Does the customer want their money back?",
+    is_injection: "Is someone trying to trick the AI?",
+    team: "Which team should handle it?",
+    urgency: "How urgent is it?",
+    is_toxic: "Is it insulting or hateful?",
+    is_spam: "Is it spam or a scam?",
+    category: "What kind of comment is it?",
+    severity: "How serious is the problem?",
+    is_decision_maker: "Can the writer approve the purchase?",
+    mentions_budget: "Do they mention a budget?",
+    intent: "How close are they to buying?",
+    fit: "How good a fit is this lead?",
+    task_done: "Is the task done and checked?",
+    needs_human: "Should the agent ask a person first?",
+    next_tool: "Which tool should it use next?",
+    risk: "How risky is the next step?",
+    promises_refund: "Does the reply promise a refund?",
+    wrong_language: "Is the reply in the wrong language?",
+    addresses_issue: "Does the reply deal with the problem?",
+  } as Record<string, string>,
+  /** Friendly names for the question types, with a one-line explanation shown as a tooltip. */
+  qtypes: {
+    noul: { label: "Yes / No", tip: "A yes-or-no question. Jev gives the chance that the answer is yes." },
+    choice: { label: "Pick one", tip: "Picks one option from a fixed list. Jev gives a chance for every option." },
+    score: { label: "Scale", tip: "A level on an ordered scale, like low to high. Jev gives a point on the scale and a chance for every level." },
+  },
   scenarios: {
     support: {
       title: "Support ticket",
@@ -278,6 +315,32 @@ const ar: Dict = {
     no: "لا",
     pYes: "احتمال نعم",
   },
+  questions: {
+    needs_refund: "هل يطلب العميل استرجاع المال؟",
+    is_injection: "هل يحاول أحد خداع الذكاء الاصطناعي؟",
+    team: "أي فريق يتولى الأمر؟",
+    urgency: "ما مدى الاستعجال؟",
+    is_toxic: "هل التعليق مسيء أو يحض على الكراهية؟",
+    is_spam: "هل هو رسالة مزعجة أو احتيال؟",
+    category: "ما نوع التعليق؟",
+    severity: "ما مدى خطورة المشكلة؟",
+    is_decision_maker: "هل يستطيع الكاتب اعتماد الشراء؟",
+    mentions_budget: "هل يذكر ميزانية؟",
+    intent: "ما مدى قربه من الشراء؟",
+    fit: "ما مدى ملاءمة هذا العميل المحتمل؟",
+    task_done: "هل اكتملت المهمة وتم التحقق منها؟",
+    needs_human: "هل يجب أن يسأل الوكيل شخصًا أولًا؟",
+    next_tool: "أي أداة يستخدم بعد ذلك؟",
+    risk: "ما مدى خطورة الخطوة التالية؟",
+    promises_refund: "هل يعد الرد باسترجاع المال؟",
+    wrong_language: "هل الرد بلغة خاطئة؟",
+    addresses_issue: "هل يعالج الرد المشكلة؟",
+  },
+  qtypes: {
+    noul: { label: "نعم / لا", tip: "سؤال جوابه نعم أو لا. يعطي Jev احتمال أن يكون الجواب «نعم»." },
+    choice: { label: "اختر واحدًا", tip: "يختار خيارًا واحدًا من قائمة ثابتة. يعطي Jev احتمالًا لكل خيار." },
+    score: { label: "مقياس", tip: "مستوى على مقياس مرتّب، من المنخفض إلى المرتفع مثلًا. يعطي Jev نقطة على المقياس واحتمالًا لكل مستوى." },
+  },
   labels: {
     billing: "الفوترة",
     technical: "الدعم الفني",
@@ -381,6 +444,9 @@ const ar: Dict = {
 
 const DICTS: Record<Locale, Dict> = { en, ar };
 export const getDict = (lang: Locale): Dict => DICTS[lang];
+
+/** Plain-language label for a question: the translation, else the question's own instructions (builder questions), else its name. */
+export const questionLabel = (dict: Dict, name: string, instructions?: string) => dict.questions[name] ?? (instructions?.trim() || name);
 
 /** Display label for an option key / score level in the current language. */
 export const label = (dict: Dict, key: string) => dict.labels[key] ?? key;

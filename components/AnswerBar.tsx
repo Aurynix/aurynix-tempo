@@ -2,8 +2,9 @@
 
 import type { Answer, Question } from "@/lib/schemas";
 import { band, choiceIsConfident } from "@/lib/policy";
-import { label as tLabel } from "@/lib/i18n";
+import { label as tLabel, questionLabel } from "@/lib/i18n";
 import { useI18n } from "./I18nProvider";
+import { QuestionType } from "./QuestionType";
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 
@@ -87,9 +88,9 @@ export function AnswerBar({
   return (
     <div className="space-y-2 rounded-btn border border-line bg-surface-2/60 p-3">
       <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <span className="font-mono text-xs text-subtle">{question.type}</span>{" "}
-          <span className="font-mono text-sm font-medium text-ink" dir="ltr">{name}</span>
+        <div className="flex min-w-0 items-center gap-2">
+          <QuestionType type={question.type} />
+          <span dir="auto" className="text-sm font-medium text-ink">{questionLabel(dict, name, question.instructions)}</span>
         </div>
         {header}
       </div>

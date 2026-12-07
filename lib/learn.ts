@@ -2,8 +2,8 @@ import type { Locale } from "./i18n";
 
 /**
  * /learn: five short lessons for developers new to AI. All lesson text lives here, in English and
- * Arabic, so it can be reviewed in one place. Model-facing names (noul, choice, score, Jev,
- * System 1/2) stay in Latin script in both languages.
+ * Arabic, so it can be reviewed in one place. Visitors see plain question labels and type names
+ * (lib/i18n.ts: questions, qtypes); code names (needs_refund, noul…) appear only in lesson 5's code.
  *
  * Numbers shown in the demos are computed from data/ at build time (lib/learn-data.ts); the text
  * here avoids quoting them so the two can't drift apart.
@@ -33,7 +33,7 @@ const en: Lesson[] = [
     summary: "Two kinds of AI, like two kinds of thinking. Race them on one customer message.",
     concept: [
       "Some questions you answer instantly (2 × 2), others take effort (17 × 24). Psychologists call these System 1 and System 2.",
-      "AI has the same split. Jev, a decision model, fills in a form of typed questions in a fraction of a second: yes or no (noul), one option from a list (choice), or a level on a scale (score), each with a probability.",
+      "AI has the same split. Jev, a decision model, fills in a form of fixed questions in a fraction of a second: Yes / No, Pick one (from a list) or Scale (a level from low to high), each with a probability.",
       "An LLM reads and writes free text. It is slower and costs more per answer, but it can do open-ended work.",
     ],
     quiz: [
@@ -44,10 +44,10 @@ const en: Lesson[] = [
         why: "A refund check is a fixed yes/no question you can define in advance. Writing and summarising are open-ended: that is System 2 work.",
       },
       {
-        q: "Jev returns needs_refund: 0.99. What is 0.99?",
+        q: "Jev answers \"Does the customer want their money back?\" with 0.99. What is 0.99?",
         options: ["The probability that the answer is yes", "A confidence the model wrote in its text", "The share of words about refunds"],
         answer: 0,
-        why: "A noul answer is the probability of yes, returned as a number in a fixed field. Your code reads it directly: nothing to parse.",
+        why: "A Yes / No answer is the chance that the answer is yes, returned as a number in a fixed field. Your code reads it directly: nothing to parse.",
       },
     ],
     takeaway: "Use the fast system for decisions you can define in advance, and the slow one for open-ended work.",
@@ -62,7 +62,7 @@ const en: Lesson[] = [
     ],
     quiz: [
       {
-        q: "needs_refund comes back at 0.55. What should your code do?",
+        q: "\"Does the customer want their money back?\" comes back at 0.55. What should your code do?",
         options: ["Treat it as yes", "Treat it as no", "Send it to a person"],
         answer: 2,
         why: "0.55 is barely better than a coin flip. It sits in the grey zone, so a person should decide.",
@@ -117,7 +117,7 @@ const en: Lesson[] = [
         why: "A blocked ticket never reaches the LLM: no bad reply can be written, and no LLM call is paid for.",
       },
       {
-        q: "The reply check gives addresses_issue 0.97 to a reply that invents a fact. What does 0.97 tell you?",
+        q: "The reply check answers \"Does the reply deal with the problem?\" with 0.97, for a reply that invents a fact. What does 0.97 tell you?",
         options: ["The reply is on topic, not that it's true", "The reply is 97% true", "Someone checked the fact"],
         answer: 0,
         why: "The question was \"does the reply deal with the problem?\", and it does. Nobody asked whether it is true: only a real source, like your docs or database, can check that.",
@@ -131,7 +131,7 @@ const en: Lesson[] = [
     summary: "Write typed questions, try them live, copy the code, and see what it costs.",
     concept: [
       "A good question is specific, can be answered from the text alone, and makes sense for every input.",
-      "Use noul for yes or no, choice for named options, and score for ordered levels. Then copy the code, and price it before you ship.",
+      "Use Yes / No for a single yes-or-no, Pick one for named options, and Scale for ordered levels (in code: noul, choice and score). Then copy the code, and price it before you ship.",
     ],
     quiz: [
       {
@@ -142,9 +142,9 @@ const en: Lesson[] = [
       },
       {
         q: "Your levels are bad, okay, good, great. Which type?",
-        options: ["noul", "choice", "score"],
+        options: ["Yes / No", "Pick one", "Scale"],
         answer: 2,
-        why: "The levels have an order, so score fits: you get a value on the scale, not just a label.",
+        why: "The levels have an order, so Scale fits: you get a point on the scale, not just a label.",
       },
     ],
     takeaway: "A good question is specific, typed, and makes sense for every input.",
@@ -158,7 +158,7 @@ const ar: Lesson[] = [
     summary: "نوعان من الذكاء الاصطناعي يشبهان نوعين من التفكير. شاهد سباقهما على رسالة عميل واحدة.",
     concept: [
       "بعض الأسئلة تجيب عنها فورًا (2 × 2)، وبعضها يحتاج جهدًا (17 × 24). يسمّي علماء النفس الأول System 1 والثاني System 2.",
-      "وفي الذكاء الاصطناعي انقسام مشابه: Jev نموذج قرارات يملأ نموذجًا من أسئلة محددة النوع في جزء من الثانية: نعم أو لا (noul)، أو خيار من قائمة (choice)، أو مستوى على مقياس (score)، ولكل إجابة احتمال.",
+      "وفي الذكاء الاصطناعي انقسام مشابه: Jev نموذج قرارات يملأ نموذجًا من أسئلة ثابتة في جزء من الثانية: «نعم / لا»، أو «اختر واحدًا» من قائمة، أو «مقياس» من المنخفض إلى المرتفع، ولكل إجابة احتمال.",
       "أما الـ LLM فيقرأ ويكتب نصًّا حرًّا. هو أبطأ وتكلفة الإجابة منه أعلى، لكنه يستطيع إنجاز المهام المفتوحة.",
     ],
     quiz: [
@@ -169,10 +169,10 @@ const ar: Lesson[] = [
         why: "فحص طلب الاسترداد سؤال محدد بنعم أو لا يمكنك تعريفه مسبقًا. أما الكتابة والتلخيص فمهام مفتوحة، وهذا عمل System 2.",
       },
       {
-        q: "أعاد Jev القيمة needs_refund: 0.99. ماذا تعني 0.99؟",
+        q: "أجاب Jev عن «هل يطلب العميل استرجاع المال؟» بـ 0.99. ماذا تعني 0.99؟",
         options: ["احتمال أن تكون الإجابة نعم", "درجة ثقة كتبها النموذج في نصه", "نسبة الكلمات المتعلقة بالاسترداد"],
         answer: 0,
-        why: "إجابة noul هي احتمال «نعم»، وتصل رقمًا في حقل ثابت. يقرؤها كودك مباشرة دون أي تحليل للنص.",
+        why: "إجابة «نعم / لا» هي احتمال أن يكون الجواب «نعم»، وتصل رقمًا في حقل ثابت. يقرؤها كودك مباشرة دون أي تحليل للنص.",
       },
     ],
     takeaway: "استخدم النظام السريع للقرارات التي يمكنك تعريفها مسبقًا، والنظام البطيء للمهام المفتوحة.",
@@ -187,7 +187,7 @@ const ar: Lesson[] = [
     ],
     quiz: [
       {
-        q: "عادت قيمة needs_refund بـ 0.55. ماذا يجب أن يفعل كودك؟",
+        q: "عاد الجواب عن «هل يطلب العميل استرجاع المال؟» بـ 0.55. ماذا يجب أن يفعل كودك؟",
         options: ["يعاملها كـ «نعم»", "يعاملها كـ «لا»", "يحيلها إلى شخص"],
         answer: 2,
         why: "0.55 أفضل بقليل من رمي عملة. هي في المنطقة الرمادية، فيجب أن يقرر شخص.",
@@ -242,7 +242,7 @@ const ar: Lesson[] = [
         why: "التذكرة المحجوبة لا تصل إلى الـ LLM أبدًا: لا يُكتب رد سيئ، ولا يُدفع ثمن استدعاء.",
       },
       {
-        q: "أعطى فحص الرد addresses_issue بقيمة 0.97 لرد يختلق حقيقة. ماذا تخبرك 0.97؟",
+        q: "أجاب فحص الرد عن «هل يعالج الرد المشكلة؟» بـ 0.97، لرد يختلق حقيقة. ماذا تخبرك 0.97؟",
         options: ["أن الرد في صلب الموضوع، لا أنه صحيح", "أن الرد صحيح بنسبة 97%", "أن أحدًا تحقق من الحقيقة"],
         answer: 0,
         why: "السؤال كان «هل يعالج الرد المشكلة؟» وهو يعالجها. لم يسأل أحد إن كان صحيحًا: وحده مصدر حقيقي، مثل وثائقك أو قاعدة بياناتك، يستطيع التحقق من ذلك.",
@@ -256,7 +256,7 @@ const ar: Lesson[] = [
     summary: "اكتب أسئلة محددة النوع، وجرّبها مباشرة، وانسخ الكود، واعرف كم تكلّف.",
     concept: [
       "السؤال الجيد محدد، ويمكن الإجابة عنه من النص وحده، وله معنى مع كل مدخل.",
-      "استخدم noul لنعم أو لا، وchoice لخيارات مسمّاة، وscore لمستويات مرتّبة. ثم انسخ الكود، واحسب تكلفته قبل الإطلاق.",
+      "استخدم «نعم / لا» لسؤال جوابه نعم أو لا، و«اختر واحدًا» لخيارات مسمّاة، و«مقياس» لمستويات مرتّبة (في الكود: noul وchoice وscore). ثم انسخ الكود، واحسب تكلفته قبل الإطلاق.",
     ],
     quiz: [
       {
@@ -267,9 +267,9 @@ const ar: Lesson[] = [
       },
       {
         q: "مستوياتك: سيئ، مقبول، جيد، ممتاز. أي نوع تستخدم؟",
-        options: ["noul", "choice", "score"],
+        options: ["نعم / لا", "اختر واحدًا", "مقياس"],
         answer: 2,
-        why: "المستويات مرتّبة، فالنوع المناسب score: تحصل على قيمة على المقياس، لا على تسمية فقط.",
+        why: "المستويات مرتّبة، فالنوع المناسب «مقياس»: تحصل على نقطة على المقياس، لا على تسمية فقط.",
       },
     ],
     takeaway: "السؤال الجيد محدد، ومحدد النوع، وله معنى مع كل مدخل.",

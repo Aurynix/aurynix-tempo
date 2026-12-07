@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SplitScreen } from "@/components/SplitScreen";
-import { getDict, localePath, type Locale } from "@/lib/i18n";
+import { QuestionType } from "@/components/QuestionType";
+import { getDict, localePath, questionLabel, type Locale } from "@/lib/i18n";
 import { SCENARIOS, SCENARIO_IDS, type ScenarioId } from "@/lib/questions";
 
 /** Body of /scenarios and /scenarios/[id] (and their /ar versions). */
@@ -42,8 +43,9 @@ export function ScenarioView({ id, lang }: { id: ScenarioId; lang: Locale }) {
       <div className="flex flex-wrap items-center gap-2 text-xs text-subtle">
         <span>{dict.scenariosPage.questions}</span>
         {Object.entries(scenario.questions).map(([name, q]) => (
-          <span key={name} dir="ltr" className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-muted">
-            {q.type} · {name}
+          <span key={name} className="flex items-center gap-1.5 rounded-md border border-line bg-surface px-2 py-0.5 text-muted">
+            <QuestionType type={q.type} />
+            {questionLabel(dict, name, q.instructions)}
           </span>
         ))}
       </div>
