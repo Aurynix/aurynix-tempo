@@ -1,5 +1,5 @@
 /**
- * Lesson 8 "poisoned input": record how both systems answer support questions on a few attack
+ * Lesson 3 "attacks": record how both systems answer support questions on a few attack
  * probes (and one innocent message that mentions instructions). The site shows these recordings;
  * nothing is called live. Rerun with:
  *

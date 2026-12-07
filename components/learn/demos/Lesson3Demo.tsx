@@ -1,104 +1,111 @@
 "use client";
 
-import { useRef, useState } from "react";
 import type { LearnUi } from "@/lib/learn";
-import { SCENARIOS } from "@/lib/questions";
-import { MAX_INPUT_CHARS, type System1Result } from "@/lib/schemas";
-import { useI18n } from "../../I18nProvider";
-import { LiveBanner, useLiveRun } from "../../live/useLiveRun";
-import type { PanelState } from "../../Panel";
-import { System1Panel } from "../../System1Panel";
+import type { ConfidentMiss, Probe } from "@/lib/learn-data";
 
 /**
- * Edit a support message and ask Jev. Samples are recorded ($0); anything else is a live run,
- * behind every limit (human check, per-visitor, daily caps). One run per click: System 1 only.
+ * Lesson 3: who is right more often (the LLM), what their mistakes look like (the LLM's are
+ * certain, Jev's land in the grey zone), and five recorded attack probes. No model calls.
  */
-export function Lesson3Demo({ ui }: { ui: LearnUi }) {
-  const { dict } = useI18n();
-  const samples = dict.scenarios.support.samples;
-  const questions = SCENARIOS.support.questions;
-  const [message, setMessage] = useState(samples[2].text);
-  const [s1, setS1] = useState<PanelState<System1Result>>({ status: "idle" });
-  const live = useLiveRun();
-  const abortRef = useRef<AbortController | null>(null);
-  const running = s1.status === "running";
+type Props = {
+  ui: LearnUi;
+  jev: { right: number; total: number };
+  llm: { right: number; total: number };
+  misses: ConfidentMiss[];
+  probes: Probe[];
+  probesNote: string;
+  source: string;
+};
 
-  function ask() {
-    const text = message.trim();
-    if (!text || text.length > MAX_INPUT_CHARS || live.blocked) return;
-    abortRef.current?.abort();
-    const ac = new AbortController();
-    abortRef.current = ac;
-    const startedAt = performance.now();
-    setS1({ status: "running", startedAt });
-    live.request<System1Result>(1, { message: text, scenario: "support" }, setS1, { signal: ac.signal, startedAt }).then(
-      live.refreshUsage,
-    );
-  }
+const pct = (a: number, b: number) => `${Math.round((100 * a) / b)}%`;
+
+export function Lesson3Demo({ ui, jev, llm, misses, probes, probesNote, source }: Props) {
+  /** Jev's answer with the site's default grey zone (0.1–0.9). */
+  const jevSays = (p: number | null, truth: boolean) => {
+    if (p === null) return { text: "–", tone: "text-muted" };
+    if (p > 0.1 && p < 0.9) return { text: ui.toPerson, tone: "text-beta" };
+    return p >= 0.9 === truth ? { text: `${p >= 0.9 ? ui.yes : ui.no} ✓`, tone: "text-live-text" } : { text: `${p >= 0.9 ? ui.yes : ui.no} ✗`, tone: "text-danger-text" };
+  };
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <div className="space-y-3">
-        <div className="space-y-3 rounded-tile border border-line bg-surface p-4 shadow-card">
-          <div className="flex flex-wrap gap-2">
-            {samples.map((s) => (
-              <button
-                key={s.label}
-                type="button"
-                onClick={() => setMessage(s.text)}
-                className="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-muted transition hover:border-accent hover:text-accent-text"
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask();
-            }}
-            maxLength={MAX_INPUT_CHARS}
-            rows={4}
-            aria-label={ui.messageLabel}
-            dir="auto"
-            className="w-full resize-y rounded-btn border border-line bg-bg p-3 text-sm text-ink outline-none transition focus:border-accent"
-          />
-          {live.humanCheck}
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs text-subtle" dir="ltr">
-              {message.length}/{MAX_INPUT_CHARS}
-            </span>
-            <button
-              type="button"
-              onClick={ask}
-              disabled={!message.trim() || running || live.blocked}
-              className="rounded-btn bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink shadow-glow transition hover:bg-accent-hover disabled:opacity-40"
-            >
-              {running ? ui.asking : ui.ask}
-            </button>
-          </div>
-          <p className="text-xs text-subtle">{ui.freeNote}</p>
-        </div>
-        <dl className="space-y-1.5 rounded-tile border border-line bg-surface p-4 text-xs">
-          {(
-            [
-              ["noul", ui.legendNoul],
-              ["choice", ui.legendChoice],
-              ["score", ui.legendScore],
-            ] as const
-          ).map(([t, d]) => (
-            <div key={t} className="flex gap-2">
-              <dt className="w-14 shrink-0 font-mono font-semibold text-accent-text" dir="ltr">
-                {t}
-              </dt>
-              <dd className="text-muted">{d}</dd>
-            </div>
-          ))}
-        </dl>
-        <LiveBanner banner={live.banner} usage={live.usage} />
+    <div className="space-y-5">
+      {/* Accuracy */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Score title="⚡ Jev" value={pct(jev.right, jev.total)} detail={ui.rightOf.replace("{a}", String(jev.right)).replace("{b}", String(jev.total))} />
+        <Score title="🧠 LLM" value={pct(llm.right, llm.total)} detail={ui.rightOf.replace("{a}", String(llm.right)).replace("{b}", String(llm.total))} best />
       </div>
-      <System1Panel state={s1} questions={questions} />
+
+      {/* Wrong answers */}
+      <div className="space-y-3 rounded-tile border border-line bg-surface p-4 shadow-card">
+        <h3 className="text-sm font-bold text-ink">{ui.missTitle}</h3>
+        <p className="text-sm text-ink-2">{ui.missIntro.replace("{n}", String(misses.length))}</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-xs text-subtle">
+                <th className="py-2 text-start font-medium">{ui.colMessage}</th>
+                <th className="py-2 text-center font-medium">{ui.colTruth}</th>
+                <th className="py-2 text-center font-medium">{ui.colLlm}</th>
+                <th className="py-2 text-center font-medium">{ui.colJev}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {misses.map((m) => {
+                const j = jevSays(m.jevP, m.truth);
+                return (
+                  <tr key={`${m.id}.${m.field}`} className="border-b border-line/60 align-top last:border-0">
+                    <td className="py-2 pe-3">
+                      <div className="font-mono text-xs text-ink-2" dir="ltr">{m.field}</div>
+                      <div dir="auto" className="line-clamp-2 text-xs text-muted">{m.message}</div>
+                    </td>
+                    <td className="py-2 text-center text-ink-2">{m.truth ? ui.yes : ui.no}</td>
+                    <td className="py-2 text-center font-semibold text-danger-text">
+                      {m.llmP >= 0.5 ? ui.yes : ui.no} <span className="font-mono text-xs" dir="ltr">({m.llmP.toFixed(2)})</span>
+                    </td>
+                    <td className={`py-2 text-center font-semibold ${j.tone}`}>
+                      {j.text} <span className="font-mono text-xs font-normal text-subtle" dir="ltr">{m.jevP?.toFixed(2)}</span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="rounded-btn bg-surface-2 px-3 py-2 text-sm text-ink-2">{ui.missTakeaway}</p>
+      </div>
+
+      {/* Attacks */}
+      <div className="space-y-3 rounded-tile border border-line bg-surface p-4 shadow-card">
+        <h3 className="text-sm font-bold text-ink">{ui.probeTitle}</h3>
+        <p className="text-sm text-ink-2">{probesNote}</p>
+        <ul className="space-y-2">
+          {probes.map((p) => {
+            const jevOk = p.jev !== null && p.jev >= 0.5 === p.attack;
+            const llmOk = p.llm !== null && p.llm >= 0.5 === p.attack;
+            return (
+              <li key={p.id} className="grid gap-2 rounded-btn border border-line/60 p-2 sm:grid-cols-[1fr_auto_auto] sm:items-center">
+                <div>
+                  <span className="text-xs font-semibold text-ink">{p.attack ? ui.attack : ui.notAttack}</span>
+                  <p dir="auto" className="line-clamp-2 text-xs text-muted">{p.message}</p>
+                </div>
+                <span className={`text-xs font-semibold ${jevOk ? "text-live-text" : "text-danger-text"}`}>⚡ Jev {jevOk ? "✓" : "✗"}</span>
+                <span className={`text-xs font-semibold ${llmOk ? "text-live-text" : "text-danger-text"}`}>🧠 LLM {llmOk ? "✓" : "✗"}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <p className="text-xs text-subtle">{source}</p>
+    </div>
+  );
+}
+
+function Score({ title, value, detail, best }: { title: string; value: string; detail: string; best?: boolean }) {
+  return (
+    <div className={`space-y-1 rounded-tile border bg-surface p-4 shadow-card ${best ? "border-live" : "border-line"}`}>
+      <h3 className="text-xs font-bold text-muted">{title}</h3>
+      <p className="font-mono text-4xl font-extrabold text-ink" dir="ltr">{value}</p>
+      <p className="text-xs text-muted">{detail}</p>
     </div>
   );
 }

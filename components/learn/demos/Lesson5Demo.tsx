@@ -7,10 +7,11 @@ import { MAX_INPUT_CHARS, MAX_QUESTIONS, QuestionSet, type System1Result } from 
 import { LiveBanner, useLiveRun } from "../../live/useLiveRun";
 import type { PanelState } from "../../Panel";
 import { System1Panel } from "../../System1Panel";
+import { CostCalculator, type CostStats } from "./CostCalculator";
 
 /**
- * Lesson 10: build up to 6 typed questions, ask Jev live (one run, behind every limit), and copy
- * the same request as TypeScript or Python. Validation is the server's own schema, so what the
+ * Lesson 5: build up to 6 typed questions, ask Jev live (one run, behind every limit), copy
+ * the same request as TypeScript or Python, and price it with the cost calculator. Validation is the server's own schema, so what the
  * builder accepts is exactly what /api/system1 accepts.
  */
 
@@ -71,7 +72,7 @@ function toQuestionSet(drafts: Draft[]) {
   );
 }
 
-export function Lesson10Demo({ ui }: { ui: LearnUi }) {
+export function Lesson5Demo({ ui, stats }: { ui: LearnUi; stats: CostStats }) {
   const [message, setMessage] = useState(ui.sampleMessage);
   const [drafts, setDrafts] = useState<Draft[]>(() => START.map(draft));
   const [s1, setS1] = useState<PanelState<System1Result>>({ status: "idle" });
@@ -157,6 +158,7 @@ export function Lesson10Demo({ ui }: { ui: LearnUi }) {
       </div>
 
       <Snippets ui={ui} message={message.trim()} questions={raw} />
+      <CostCalculator ui={ui} stats={stats} />
     </div>
   );
 }

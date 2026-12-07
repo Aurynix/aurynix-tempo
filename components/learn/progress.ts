@@ -7,7 +7,8 @@ import { useSyncExternalStore } from "react";
  * a blocked storage API must never break a lesson. The server (and a browser without storage)
  * sees an empty list.
  */
-const KEY = "tempo:learn:v1";
+// v2: the course went from 10 lessons to 5, so old progress no longer maps.
+const KEY = "tempo:learn:v2";
 const listeners = new Set<() => void>();
 const EMPTY: number[] = [];
 let cache: { raw: string | null; value: number[] } = { raw: null, value: EMPTY };

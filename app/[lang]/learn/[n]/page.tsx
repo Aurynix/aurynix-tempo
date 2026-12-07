@@ -5,18 +5,14 @@ import { notFound } from "next/navigation";
 import { Lesson1Demo } from "@/components/learn/demos/Lesson1Demo";
 import { Lesson2Demo } from "@/components/learn/demos/Lesson2Demo";
 import { Lesson3Demo } from "@/components/learn/demos/Lesson3Demo";
-import { Lesson7Demo } from "@/components/learn/demos/Lesson7Demo";
-import { Lesson8Demo } from "@/components/learn/demos/Lesson8Demo";
-import { Lesson9Demo } from "@/components/learn/demos/Lesson9Demo";
-import { Lesson10Demo } from "@/components/learn/demos/Lesson10Demo";
+import { Lesson4Demo } from "@/components/learn/demos/Lesson4Demo";
+import { Lesson5Demo } from "@/components/learn/demos/Lesson5Demo";
 import { LearnProgress } from "@/components/learn/LearnProgress";
 import { Quiz } from "@/components/learn/Quiz";
-import { recordedExact, recordedStats } from "@/lib/guard/recorded";
-import { pipelineData, trustData } from "@/lib/learn-data";
-import { getDict, isLocale, localePath, type Locale } from "@/lib/i18n";
+import { recordedStats } from "@/lib/guard/recorded";
+import { evalData, pipelineData, probeData } from "@/lib/learn-data";
+import { isLocale, localePath } from "@/lib/i18n";
 import { LEARN_UI, LESSON_COUNT, LESSON_NUMBERS, getLesson, type LearnUi } from "@/lib/learn";
-import { SCENARIOS } from "@/lib/questions";
-import type { System1Result } from "@/lib/schemas";
 
 // Combined with the [lang] layout's params: every language × lesson is prerendered.
 export function generateStaticParams() {
@@ -68,40 +64,30 @@ async function LessonBody({ params }: { params: PageProps<"/[lang]/learn/[n]">["
         <p className="max-w-2xl text-muted">{lesson.summary}</p>
       </header>
 
-      {!lesson.ready ? (
-        <p className="rounded-tile border border-dashed border-line bg-surface p-6 text-muted">{ui.comingSoonBody}</p>
-      ) : (
-        <>
-          <Section title={ui.concept}>
-            <ul className="max-w-3xl space-y-2 text-ink-2">
-              {lesson.concept!.map((line, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-          </Section>
+      <Section title={ui.concept}>
+        <ul className="max-w-3xl space-y-2 text-ink-2">
+          {lesson.concept.map((line, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-          <Section title={ui.demo}>
-            <Demo n={num} lang={lang} ui={ui} />
-          </Section>
+      <Section title={ui.demo}>
+        <Demo n={num} ui={ui} />
+      </Section>
 
-          <Section title={ui.tryIt}>
-            <p className="max-w-3xl rounded-tile border border-accent bg-accent-soft p-4 text-ink-2">{lesson.tryIt}</p>
-          </Section>
+      <Section title={ui.quiz}>
+        <div className="max-w-3xl">
+          <Quiz lesson={num} items={lesson.quiz} ui={ui} />
+        </div>
+      </Section>
 
-          <Section title={ui.quiz}>
-            <div className="max-w-3xl">
-              <Quiz lesson={num} items={lesson.quiz!} ui={ui} />
-            </div>
-          </Section>
-
-          <Section title={ui.takeaway}>
-            <p className="max-w-3xl text-lg font-semibold text-ink">{lesson.takeaway}</p>
-          </Section>
-        </>
-      )}
+      <Section title={ui.takeaway}>
+        <p className="max-w-3xl text-lg font-semibold text-ink">{lesson.takeaway}</p>
+      </Section>
 
       <nav className="flex items-center justify-between gap-4 border-t border-line pt-6 text-sm font-semibold" aria-label={ui.overview}>
         {num > 1 ? (
@@ -137,21 +123,28 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Demo({ n, lang, ui }: { n: number; lang: Locale; ui: LearnUi }) {
+/** Lessons 2–4 show recorded data only; lessons 1 and 5 make live calls behind every limit (samples are free). */
+function Demo({ n, ui }: { n: number; ui: LearnUi }) {
+  const fill = (t: string, v: Record<string, string | number>) => Object.entries(v).reduce((s, [k, x]) => s.replace(`{${k}}`, String(x)), t);
   if (n === 1) return <Lesson1Demo ui={ui} />;
-  if (n === 2) {
-    // A recorded run of the real model on the first support sample: no live call.
-    const message = getDict(lang).scenarios.support.samples[0].text;
-    const recorded = recordedExact(1, "support", message) as System1Result | null;
-    if (!recorded) return null;
-    return <Lesson2Demo ui={ui} message={message} questions={SCENARIOS.support.questions} recorded={recorded} />;
+  if (n === 2 || n === 3) {
+    const d = evalData();
+    if (n === 2) {
+      const source = fill(ui.evalSource, { yn: d.yesNoTotal, items: d.items, sc: d.scenarios });
+      return <Lesson2Demo ui={ui} calibration={d.calibration} grey={d.grey} source={source} />;
+    }
+    const { date, probes } = probeData();
+    const attacks = probes.filter((p) => p.attack);
+    const probesNote = fill(ui.probesNote, {
+      date,
+      n: attacks.length,
+      jev: attacks.filter((p) => (p.jev ?? 0) >= 0.5).length,
+      llm: attacks.filter((p) => (p.llm ?? 0) >= 0.5).length,
+    });
+    const source = fill(ui.evalSource3, { all: d.jev.total, yn: d.yesNoTotal, items: d.items, sc: d.scenarios });
+    return <Lesson3Demo ui={ui} jev={d.jev} llm={d.llm} misses={d.llmMisses} probes={probes} probesNote={probesNote} source={source} />;
   }
-  if (n === 3) return <Lesson3Demo ui={ui} />;
-  // Lessons 7 and 8: recorded pipeline runs and probes, no live call.
-  if (n === 7) return <Lesson7Demo ui={ui} {...pipelineData()} />;
-  if (n === 8) return <Lesson8Demo ui={ui} data={trustData()} />;
-  // Costs and latencies from the recorded runs: no live call.
-  if (n === 9) return <Lesson9Demo ui={ui} stats={recordedStats()} />;
-  if (n === 10) return <Lesson10Demo ui={ui} />;
+  if (n === 4) return <Lesson4Demo ui={ui} {...pipelineData()} />;
+  if (n === 5) return <Lesson5Demo ui={ui} stats={recordedStats()} />;
   return null;
 }

@@ -8,7 +8,7 @@ import { useProgress } from "./progress";
 /** Overview cards with each lesson's state, plus a start/continue button. */
 export function LessonList({ lang, ui, lessons }: { lang: Locale; ui: LearnUi; lessons: Lesson[] }) {
   const { done, isDone, reset } = useProgress();
-  const next = lessons.find((l) => l.ready && !isDone(l.n)) ?? lessons[0];
+  const next = lessons.find((l) => !isDone(l.n)) ?? lessons[0];
 
   return (
     <div className="space-y-6">
@@ -33,7 +33,7 @@ export function LessonList({ lang, ui, lessons }: { lang: Locale; ui: LearnUi; l
               <Link
                 href={localePath(lang, `/learn/${l.n}`)}
                 className={`flex h-full gap-4 rounded-tile border p-4 transition ${
-                  l.ready ? "border-line bg-surface hover:border-accent" : "border-dashed border-line bg-surface/50"
+                  "border-line bg-surface hover:border-accent"
                 }`}
               >
                 <span
@@ -48,7 +48,6 @@ export function LessonList({ lang, ui, lessons }: { lang: Locale; ui: LearnUi; l
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold text-ink">{l.title}</span>
                     {finished && <span className="rounded bg-live-soft px-1.5 text-[11px] font-semibold text-live-text">{ui.done}</span>}
-                    {!l.ready && <span className="rounded bg-soon-soft px-1.5 text-[11px] font-semibold text-soon">{ui.comingSoon}</span>}
                   </span>
                   <span className="block text-xs text-muted">{l.summary}</span>
                 </span>

@@ -27,7 +27,7 @@ export function recordedExample(system: 1 | 2, scenario: ScenarioId, message: st
   return key ? { ...entries[key], recordedFor: key.slice(prefix.length) } : null;
 }
 
-/** Median gateway-reported cost and latency per system over all recordings (lesson 9). */
+/** Median gateway-reported cost and latency per system over all recordings (lesson 5). */
 export function recordedStats() {
   const median = (xs: number[]) => {
     const s = [...xs].sort((a, b) => a - b);

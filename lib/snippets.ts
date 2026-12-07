@@ -1,5 +1,5 @@
 /**
- * Copyable code for lesson 10: the same request this site's gateway adapter sends
+ * Copyable code for lesson 5: the same request this site's gateway adapter sends
  * (lib/decision/vercel-gateway.ts), as TypeScript and Python. Pure functions so they can be tested.
  */
 
