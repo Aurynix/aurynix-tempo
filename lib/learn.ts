@@ -387,6 +387,7 @@ export const LEARN_UI = {
     calcDay: "per day",
     calcMonth: "per 30 days",
     calcWait: "wait per decision",
+    calcSeconds: "s",
     calcSource: "Median of {n} recorded runs on this site per system (gateway-reported cost). Prices change; measure your own.",
   },
   ar: {
@@ -488,6 +489,7 @@ export const LEARN_UI = {
     calcDay: "يوميًا",
     calcMonth: "لكل 30 يومًا",
     calcWait: "الانتظار لكل قرار",
+    calcSeconds: "ث",
     calcSource: "الوسيط لـ {n} تشغيلًا مسجَّلًا على هذا الموقع لكل نظام (التكلفة كما يبلّغ عنها الـ Gateway). الأسعار تتغير، فقِس بنفسك.",
   },
 } satisfies Record<Locale, Record<string, string>>;

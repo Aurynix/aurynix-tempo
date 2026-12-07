@@ -16,12 +16,8 @@ export function CostCalculator({ ui, stats }: { ui: LearnUi; stats: CostStats })
   const [x, setX] = useState(4); // 10,000 a day
   const perDay = niceVolume(x);
   const num = new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : "en");
-  const usd = (v: number) =>
-    new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : "en", {
-      style: "currency",
-      currency: "USD",
-      maximumSignificantDigits: 3,
-    }).format(v);
+  // Always "$1.23": the Arabic locale writes "US$", which reads badly inside right-to-left text.
+  const usd = (v: number) => new Intl.NumberFormat("en", { style: "currency", currency: "USD", maximumSignificantDigits: 3 }).format(v);
 
   const setups = [
     { label: ui.calcJev, cost: stats.s1.costUsd, ms: stats.s1.latencyMs, accent: "text-accent-text" },
@@ -47,6 +43,8 @@ export function CostCalculator({ ui, stats }: { ui: LearnUi; stats: CostStats })
           value={x}
           onChange={(e) => setX(Number(e.target.value))}
           className="w-full accent-[var(--accent)]"
+          // Low volumes on the left in both languages, matching the 100 … 1,000,000 labels below.
+          dir="ltr"
           aria-valuetext={num.format(perDay)}
         />
         <span className="flex justify-between font-mono text-[11px] text-subtle" dir="ltr">
@@ -69,10 +67,13 @@ export function CostCalculator({ ui, stats }: { ui: LearnUi; stats: CostStats })
             {setups.map((s) => (
               <tr key={s.label} className="border-b border-line/60 last:border-0">
                 <td className={`py-2 font-sans font-semibold ${s.accent}`}>{s.label}</td>
-                <td className="py-2 text-end text-muted" dir="ltr">{usd(s.cost)}</td>
-                <td className="py-2 text-end text-ink-2" dir="ltr">{usd(s.cost * perDay)}</td>
-                <td className="py-2 text-end font-bold text-ink" dir="ltr">{usd(s.cost * perDay * 30)}</td>
-                <td className="py-2 text-end text-muted" dir="ltr">{(s.ms / 1000).toFixed(2)} s</td>
+                {/* Cells follow the page direction so they line up with the headers; only the numbers are LTR. */}
+                <td className="py-2 text-end text-muted"><span dir="ltr">{usd(s.cost)}</span></td>
+                <td className="py-2 text-end text-ink-2"><span dir="ltr">{usd(s.cost * perDay)}</span></td>
+                <td className="py-2 text-end font-bold text-ink"><span dir="ltr">{usd(s.cost * perDay * 30)}</span></td>
+                <td className="py-2 text-end text-muted">
+                  <span dir="ltr">{(s.ms / 1000).toFixed(2)}</span> <span className="font-sans">{ui.calcSeconds}</span>
+                </td>
               </tr>
             ))}
           </tbody>
