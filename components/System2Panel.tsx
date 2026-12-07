@@ -42,9 +42,16 @@ export function System2Panel({ state, questions }: { state: PanelState<System2Re
       {r && (
         <>
           <RecordedFor message={r.recordedFor} />
-          <pre dir="auto" className="max-h-40 overflow-auto whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-btn border border-line bg-bg p-3 font-mono text-xs text-ink-2">
-            {r.raw || dict.panel.empty}
-          </pre>
+          {/* The model's verbatim text (with code names) is one click away; it opens by itself when nothing could be parsed. */}
+          <details key={r.raw} open={!r.answers} className="group rounded-btn border border-line bg-bg">
+            <summary className="cursor-pointer select-none list-none px-3 py-2 text-xs font-medium text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+              <span className="me-1 inline-block transition rtl:rotate-180 group-open:rotate-90 rtl:group-open:rotate-90" aria-hidden>▸</span>
+              {dict.panel.rawToggle}
+            </summary>
+            <pre dir="auto" className="max-h-40 overflow-auto whitespace-pre-wrap break-words border-t border-line p-3 font-mono text-xs text-ink-2 [overflow-wrap:anywhere]">
+              {r.raw || dict.panel.empty}
+            </pre>
+          </details>
           {r.answers &&
             Object.entries(questions).map(([name, q]) =>
               r.answers![name] ? (
