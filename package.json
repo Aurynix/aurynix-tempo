@@ -10,7 +10,8 @@
     "eval": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/run-eval.ts",
     "pipeline": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/run-pipeline.ts",
     "record": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/record-presets.ts",
-    "probes": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/record-probes.ts"
+    "probes": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/record-probes.ts",
+    "rerecord": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/rerecord-one.ts"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",

@@ -10,11 +10,11 @@
     {
      "provider": "vercel-gateway",
      "ok": true,
-     "latencyMs": 885
+     "latencyMs": 289
     }
    ],
    "simulated": false,
-   "latencyMs": 886,
+   "latencyMs": 289,
    "answers": {
     "needs_refund": {
      "type": "noul",
@@ -37,12 +37,12 @@
     },
     "urgency": {
      "type": "score",
-     "score": 1.95,
+     "score": 1.97,
      "probabilities": [
       0,
       0.21,
-      0.62,
-      0.17,
+      0.61,
+      0.18,
       0
      ]
     }
