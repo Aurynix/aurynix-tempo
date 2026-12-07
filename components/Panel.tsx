@@ -7,6 +7,8 @@ import { LatencyBadge } from "./LatencyBadge";
 export type PanelState<T> =
   | { status: "idle" }
   | { status: "running"; startedAt: number }
+  /** Waiting for the human check; the run restarts by itself when it passes. */
+  | { status: "verifying" }
   | { status: "done"; result: T }
   | { status: "error"; error: string };
 
@@ -79,6 +81,12 @@ export function Panel<T extends { latencyMs: number }>({
               <div key={i} className="h-14 animate-pulse rounded-btn bg-surface-2" />
             ))}
           </div>
+        )}
+        {state.status === "verifying" && (
+          <p role="status" className="flex items-center gap-2 rounded-btn bg-surface-2 p-3 text-sm text-muted">
+            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent" aria-hidden />
+            {dict.panel.verifying}
+          </p>
         )}
         {state.status === "error" && (
           <p role="alert" className="rounded-btn bg-danger-soft p-3 text-sm text-danger-text">{state.error}</p>

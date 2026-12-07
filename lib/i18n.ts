@@ -57,7 +57,6 @@ const en = {
     racing: "Racing…",
     verifyHint: "A quick human check keeps the models affordable for everyone.",
     verifyFailed: "The human check failed. Reload the page to try again.",
-    verifyAgain: "Please complete the human check above, then race again.",
     rateLimited: "You've reached the hourly race limit. Please try again later.",
     limitHour: "You've used your {n} live runs for this hour. Try again in {m} min. Meanwhile, here is a recorded example.",
     limitDay: "You've used your {n} live runs for today. Try again in {m} min. Meanwhile, here is a recorded example.",
@@ -68,6 +67,7 @@ const en = {
   },
   panel: {
     waiting: "Waiting for input…",
+    verifying: "Verifying you're human… this run starts by itself once the check passes.",
     s1Title: "⚡ System 1 · Jev",
     s1Subtitle: "Typed decisions + calibrated probabilities",
     s2Title: "🧠 System 2 · LLM",
@@ -220,7 +220,6 @@ const ar: Dict = {
     racing: "جارٍ السباق…",
     verifyHint: "تحقق سريع من أنك إنسان، حتى تبقى تكلفة النماذج معقولة للجميع.",
     verifyFailed: "فشل التحقق. أعد تحميل الصفحة وحاول مرة أخرى.",
-    verifyAgain: "أكمل التحقق في الأعلى، ثم أطلق السباق مجددًا.",
     rateLimited: "وصلت إلى الحد الأقصى للسباقات في الساعة. حاول مرة أخرى لاحقًا.",
     limitHour: "استخدمت تشغيلاتك المباشرة الـ {n} لهذه الساعة. حاول بعد {m} دقيقة. وإلى ذلك الحين، هذا مثال مسجَّل.",
     limitDay: "استخدمت تشغيلاتك المباشرة الـ {n} لهذا اليوم. حاول بعد {m} دقيقة. وإلى ذلك الحين، هذا مثال مسجَّل.",
@@ -231,6 +230,7 @@ const ar: Dict = {
   },
   panel: {
     waiting: "بانتظار المدخلات…",
+    verifying: "جارٍ التحقق من أنك إنسان… يبدأ التشغيل تلقائيًا بعد نجاح التحقق.",
     s1Title: "⚡ System 1 · Jev",
     s1Subtitle: "قرارات محددة النوع واحتمالات معايَرة",
     s2Title: "🧠 System 2 · LLM",

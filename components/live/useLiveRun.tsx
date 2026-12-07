@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ApiError, Attempt, DemoReason } from "@/lib/schemas";
 import type { ScenarioId } from "@/lib/questions";
 import type { QuestionSet } from "@/lib/schemas";
@@ -65,6 +65,23 @@ export function useLiveRun() {
   // The server decides when the human check is needed (live runs only; recorded presets never ask).
   const [needCheck, setNeedCheck] = useState(false);
   const [widgetKey, setWidgetKey] = useState(0);
+  // Runs the server turned away for the human check. They restart together once it passes,
+  // sharing one start time so the race stays fair.
+  type Pending = { retry: (startedAt: number) => Promise<void>; fail: () => void };
+  const pending = useRef<Pending[]>([]);
+
+  const onVerified = useCallback(() => {
+    setNeedCheck(false);
+    const queued = pending.current;
+    pending.current = [];
+    const startedAt = performance.now();
+    queued.forEach((p) => p.retry(startedAt));
+  }, []);
+  const onFailed = useCallback(() => {
+    const queued = pending.current;
+    pending.current = [];
+    queued.forEach((p) => p.fail());
+  }, []);
 
   const refreshUsage = useCallback(() => {
     fetchUsage().then((u) => {
@@ -102,12 +119,26 @@ export function useLiveRun() {
             return set({ status: "error", error: dict.split.rateLimited });
           }
           if (e.code === "turnstile") {
-            set({ status: "error", error: dict.split.verifyAgain });
+            // Not an error from the visitor's point of view: wait for the check, then run on our own.
+            // The returned promise settles only after the retried run, so callers' follow-ups still run last.
+            set({ status: "verifying" });
+            if (pending.current.length === 0) setWidgetKey((k) => k + 1);
             setNeedCheck(true);
-            setWidgetKey((k) => k + 1);
-          } else {
-            set({ status: "error", error: String(e.message ?? e) });
+            return new Promise<void>((resolve) => {
+              pending.current.push({
+                retry: (startedAt) => {
+                  if (opts.signal.aborted) return Promise.resolve(resolve());
+                  set({ status: "running", startedAt });
+                  return request(system, body, set, { ...opts, startedAt }).then(resolve);
+                },
+                fail: () => {
+                  set({ status: "error", error: dict.split.verifyFailed });
+                  resolve();
+                },
+              });
+            });
           }
+          set({ status: "error", error: String(e.message ?? e) });
           opts.onAttempts?.(e.attempts);
         });
     },
@@ -122,7 +153,7 @@ export function useLiveRun() {
     /** Render where the human check should appear; it shows itself only when the server asks for it. */
     humanCheck: needCheck && SITE_KEY && banner?.kind !== "demo" ? (
       <div className="flex flex-wrap items-center gap-3">
-        <Turnstile key={widgetKey} siteKey={SITE_KEY} onVerified={() => setNeedCheck(false)} />
+        <Turnstile key={widgetKey} siteKey={SITE_KEY} onVerified={onVerified} onFailed={onFailed} />
         <span className="text-xs text-subtle">{dict.split.verifyHint}</span>
       </div>
     ) : null,

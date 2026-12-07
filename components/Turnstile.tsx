@@ -31,19 +31,25 @@ function loadScript(): Promise<TurnstileApi> {
 }
 
 /** Cloudflare's human check. On success, trades the token for a one-hour cookie via /api/verify. */
-export function Turnstile({ siteKey, onVerified }: { siteKey: string; onVerified: () => void }) {
+export function Turnstile({ siteKey, onVerified, onFailed }: { siteKey: string; onVerified: () => void; onFailed?: () => void }) {
   const { lang, dict } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setErrorText] = useState<string | null>(null);
   const done = useRef(onVerified);
+  const failed = useRef(onFailed);
   useEffect(() => {
     done.current = onVerified;
-  }, [onVerified]);
+    failed.current = onFailed;
+  }, [onVerified, onFailed]);
 
   useEffect(() => {
     let id: string | null = null;
     let api: TurnstileApi | null = null;
     let cancelled = false;
+    const setError = (text: string | null) => {
+      setErrorText(text);
+      if (text) failed.current?.();
+    };
     loadScript()
       .then((t) => {
         if (cancelled || !ref.current) return;
