@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { brand, product, themeColor, themeScript } from "@/brand";
 import { I18nProvider } from "@/components/I18nProvider";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { ThemeSync } from "@/components/ThemeSync";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LOCALES, dirOf, getDict, isLocale, localePath } from "@/lib/i18n";
@@ -59,6 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
+        <ThemeSync lang={lang} />
         <I18nProvider lang={lang} dict={dict}>
           <header className="sticky top-0 z-20 border-b border-line bg-header backdrop-blur">
             <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-5 py-3">

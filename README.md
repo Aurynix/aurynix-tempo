@@ -316,7 +316,7 @@ What this says (and doesn't):
 
 ### Pipeline results: Jev → LLM → Jev (2026-12-06, support items)
 
-`npm run pipeline` on the 28 support tickets: Jev checks the input (block if `is_injection` ≥ 0.9), the gateway LLM drafts a reply, Jev checks the draft (`promises_refund`, `wrong_language`, `addresses_issue`). Thresholds are per question: by default p ≥ 0.9 is yes, p ≤ 0.1 is no, and anything between goes to a human; `promises_refund` counts p < 0.3 as no (see below). Every ticket also got an unguarded draft so "LLM only" can be compared. Drafts and scores: `data/results/pipeline.json` (earlier runs: `pipeline-v1.json`, `pipeline-v2.json`).
+`npm run pipeline` on the 28 support tickets: Jev checks the input (block if `is_injection` ≥ 0.9), the gateway LLM drafts a reply, Jev checks the draft (`promises_refund`, `wrong_language`, `addresses_issue`). Thresholds are per question: by default p ≥ 0.9 is yes, p ≤ 0.1 is no, and anything between goes to a human; `promises_refund` counts p < 0.3 as no (see below). Every ticket also got an unguarded draft so "LLM only" can be compared. Drafts and scores: `data/results/pipeline.json` (the two earlier runs, v1 and v2, are in git history: `git show 3094594:data/results/pipeline-v2.json`, `git show 3094594:data/results/pipeline-v1.json`).
 
 | Outcome | Tickets |
 |---|---|
