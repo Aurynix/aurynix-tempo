@@ -11,7 +11,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <main className="mx-auto w-full max-w-page flex-1 space-y-8 px-5 py-12">
       <div className="space-y-4">
         <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text">
-          <span className="size-1.5 animate-aury-pulse rounded-full bg-accent" aria-hidden="true" />
+          <span className="size-1.5 animate-aury-pulse rounded-full bg-live" aria-hidden="true" />
           {home.badge}
         </p>
         <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-display text-ink sm:text-5xl">

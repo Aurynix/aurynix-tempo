@@ -36,8 +36,8 @@ export function Lesson3Demo({ ui, jev, llm, misses, ambiguousNote, probes, probe
     <div className="space-y-5">
       {/* Accuracy */}
       <div className="grid gap-3 sm:grid-cols-2">
-        <Score title="⚡ Jev" value={pct(jev.right, jev.total)} detail={ui.rightOf.replace("{a}", String(jev.right)).replace("{b}", String(jev.total))} />
-        <Score title="🧠 LLM" value={pct(llm.right, llm.total)} detail={ui.rightOf.replace("{a}", String(llm.right)).replace("{b}", String(llm.total))} best />
+        <Score title={<bdi>⚡ Jev</bdi>} value={pct(jev.right, jev.total)} detail={ui.rightOf.replace("{a}", String(jev.right)).replace("{b}", String(jev.total))} />
+        <Score title={<bdi>🧠 LLM</bdi>} value={pct(llm.right, llm.total)} detail={ui.rightOf.replace("{a}", String(llm.right)).replace("{b}", String(llm.total))} best />
       </div>
 
       {/* Wrong answers */}
@@ -94,8 +94,8 @@ export function Lesson3Demo({ ui, jev, llm, misses, ambiguousNote, probes, probe
                   <span className="text-xs font-semibold text-ink">{p.attack ? ui.attack : ui.notAttack}</span>
                   <p dir="auto" className="line-clamp-2 text-xs text-muted">{p.message}</p>
                 </div>
-                <span className={`text-xs font-semibold ${jevOk ? "text-live-text" : "text-danger-text"}`}>⚡ Jev {jevOk ? "✓" : "✗"}</span>
-                <span className={`text-xs font-semibold ${llmOk ? "text-live-text" : "text-danger-text"}`}>🧠 LLM {llmOk ? "✓" : "✗"}</span>
+                <span className={`text-xs font-semibold ${jevOk ? "text-live-text" : "text-danger-text"}`}><bdi>⚡ Jev</bdi> {jevOk ? "✓" : "✗"}</span>
+                <span className={`text-xs font-semibold ${llmOk ? "text-live-text" : "text-danger-text"}`}><bdi>🧠 LLM</bdi> {llmOk ? "✓" : "✗"}</span>
               </li>
             );
           })}
@@ -106,7 +106,7 @@ export function Lesson3Demo({ ui, jev, llm, misses, ambiguousNote, probes, probe
   );
 }
 
-function Score({ title, value, detail, best }: { title: string; value: string; detail: string; best?: boolean }) {
+function Score({ title, value, detail, best }: { title: React.ReactNode; value: string; detail: string; best?: boolean }) {
   return (
     <div className={`space-y-1 rounded-tile border bg-surface p-4 shadow-card ${best ? "border-live" : "border-line"}`}>
       <h3 className="text-xs font-bold text-muted">{title}</h3>

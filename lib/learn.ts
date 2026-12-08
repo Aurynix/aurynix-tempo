@@ -1,3 +1,4 @@
+import { isolateDict } from "./bidi";
 import type { Locale } from "./i18n";
 
 /**
@@ -151,7 +152,8 @@ const en: Lesson[] = [
   },
 ];
 
-const ar: Lesson[] = [
+/** English terms inside the Arabic text are bidi-isolated (lib/bidi.ts). */
+const ar: Lesson[] = isolateDict([
   {
     n: 1,
     title: "الذكاء الاصطناعي السريع والبطيء",
@@ -224,7 +226,7 @@ const ar: Lesson[] = [
         why: "أخطاؤه تحمل الثقة نفسها التي تحملها إجاباته الصحيحة. وحدها الاختبارات المصنّفة أو مراجعة شخص تكشفها.",
       },
     ],
-    takeaway: "الـ LLM محق أكثر، وJev يخبرك حين لا يكون متأكدًا. ابنِ على الاثنين.",
+    takeaway: "الـ LLM محق أكثر، و Jev يخبرك حين لا يكون متأكدًا. ابنِ على الاثنين.",
   },
   {
     n: 4,
@@ -256,7 +258,7 @@ const ar: Lesson[] = [
     summary: "اكتب أسئلة محددة النوع، وجرّبها مباشرة، وانسخ الكود، واعرف كم تكلّف.",
     concept: [
       "السؤال الجيد محدد، ويمكن الإجابة عنه من النص وحده، وله معنى مع كل مدخل.",
-      "استخدم «نعم / لا» لسؤال جوابه نعم أو لا، و«اختر واحدًا» لخيارات مسمّاة، و«مقياس» لمستويات مرتّبة (في الكود: noul وchoice وscore). ثم انسخ الكود، واحسب تكلفته قبل الإطلاق.",
+      "استخدم «نعم / لا» لسؤال جوابه نعم أو لا، و«اختر واحدًا» لخيارات مسمّاة، و«مقياس» لمستويات مرتّبة (في الكود: noul و choice و score). ثم انسخ الكود، واحسب تكلفته قبل الإطلاق.",
     ],
     quiz: [
       {
@@ -274,7 +276,7 @@ const ar: Lesson[] = [
     ],
     takeaway: "السؤال الجيد محدد، ومحدد النوع، وله معنى مع كل مدخل.",
   },
-];
+]);
 
 const LESSONS: Record<Locale, Lesson[]> = { en, ar };
 
@@ -392,7 +394,8 @@ export const LEARN_UI = {
     calcSeconds: "s",
     calcSource: "Median of {n} recorded runs on this site per system (gateway-reported cost). Prices change; measure your own.",
   },
-  ar: {
+  // sampleMessage is sent to the models, so it is left exactly as written.
+  ar: isolateDict({
     nav: "تعلّم",
     title: "تعلّم: الذكاء الاصطناعي السريع والبطيء في 5 دروس",
     intro: "خمسة دروس قصيرة للمطوّرين الجدد على الذكاء الاصطناعي. في كل درس فكرة، وعرض، واختبار من سؤالين. يبقى تقدّمك محفوظًا في هذا المتصفح.",
@@ -495,7 +498,7 @@ export const LEARN_UI = {
     calcWait: "الانتظار لكل قرار",
     calcSeconds: "ث",
     calcSource: "الوسيط لـ {n} تشغيلًا مسجَّلًا على هذا الموقع لكل نظام (التكلفة كما يبلّغ عنها الـ Gateway). الأسعار تتغير، فقِس بنفسك.",
-  },
+  }, new Set(["sampleMessage"])),
 } satisfies Record<Locale, Record<string, string>>;
 
 export type LearnUi = (typeof LEARN_UI)["en"];

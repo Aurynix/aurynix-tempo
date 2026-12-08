@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { LearnUi } from "@/lib/learn";
+import { isolateLatin } from "@/lib/bidi";
 import { snippets } from "@/lib/snippets";
 import { MAX_INPUT_CHARS, MAX_QUESTIONS, QuestionSet, type System1Result } from "@/lib/schemas";
 import { useI18n } from "../../I18nProvider";
@@ -196,7 +197,7 @@ function QuestionEditor({ d, ui, update, remove }: { d: Draft; ui: LearnUi; upda
           {/* Friendly name for people, code name in brackets: it's what the snippets below use. */}
           {(["noul", "choice", "score"] as const).map((k) => (
             <option key={k} value={k} title={dict.qtypes[k].tip}>
-              {dict.qtypes[k].label} ({k})
+              {dict.qtypes[k].label} ({isolateLatin(k)})
             </option>
           ))}
         </select>
@@ -310,7 +311,7 @@ function Code({ title, code, ui }: { title: string; code: string; ui: LearnUi })
   return (
     <div className="overflow-hidden rounded-tile border border-line bg-bg">
       <div className="flex items-center justify-between border-b border-line px-3 py-2">
-        <span className="font-mono text-xs font-semibold text-muted">{title}</span>
+        <bdi className="font-mono text-xs font-semibold text-muted">{title}</bdi>
         <button type="button" onClick={copy} className="rounded-btn px-2 py-0.5 text-xs text-accent-text hover:bg-accent-soft">
           {copied ? ui.copied : ui.copy}
         </button>

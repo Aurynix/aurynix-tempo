@@ -8,6 +8,7 @@ import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ThemeSync } from "@/components/ThemeSync";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { isolateLatin } from "@/lib/bidi";
 import { LOCALES, dirOf, getDict, isLocale, localePath } from "@/lib/i18n";
 import { LEARN_UI } from "@/lib/learn";
 import "../globals.css";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const dict = getDict(lang);
   return {
     metadataBase: new URL(product.url),
-    title: { default: dict.meta.title, template: `%s · ${product.name}` },
+    title: { default: dict.meta.title, template: `%s · ${lang === "ar" ? isolateLatin(product.name) : product.name}` },
     description: dict.meta.description,
     applicationName: product.name,
     alternates: { languages: { en: "/", ar: "/ar" } },

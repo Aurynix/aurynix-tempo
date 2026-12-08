@@ -3,6 +3,8 @@ import type { ScenarioId } from "./questions";
 // English lives at "/", Arabic at "/ar". Model-facing text (questions, option keys,
 // the LLM prompt) stays English; only what visitors read is translated.
 
+import { isolateDict } from "./bidi";
+
 export const LOCALES = ["en", "ar"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
@@ -223,7 +225,9 @@ const en = {
 
 export type Dict = typeof en;
 
-const ar: Dict = {
+// English terms inside Arabic text are bidi-isolated (lib/bidi.ts). Sample messages (`text`) are sent to the
+// models and key the recorded runs, so they stay byte-for-byte as written.
+const ar: Dict = isolateDict<Dict>({
   meta: {
     title: "Aurynix Tempo: التفكير السريع مقابل التفكير البطيء",
     description:
@@ -442,7 +446,7 @@ const ar: Dict = {
       ],
     },
   },
-};
+}, new Set(["text"]));
 
 const DICTS: Record<Locale, Dict> = { en, ar };
 export const getDict = (lang: Locale): Dict => DICTS[lang];
