@@ -294,14 +294,14 @@ Every live call goes through `lib/handler.ts`, cheapest checks first: size and s
 
 ### Results (runs of 2026-12-06, eval set v2; re-scored 2026-12-08 after a label review)
 
-`data/eval-set.json`: **106 hand-labelled items** across the four scenarios: 70 English, 16 Arabic (MSA), 20 Palestinian dialect; 72 easy, 21 hard, 13 ambiguous. Every field is scored: yes/no and choice must match (or be listed in the item's `alt`; for 7 ambiguous yes/no items both answers are accepted, see below), scores count within ±1 level. Full per-item answers: `data/results/*.json`. After a label change, `npm run eval -- --rescore=data/results/<file>.json` re-scores the recorded answers without calling any model.
+`data/eval-set.json`: **106 hand-labelled items** across the four scenarios: 70 English, 16 Arabic (MSA), 20 Palestinian dialect; 70 easy, 21 hard, 15 ambiguous. Every field is scored: yes/no and choice must match (or be listed in the item's `alt`; for 7 ambiguous yes/no items both answers are accepted, see below), scores count within ±1 level. Full per-item answers: `data/results/*.json`. After a label change, `npm run eval -- --rescore=data/results/<file>.json` re-scores the recorded answers without calling any model.
 
 | | Jev (`typesafe-ai/jev`, System 1) | LLM (`gemini-2.5-flash-lite` via gateway, System 2) |
 |---|---|---|
 | Accuracy, all fields | 385/424 · **91%** | 409/424 · **96%** |
 | Support / Moderation / Leads / Agent | 95% / 99% / 83% / 87% | 95% / 100% / 92% / 99% |
 | English / Arabic (MSA) / Palestinian | 91% / 92% / 90% | 96% / 98% / 98% |
-| Easy / hard / ambiguous | 93% / 86% / 87% | 99% / 88% / 96% |
+| Easy / hard / ambiguous | 93% / 86% / 87% | 99% / 88% / 97% |
 | **Yes/no auto-decided at the 0.9 / 0.1 policy** | **148/212 (70%), 100% correct**; 64 sent to a human | 212/212 (100%), **97.2% correct**: 6 confident mistakes |
 | Output | typed, with probabilities | free text: 105/106 needed cleanup (code fences), 0 failed |
 | Latency p50 / p95 | **0.29 s / 0.36 s** | 0.72 s / 0.94 s |
